@@ -7,6 +7,7 @@ export class SpoolElement extends SpoolView {
         super();
         this._socket = null;
         this._settings = {};
+        this._theme = {};
         this._subscription = null;
         this._values = new Map();
     }
@@ -15,11 +16,36 @@ export class SpoolElement extends SpoolView {
     set settings(value) {
         const old = this._settings.instance;
         this._settings = value || {};
+        this._applyAppearance();
         if (old !== this._settings.instance) this._stop();
         this._sync();
     }
     get settings() { return this._settings; }
-    set theme(value) { this.setAttribute('theme', value?.type === 'light' ? 'light' : 'dark'); }
+    set theme(value) { this._theme = value || {}; this._applyAppearance(); }
+    get theme() { return this._theme; }
+    _applyAppearance() {
+        const settings = this._settings;
+        const selected = settings.appearanceTheme;
+        this.setAttribute('theme', selected === 'light' || selected === 'dark' ? selected : this._theme.type === 'light' ? 'light' : 'dark');
+        for (const [setting, variable] of Object.entries({panelColor:'--u1-panel-color', cardColor:'--u1-card-color', textColor:'--u1-text-color', mutedColor:'--u1-muted-color', warningColor:'--u1-warning-color', alarmColor:'--u1-alarm-color'})) {
+            // Validate with the browser's color parser before using a value as a CSS variable.
+            const probe = document.createElement('span').style;
+            probe.color = typeof settings[setting] === 'string' ? settings[setting].trim() : '';
+            if (probe.color) this.style.setProperty(variable, probe.color);
+            else this.style.removeProperty(variable);
+        }
+        const presets = {arial:'Arial, sans-serif',verdana:'Verdana, sans-serif',trebuchet:'"Trebuchet MS", sans-serif',georgia:'Georgia, serif',times:'"Times New Roman", serif',courier:'"Courier New", monospace',system:'system-ui, sans-serif'};
+        const custom = typeof settings.fontFamily === 'string' ? settings.fontFamily.trim() : '';
+        const family = custom && custom.length <= 200 && !/[;{}\\]/.test(custom) ? custom : presets[settings.fontPreset] || '';
+        if (family) this.style.setProperty('--u1-font-family', family);
+        else this.style.removeProperty('--u1-font-family');
+        const size = Number(settings.fontSize);
+        this.style.setProperty('--u1-font-size', `${Number.isFinite(size) && size >= 8 && size <= 60 ? size : 14}px`);
+        const weight = String(settings.fontWeight || '400');
+        this.style.setProperty('--u1-font-weight', ['400','500','600','700','800'].includes(weight) ? weight : '400');
+        this.style.setProperty('--u1-font-style', settings.fontItalic === true ? 'italic' : 'normal');
+        this.style.setProperty('--u1-text-decoration', settings.fontUnderline === true ? 'underline' : 'none');
+    }
     connectedCallback() { super.connectedCallback(); this._sync(); }
     disconnectedCallback() { this._stop(); }
     _sync() {

@@ -5,7 +5,37 @@
   "size": { "width": 800, "height": 300 },
   "settings": { "type": "panel", "items": {
     "instance": { "type": "instance", "adapter": "snapmaker-u1", "label": { "en": "Snapmaker U1 instance", "de": "Snapmaker-U1-Instanz" } },
-    "animate": { "type": "checkbox", "default": false, "label": { "en": "Animate selected spool while printing", "de": "Aktive Spule während des Drucks drehen" } }
+    "animate": { "type": "checkbox", "default": false, "label": { "en": "Animate selected spool while printing", "de": "Aktive Spule während des Drucks drehen" } },
+    "appearance": { "type": "header", "text": { "en": "Appearance", "de": "Darstellung" } },
+    "appearanceTheme": { "type": "select", "default": "auto", "label": { "en": "Base theme", "de": "Grunddesign" }, "options": [
+      { "value": "auto", "label": { "en": "Automatic", "de": "Automatisch" } },
+      { "value": "light", "label": { "en": "Light", "de": "Hell" } },
+      { "value": "dark", "label": { "en": "Dark", "de": "Dunkel" } }
+    ] },
+    "panelColor": { "type": "color", "label": { "en": "Panel background", "de": "Panel-Hintergrund" }, "help": { "en": "Empty uses the base theme", "de": "Leer verwendet das Grunddesign" } },
+    "cardColor": { "type": "color", "label": { "en": "Spool card background", "de": "Spulenkarten-Hintergrund" }, "help": { "en": "Empty uses the base theme", "de": "Leer verwendet das Grunddesign" } },
+    "textColor": { "type": "color", "label": { "en": "Text color", "de": "Textfarbe" }, "help": { "en": "Empty uses the base theme", "de": "Leer verwendet das Grunddesign" } },
+    "mutedColor": { "type": "color", "label": { "en": "Secondary text color", "de": "Farbe für Nebentexte" }, "help": { "en": "Empty uses the base theme", "de": "Leer verwendet das Grunddesign" } },
+    "warningColor": { "type": "color", "label": { "en": "Warning border color", "de": "Rahmenfarbe Warnung" } },
+    "alarmColor": { "type": "color", "label": { "en": "Alarm border color", "de": "Rahmenfarbe Alarm" } },
+    "fontPreset": { "type": "select", "default": "default", "label": { "en": "Font", "de": "Schriftart" }, "options": [
+      { "value": "default", "label": { "en": "Default (Arial)", "de": "Standard (Arial)" } },
+      { "value": "arial", "label": "Arial" }, { "value": "verdana", "label": "Verdana" },
+      { "value": "trebuchet", "label": "Trebuchet MS" }, { "value": "georgia", "label": "Georgia" },
+      { "value": "times", "label": "Times New Roman" }, { "value": "courier", "label": "Courier New" },
+      { "value": "system", "label": { "en": "System font", "de": "Systemschrift" } }
+    ] },
+    "fontFamily": { "type": "text", "label": { "en": "Custom font family", "de": "Eigene Schriftart" }, "help": { "en": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.", "de": "Optionaler Schriftname oder CSS-Schriftliste; hat Vorrang vor der Schriftauswahl. Die Schrift muss auf dem Anzeigegerät verfügbar sein." } },
+    "fontSize": { "type": "number", "min": 8, "max": 60, "step": 1, "default": 14, "label": { "en": "Font size (px)", "de": "Schriftgröße (px)" } },
+    "fontWeight": { "type": "select", "default": "400", "label": { "en": "Font weight", "de": "Schriftstärke" }, "options": [
+      { "value": "400", "label": { "en": "Normal", "de": "Normal" } },
+      { "value": "500", "label": { "en": "Medium", "de": "Mittel" } },
+      { "value": "600", "label": { "en": "Semi-bold", "de": "Halbfett" } },
+      { "value": "700", "label": { "en": "Bold", "de": "Fett" } },
+      { "value": "800", "label": { "en": "Extra bold", "de": "Extrafett" } }
+    ] },
+    "fontItalic": { "type": "checkbox", "default": false, "label": { "en": "Italic", "de": "Kursiv" } },
+    "fontUnderline": { "type": "checkbox", "default": false, "label": { "en": "Underline", "de": "Unterstrichen" } }
   } }
 }
 

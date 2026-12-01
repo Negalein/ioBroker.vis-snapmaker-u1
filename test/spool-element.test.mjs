@@ -44,3 +44,36 @@ test('switches instance and removes precisely its own handlers', async () => {
     assert.equal(socket.removed[2].handler,socket.subscriptions[1].handler);
 });
 
+test('appearance is isolated, follows themes and updates without resubscribing', () => {
+    const socket = mockSocket();
+    const a = document.createElement('test-spool-element');
+    const b = document.createElement('test-spool-element');
+    a.settings = {instance:'snapmaker-u1.0'}; a.socket = socket;
+    b.settings = {instance:'snapmaker-u1.0'}; b.socket = socket;
+    document.body.append(a,b);
+    a.theme = {type:'light'};
+    assert.equal(a.getAttribute('theme'), 'light');
+    a.settings = {instance:'snapmaker-u1.0',appearanceTheme:'dark',panelColor:'#123456',cardColor:'rgb(12, 34, 56)',textColor:'#ffffff',mutedColor:'#aabbcc',warningColor:'#ffbb00',alarmColor:'#ff0000',fontFamily:'Georgia, serif',fontSize:20,fontWeight:'700',fontItalic:true,fontUnderline:true};
+    assert.equal(a.getAttribute('theme'), 'dark');
+    assert.equal(a.style.getPropertyValue('--u1-panel-color'), 'rgb(18, 52, 86)');
+    assert.equal(a.style.getPropertyValue('--u1-card-color'), 'rgb(12, 34, 56)');
+    assert.equal(a.style.getPropertyValue('--u1-font-family'), 'Georgia, serif');
+    assert.equal(a.style.getPropertyValue('--u1-font-size'), '20px');
+    assert.equal(a.style.getPropertyValue('--u1-font-weight'), '700');
+    assert.equal(a.style.getPropertyValue('--u1-font-style'), 'italic');
+    assert.equal(a.style.getPropertyValue('--u1-text-decoration'), 'underline');
+    assert.equal(b.style.getPropertyValue('--u1-panel-color'), '');
+    assert.equal(socket.subscriptions.length,2);
+    assert.equal(socket.removed.length,0);
+    a.settings = {instance:'snapmaker-u1.0',appearanceTheme:'auto',panelColor:'invalid-color',fontSize:200,fontFamily:'x; color:red'};
+    assert.equal(a.getAttribute('theme'),'light');
+    assert.equal(a.style.getPropertyValue('--u1-panel-color'),'');
+    assert.equal(a.style.getPropertyValue('--u1-font-family'),'');
+    assert.equal(a.style.getPropertyValue('--u1-font-size'),'14px');
+    assert.equal(a.style.getPropertyValue('--u1-font-style'),'normal');
+    a.settings = {instance:'snapmaker-u1.0',fontPreset:'georgia'};
+    assert.equal(a.style.getPropertyValue('--u1-font-family'),'Georgia, serif');
+    assert.equal(socket.subscriptions.length,2);
+    a.remove(); b.remove();
+});
+

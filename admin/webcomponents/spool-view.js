@@ -23,16 +23,16 @@ export class SpoolView extends HTMLElement {
     render() {
         const style = document.createElement('style');
         style.textContent = `
-            :host {display:block;width:100%;height:100%;font:14px Arial,sans-serif;color:#eaf0f5;--panel:#17202a;--card:#202b36;--muted:#aab8c5}
-            :host([theme=light]) {color:#182432;--panel:#edf2f6;--card:#fff;--muted:#586878}
+            :host {display:block;width:100%;height:100%;font-family:var(--u1-font-family,Arial,sans-serif);font-size:var(--u1-font-size,14px);font-weight:var(--u1-font-weight,400);font-style:var(--u1-font-style,normal);text-decoration:var(--u1-text-decoration,none);color:var(--u1-text-color,#eaf0f5);--panel:var(--u1-panel-color,#17202a);--card:var(--u1-card-color,#202b36);--muted:var(--u1-muted-color,#aab8c5)}
+            :host([theme=light]) {color:var(--u1-text-color,#182432);--panel:var(--u1-panel-color,#edf2f6);--card:var(--u1-card-color,#fff);--muted:var(--u1-muted-color,#586878)}
             * {box-sizing:border-box} .panel {background:var(--panel);border-radius:12px;padding:12px;height:100%;overflow:auto}
-            h2 {font-size:15px;margin:0 0 10px} .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+            h2 {font-size:1.07em;font-weight:inherit;margin:0 0 10px} strong {font-weight:inherit} .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
             article {background:var(--card);border:1px solid transparent;border-radius:10px;padding:9px;min-width:0}
-            article.warning {border-color:#e4b329} article.alarm {border-color:#df5148} article.active {box-shadow:inset 0 0 0 2px var(--filament)}
+            article.warning {border-color:var(--u1-warning-color,#e4b329)} article.alarm {border-color:var(--u1-alarm-color,#df5148)} article.active {box-shadow:inset 0 0 0 2px var(--filament)}
             .top,.weight {display:flex;justify-content:space-between;gap:4px} .name {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
             svg {display:block;width:100%;height:120px} .spin {transform-origin:105px 90px;animation:rotate 4s linear infinite}
             @keyframes rotate {to {transform:rotate(360deg)}} @media (prefers-reduced-motion:reduce) {.spin {animation:none}}
-            .weight {font-weight:bold} .meta {font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+            .weight {font-weight:inherit} .meta {font-size:.86em;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         `;
         const panel = document.createElement('div'); panel.className = 'panel';
         const title = document.createElement('h2'); title.textContent = 'Spoolman · AFC'; panel.append(title);
