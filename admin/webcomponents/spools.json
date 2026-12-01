@@ -1,0 +1,11 @@
+{
+  "manifestVersion": 1, "tag": "snapmaker-u1-vis1-spools", "module": "./entry.js",
+  "name": { "en": "Snapmaker U1 Spoolman / AFC", "de": "Snapmaker U1 Spoolman / AFC" },
+  "description": { "en": "Four native Spoolman slots", "de": "Vier native Spoolman-Spulen" },
+  "size": { "width": 800, "height": 300 },
+  "settings": { "type": "panel", "items": {
+    "instance": { "type": "instance", "adapter": "snapmaker-u1", "label": { "en": "Snapmaker U1 instance", "de": "Snapmaker-U1-Instanz" } },
+    "animate": { "type": "checkbox", "default": false, "label": { "en": "Animate selected spool while printing", "de": "Aktive Spule während des Drucks drehen" } }
+  } }
+}
+

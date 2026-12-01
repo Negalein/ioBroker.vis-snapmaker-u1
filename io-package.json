@@ -1,0 +1,17 @@
+{
+  "common": {
+    "name": "vis-snapmaker-u1", "version": "0.0.1",
+    "titleLang": { "en": "Snapmaker U1 for VIS 1", "de": "Snapmaker U1 für VIS 1" },
+    "desc": { "en": "Spoolman and AFC widget for VIS 1", "de": "Spoolman- und AFC-Widget für VIS 1" },
+    "authors": ["Negalein"], "licenseInformation": { "license": "MIT", "type": "free" },
+    "platform": "Javascript/Node.js", "mode": "none", "enabled": true, "onlyWWW": true,
+    "singleton": true, "type": "visualization-widgets", "connectionType": "local", "dataSource": "push",
+    "adminUI": { "config": "none" }, "noConfig": true, "tier": 3,
+    "icon": "icon.svg", "extIcon": "https://raw.githubusercontent.com/Negalein/ioBroker.vis-snapmaker-u1/main/admin/icon.svg",
+    "readme": "https://github.com/Negalein/ioBroker.vis-snapmaker-u1/blob/main/README.md",
+    "dependencies": [{ "js-controller": ">=7.2.5" }, { "vis": ">=1.6.1" }],
+    "restartAdapters": ["vis"], "webComponents": ["webcomponents/spools.json"]
+  },
+  "native": {}, "instanceObjects": []
+}
+

@@ -1,3 +1,18 @@
-# Snapmaker U1 widgets for VIS 1
+# Snapmaker U1 Spoolman / AFC für VIS 1
 
-Development has started. This repository is not yet an installable adapter. The planned first widget shows four Spoolman/AFC spools from the native Snapmaker U1 adapter states. Version 0.0.1 and test-server instructions will follow after integration and validation. No npm release has been made.
+Vorabversion 0.0.1 für einen Testserver. Die Integration ist lokal automatisiert geprüft, aber noch nicht auf einem ioBroker-Server oder im VIS-Editor getestet. Keine npm-Veröffentlichung.
+
+## Voraussetzungen
+
+VIS 1.6.1, js-controller 7.2.5 und Snapmaker-U1-Adapter 0.0.14; Spoolman muss im Hauptadapter eingerichtet sein. Das Widget liest nur native Zustände und schreibt keine Daten. Ein Browser mit ES-Modulen und Web Components ist erforderlich; die VIS-1-Cordova-App wird vom Host nicht unterstützt.
+
+## Testinstallation
+
+Im ioBroker Admin im Expertenmodus unter Adapter „Installieren aus eigener URL“ öffnen und die GitHub-Adresse dieses Repositories auswählen. Eine Instanz dieses Widget-Adapters anlegen, falls sie nicht automatisch angelegt wird; VIS neu starten. Im VIS-Editor das Widget im Set „Web components“ hinzufügen und die Snapmaker-U1-Instanz wählen. Auf einer Testansicht zunächst mit mehreren Widget-Instanzen, Ansichtswechsel und Neustart prüfen.
+
+Das Widget zeigt bei nicht verfügbarer Verbindung einen Hinweis auf möglicherweise veraltete Werte. Bei fehlender Nennkapazität wird kein Füllstand erfunden. Schwellen: unter 300 g gelb, unter 100 g rot. Die optionale Rotation zeigt Druckstatus und gewählte AFC-Lane an, sie misst keinen tatsächlichen Filamentvorschub. Die Lane-Zuordnung ist am echten Drucker noch zu bestätigen. Radius und 3D-Ansicht sind Näherungen mit einheitlicher Spulengeometrie.
+
+## Entwicklung
+
+`npm ci` und `npm test` im Repository. Das Paket ist eigenständig; die VIS-2-Version ist nicht erforderlich. Quellcode MIT, siehe LICENSE.
+
