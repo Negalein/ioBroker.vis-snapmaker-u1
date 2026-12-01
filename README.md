@@ -1,18 +1,20 @@
-# Snapmaker U1 Spoolman / AFC für VIS 1
+# Snapmaker U1 Spoolman / AFC for VIS 1
 
-Vorabversion 0.0.1 für einen Testserver. Die Integration ist lokal automatisiert geprüft, aber noch nicht auf einem ioBroker-Server oder im VIS-Editor getestet. Keine npm-Veröffentlichung.
+[Deutsch](README-de.md)
 
-## Voraussetzungen
+Pre-release version 0.0.1 for a test server. The integration has passed local automated tests, but has not yet been tested on an ioBroker server or in the VIS editor. It has not been published to npm.
 
-VIS 1.6.1, js-controller 7.2.5 und Snapmaker-U1-Adapter 0.0.14; Spoolman muss im Hauptadapter eingerichtet sein. Das Widget liest nur native Zustände und schreibt keine Daten. Ein Browser mit ES-Modulen und Web Components ist erforderlich; die VIS-1-Cordova-App wird vom Host nicht unterstützt.
+## Requirements
 
-## Testinstallation
+VIS 1.6.1, js-controller 7.2.5 and Snapmaker U1 adapter 0.0.14; Spoolman must be configured in the main adapter. The widget reads native states and does not write data. A browser with ES modules and Web Components is required; the VIS 1 Cordova app is not supported by its host.
 
-Im ioBroker Admin im Expertenmodus unter Adapter „Installieren aus eigener URL“ öffnen und die GitHub-Adresse dieses Repositories auswählen. Eine Instanz dieses Widget-Adapters anlegen, falls sie nicht automatisch angelegt wird; VIS neu starten. Im VIS-Editor das Widget im Set „Web components“ hinzufügen und die Snapmaker-U1-Instanz wählen. Auf einer Testansicht zunächst mit mehreren Widget-Instanzen, Ansichtswechsel und Neustart prüfen.
+## Test installation
 
-Das Widget zeigt bei nicht verfügbarer Verbindung einen Hinweis auf möglicherweise veraltete Werte. Bei fehlender Nennkapazität wird kein Füllstand erfunden. Schwellen: unter 300 g gelb, unter 100 g rot. Die optionale Rotation zeigt Druckstatus und gewählte AFC-Lane an, sie misst keinen tatsächlichen Filamentvorschub. Die Lane-Zuordnung ist am echten Drucker noch zu bestätigen. Radius und 3D-Ansicht sind Näherungen mit einheitlicher Spulengeometrie.
+In ioBroker Admin, enable expert mode, open **Adapters → Install from custom URL**, and select this repository's GitHub address. Create an instance of this widget adapter if one is not created automatically, then restart VIS. In the VIS editor, add the widget from the **Web components** set and select the Snapmaker U1 instance. Start with a test view and check multiple widget instances, view changes and restarts.
 
-## Entwicklung
+The widget warns that displayed values may be stale when the connection is unavailable. If nominal capacity is missing, it does not invent a fill level. The warning thresholds are below 300 g (yellow) and below 100 g (red). Optional rotation indicates a print in progress and the selected AFC lane; it does not measure actual filament movement. Lane selection still needs confirmation on the printer. The radius and 3D view are approximations using uniform spool geometry.
 
-`npm ci` und `npm test` im Repository. Das Paket ist eigenständig; die VIS-2-Version ist nicht erforderlich. Quellcode MIT, siehe LICENSE.
+## Development
+
+Run `npm ci` and `npm test` in this repository. This package is independent and does not require the VIS 2 version. The source code is MIT licensed; see [LICENSE](LICENSE).
 

@@ -7,7 +7,7 @@
   "author": "Negalein",
   "repository": { "type": "git", "url": "https://github.com/Negalein/ioBroker.vis-snapmaker-u1.git" },
   "keywords": ["iobroker", "vis", "snapmaker", "spoolman"],
-  "files": ["admin/", "io-package.json", "LICENSE", "README.md"],
+  "files": ["admin/", "io-package.json", "LICENSE", "README.md", "README-de.md"],
   "scripts": { "test": "node --test test/*.test.mjs" },
   "devDependencies": { "jsdom": "^26.1.0" },
   "engines": { "node": ">=20" }
