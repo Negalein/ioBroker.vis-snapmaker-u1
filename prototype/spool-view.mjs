@@ -1,0 +1,81 @@
+import { windingRadius, normalizeColor, weightStatus } from './spool-model.mjs';
+
+const NS = 'http://www.w3.org/2000/svg';
+function svg(tag, attrs = {}) {
+    const node = document.createElementNS(NS, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+    return node;
+}
+function ellipse(parent, cx, cy, rx, ry, fill, extra = {}) {
+    parent.append(svg('ellipse', { cx, cy, rx, ry, fill, ...extra }));
+}
+
+/** Host supplies the latest four slot records and print state. No global IDs or styles. */
+export class SpoolView extends HTMLElement {
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+        this._data = {};
+    }
+    connectedCallback() { this.render(); }
+    set data(value) { this._data = value || {}; if (this.isConnected) this.render(); }
+    get data() { return this._data; }
+    render() {
+        const style = document.createElement('style');
+        style.textContent = `
+            :host {display:block;width:100%;height:100%;font:14px Arial,sans-serif;color:#eaf0f5;--panel:#17202a;--card:#202b36;--muted:#aab8c5}
+            :host([theme=light]) {color:#182432;--panel:#edf2f6;--card:#fff;--muted:#586878}
+            * {box-sizing:border-box} .panel {background:var(--panel);border-radius:12px;padding:12px;height:100%;overflow:auto}
+            h2 {font-size:15px;margin:0 0 10px} .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+            article {background:var(--card);border:1px solid transparent;border-radius:10px;padding:9px;min-width:0}
+            article.warning {border-color:#e4b329} article.alarm {border-color:#df5148} article.active {box-shadow:inset 0 0 0 2px var(--filament)}
+            .top,.weight {display:flex;justify-content:space-between;gap:4px} .name {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+            svg {display:block;width:100%;height:120px} .spin {transform-origin:105px 90px;animation:rotate 4s linear infinite}
+            @keyframes rotate {to {transform:rotate(360deg)}} @media (prefers-reduced-motion:reduce) {.spin {animation:none}}
+            .weight {font-weight:bold} .meta {font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        `;
+        const panel = document.createElement('div'); panel.className = 'panel';
+        const title = document.createElement('h2'); title.textContent = 'Spoolman · AFC'; panel.append(title);
+        const grid = document.createElement('div'); grid.className = 'grid'; panel.append(grid);
+        for (let i = 0; i < 4; i++) {
+            const s = this._data.slots?.[i] || {};
+            // v0.0.14 `active` means a slot contains a spool, not that it is the selected tool.
+            const present = s.active === true;
+            const selected = present && typeof s.lane === 'string' && s.lane !== '' && s.lane === this._data.currentLane;
+            const color = normalizeColor(s.color);
+            const radius = present ? windingRadius(s.remaining_weight, s.initial_weight) : null;
+            const card = document.createElement('article');
+            card.className = `${present ? weightStatus(s.remaining_weight) : 'unknown'}${selected ? ' active' : ''}`;
+            card.style.setProperty('--filament', color);
+            const top = document.createElement('div'); top.className = 'top';
+            const label = document.createElement('strong'); label.textContent = `Extruder ${i + 1}`;
+            const state = document.createElement('span'); state.textContent = selected ? 'Aktiv' : present ? 'Bereit' : '–'; top.append(label, state); card.append(top);
+            const name = document.createElement('div'); name.className = 'name'; name.textContent = present ? (s.name || 'Unbekannt') : 'Keine Spule'; card.append(name);
+            const picture = svg('svg', { viewBox:'0 0 210 180', role:'img', 'aria-label': `Spule ${i + 1}` });
+            ellipse(picture, 112, 150, 73, 11, '#000', { opacity:'.2' });
+            ellipse(picture, 128, 88, 59, 70, '#303943');
+            picture.append(svg('path', { d:'M105 18 H128 V158 H105 Z', fill:'#333d47' }));
+            if (radius !== null && radius > 28) {
+                const ry = radius; const rx = radius * .76;
+                picture.append(svg('path', { d:`M105 ${90-ry} H128 V${90+ry} H105 Z`, fill:color }));
+                for (let x = 108; x <= 128; x += 4) picture.append(svg('line', { x1:x, x2:x, y1:90-ry, y2:90+ry, stroke:'#000', 'stroke-opacity':'.18', 'stroke-width':'1' }));
+                ellipse(picture, 105, 90, rx, ry, color);
+                for (let r = 30; r < radius; r += 4) ellipse(picture, 105, 90, r*.76, r, 'none', { stroke:'#fff', 'stroke-opacity':'.20', 'stroke-width':'1' });
+            }
+            const face = svg('g', { class: this._data.animate && this._data.printing === true && selected ? 'spin' : '' });
+            ellipse(face, 105, 90, 57, 72, 'none', {stroke:'#48525e','stroke-width':'8'});
+            ellipse(face, 105, 90, 23, 29, '#3b4651');
+            for (let a = 0; a < 360; a += 90) face.append(svg('path', { d:'M101 61 L96 26 L114 26 L109 61 Z', fill:'#3b4651', transform:`rotate(${a} 105 90)` }));
+            ellipse(face, 105, 90, 10, 13, '#151c23'); picture.append(face); card.append(picture);
+            const material = document.createElement('div'); material.textContent = present ? (s.material || 'Material unbekannt') : '–'; card.append(material);
+            const weight = document.createElement('div'); weight.className = 'weight';
+            const w = document.createElement('span'); w.textContent = present && Number.isFinite(s.remaining_weight) && s.remaining_weight >= 0 ? `${Math.round(s.remaining_weight)} g` : 'Gewicht unbekannt';
+            const pct = document.createElement('span'); pct.textContent = radius === null ? '–' : `${Math.round(Math.min(1,s.remaining_weight/s.initial_weight)*100)} %`;
+            weight.append(w,pct); card.append(weight);
+            const meta = document.createElement('div'); meta.className='meta'; meta.textContent = s.lane || ''; card.append(meta); grid.append(card);
+        }
+        this.shadowRoot.replaceChildren(style, panel);
+    }
+}
+if (!customElements.get('snapmaker-u1-spools')) customElements.define('snapmaker-u1-spools', SpoolView);
+
