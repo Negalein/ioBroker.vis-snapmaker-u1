@@ -15,6 +15,7 @@ test('overview treats adapter progress as percent and missing estimates as unkno
     update('snapmaker-u1.0.printer.job.filename','<script>test</script>');update('snapmaker-u1.0.printer.job.progress',1);update('snapmaker-u1.0.printer.job.remaining',0);update('switchbot.0.battery',75);
     assert.match(w.shadowRoot.textContent,/1\.0 %/);assert.match(w.shadowRoot.textContent,/75 %/);assert.equal(w.shadowRoot.querySelector('.bar').style.width,'1%');
     assert.equal(w.shadowRoot.querySelector('script'),null);assert.match(w.shadowRoot.querySelector('.job').textContent,/<script>/);
+    update('snapmaker-u1.0.printer.info.ready',true);assert.ok(Array.from(w.shadowRoot.querySelectorAll('.row'), row=>row.textContent).includes('KlipperVerbunden'));
     assert.match(w.shadowRoot.textContent,/Restzeit–/);update('snapmaker-u1.0.printer.job.estimateAvailable',true);assert.match(w.shadowRoot.textContent,/Restzeit0h 00m/);
     w.remove();assert.equal(s.removed[0].handler,sub.handler);
 });
