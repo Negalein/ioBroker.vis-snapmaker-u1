@@ -20,6 +20,11 @@ test('threshold boundaries and color validation', () => {
     assert.equal(weightStatus(100), 'warning');
     assert.equal(weightStatus(300), 'normal');
     assert.equal(normalizeColor('ff6600'), '#ff6600');
+    assert.equal(normalizeColor('B2834B94'), '#B2834B');
+    assert.equal(normalizeColor('#b2834b94'), '#b2834b');
+    assert.equal(normalizeColor('#B2834B'), '#B2834B');
+    assert.equal(normalizeColor('B2834B9Z'), '#78909c');
+    assert.equal(normalizeColor('B2834B9'), '#78909c');
     assert.equal(normalizeColor('url(x)'), '#78909c');
 });
 

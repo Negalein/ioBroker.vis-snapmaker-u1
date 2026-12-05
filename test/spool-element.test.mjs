@@ -5,6 +5,7 @@ import { JSDOM } from 'jsdom';
 const dom = new JSDOM('<!doctype html><body></body>', { url: 'http://localhost/' });
 Object.assign(globalThis, { document: dom.window.document, HTMLElement: dom.window.HTMLElement, customElements: dom.window.customElements });
 const { SpoolElement } = await import('../admin/webcomponents/spool-element.js');
+const { rotationDelay } = await import('../admin/webcomponents/spool-view.js');
 customElements.define('test-spool-element', class extends SpoolElement {});
 
 function mockSocket() {
@@ -29,11 +30,22 @@ test('switches instance and removes precisely its own handlers', async () => {
     first.handler('snapmaker-u1.0.spoolman.aktiv.1.lane', {val:'E0'});
     first.handler('snapmaker-u1.0.printer.afc.currentLane', {val:'E0'});
     first.handler('snapmaker-u1.0.spoolman.druck_laeuft', {val:true});
+    first.handler('snapmaker-u1.0.info.connection', {val:true});
+    first.handler('snapmaker-u1.0.spoolman.apiConnected', {val:true});
     first.handler('snapmaker-u1.0.spoolman.aktiv.1.remaining_weight', {val:99});
     first.handler('snapmaker-u1.0.spoolman.aktiv.1.initial_weight', {val:1000});
+    first.handler('snapmaker-u1.0.spoolman.aktiv.1.color', {val:'B2834B94'});
     assert.equal(a.shadowRoot.querySelectorAll('.spin').length,1);
+    const face = a.shadowRoot.querySelector('.spool-face');
+    assert.equal(face.getAttribute('transform'),'translate(105 90) scale(0.79 1)');
+    assert.equal(face.querySelector('.spin').children.length,4);
+    assert.equal(face.querySelectorAll(':scope > ellipse').length,3);
+    assert.match(face.querySelector('.spin').style.animationDelay, /^-\d+(?:\.\d+)?ms$/);
     assert.equal(a.shadowRoot.querySelectorAll('article.alarm').length,1);
+    assert.equal(a.shadowRoot.querySelector('article.active').style.getPropertyValue('--filament'),'#B2834B');
     assert.equal(b.shadowRoot.querySelectorAll('.spin').length,0);
+    first.handler('snapmaker-u1.0.info.connection', {val:false});
+    assert.equal(a.shadowRoot.querySelectorAll('.spin').length,0);
     a.settings = {instance:'snapmaker-u1.1'};
     assert.equal(socket.removed.length,1);
     assert.equal(socket.removed[0].handler, first.handler);
@@ -42,6 +54,12 @@ test('switches instance and removes precisely its own handlers', async () => {
     a.remove(); b.remove();
     assert.equal(socket.removed.length,3);
     assert.equal(socket.removed[2].handler,socket.subscriptions[1].handler);
+});
+
+test('rotation phase is tied to the clock across redraws', () => {
+    assert.equal(rotationDelay(1000),'-1000ms');
+    assert.equal(rotationDelay(9000),'-1000ms');
+    assert.equal(rotationDelay(1250),'-1250ms');
 });
 
 test('appearance is isolated, follows themes and updates without resubscribing', () => {

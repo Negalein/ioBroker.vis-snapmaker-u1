@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Vorabversion 0.0.1 für einen Testserver. Die Integration ist lokal automatisiert geprüft, aber noch nicht auf einem ioBroker-Server oder im VIS-Editor getestet. Keine npm-Veröffentlichung.
+Vorabversion 0.0.2 für einen Testserver. Version 0.0.1 wurde auf einem Testserver erprobt; die Farb- und Animationskorrekturen in 0.0.2 müssen dort noch geprüft werden. Keine npm-Veröffentlichung.
 
 ## Voraussetzungen
 
@@ -13,6 +13,8 @@ VIS 1.6.1, js-controller 7.2.5 und Snapmaker-U1-Adapter 0.0.14; Spoolman muss im
 Im ioBroker Admin im Expertenmodus unter Adapter „Installieren aus eigener URL“ öffnen und die GitHub-Adresse dieses Repositories auswählen. Eine Instanz dieses Widget-Adapters anlegen, falls sie nicht automatisch angelegt wird; VIS neu starten. Im VIS-Editor das Widget im Set „Web components“ hinzufügen und die Snapmaker-U1-Instanz wählen. Auf einer Testansicht zunächst mit mehreren Widget-Instanzen, Ansichtswechsel und Neustart prüfen.
 
 Das Widget zeigt bei nicht verfügbarer Verbindung einen Hinweis auf möglicherweise veraltete Werte. Bei fehlender Nennkapazität wird kein Füllstand erfunden. Schwellen: unter 300 g gelb, unter 100 g rot. Die optionale Rotation zeigt Druckstatus und gewählte AFC-Lane an, sie misst keinen tatsächlichen Filamentvorschub. Die Lane-Zuordnung ist am echten Drucker noch zu bestätigen. Radius und 3D-Ansicht sind Näherungen mit einheitlicher Spulengeometrie.
+
+Filamentfarben werden als sechsstelliger RGB- oder achtstelliger RGBA-Hexcode mit oder ohne `#` akzeptiert. Das Widget zeigt den RGB-Anteil deckend und passend zur AFC-Farbe; die Transparenz des Filaments wird nicht dargestellt.
 
 ## Darstellung
 

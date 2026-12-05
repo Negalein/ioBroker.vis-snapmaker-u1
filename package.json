@@ -1,6 +1,6 @@
 {
   "name": "iobroker.vis-snapmaker-u1",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "type": "module",
   "description": "Snapmaker U1 Spoolman widget for ioBroker VIS 1",
   "license": "MIT",

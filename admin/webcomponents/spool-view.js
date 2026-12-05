@@ -10,6 +10,11 @@ function ellipse(parent, cx, cy, rx, ry, fill, extra = {}) {
     parent.append(svg('ellipse', { cx, cy, rx, ry, fill, ...extra }));
 }
 
+// Anchoring the phase to the page clock prevents state updates from restarting the rotation.
+export function rotationDelay(now) {
+    return `-${Math.max(0, now) % 8000}ms`;
+}
+
 /** Host supplies the latest four slot records and print state. No global IDs or styles. */
 export class SpoolView extends HTMLElement {
     constructor() {
@@ -30,7 +35,7 @@ export class SpoolView extends HTMLElement {
             article {background:var(--card);border:1px solid transparent;border-radius:10px;padding:9px;min-width:0}
             article.warning {border-color:var(--u1-warning-color,#e4b329)} article.alarm {border-color:var(--u1-alarm-color,#df5148)} article.active {box-shadow:inset 0 0 0 2px var(--filament)}
             .top,.weight {display:flex;justify-content:space-between;gap:4px} .name {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
-            svg {display:block;width:100%;height:120px} .spin {transform-origin:105px 90px;animation:rotate 4s linear infinite}
+            svg {display:block;width:100%;height:120px} .spin {transform-box:view-box;transform-origin:0 0;animation:rotate 8s linear infinite}
             @keyframes rotate {to {transform:rotate(360deg)}} @media (prefers-reduced-motion:reduce) {.spin {animation:none}}
             .weight {font-weight:inherit} .meta {font-size:.86em;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         `;
@@ -65,11 +70,16 @@ export class SpoolView extends HTMLElement {
                 ellipse(picture, 105, 90, rx, ry, color);
                 for (let r = 30; r < radius; r += 4) ellipse(picture, 105, 90, r*.76, r, 'none', { stroke:'#fff', 'stroke-opacity':'.20', 'stroke-width':'1' });
             }
-            const face = svg('g', { class: this._data.animate && this._data.printing === true && selected ? 'spin' : '' });
-            ellipse(face, 105, 90, 57, 72, 'none', {stroke:'#48525e','stroke-width':'8'});
-            ellipse(face, 105, 90, 23, 29, '#3b4651');
-            for (let a = 0; a < 360; a += 90) face.append(svg('path', { d:'M101 61 L96 26 L114 26 L109 61 Z', fill:'#3b4651', transform:`rotate(${a} 105 90)` }));
-            ellipse(face, 105, 90, 10, 13, '#151c23'); picture.append(face); card.append(picture);
+            // Rotate the circular spokes before projecting them into the fixed elliptical face.
+            const face = svg('g', { transform:'translate(105 90) scale(0.79 1)', class:'spool-face' });
+            const spinning = this._data.animate && this._data.printing === true && this._data.connected === true && this._data.apiConnected === true && selected;
+            const spokes = svg('g', { class: spinning ? 'spokes spin' : 'spokes' });
+            if (spinning) spokes.style.animationDelay = rotationDelay(performance.now());
+            for (let a = 0; a < 360; a += 90) spokes.append(svg('path', { d:'M-5 -24 L-10 -64 L10 -64 L5 -24 Z', fill:'#3b4651', transform:`rotate(${a})` }));
+            face.append(spokes);
+            ellipse(face, 0, 0, 72, 72, 'none', {stroke:'#48525e','stroke-width':'8'});
+            ellipse(face, 0, 0, 29, 29, '#3b4651');
+            ellipse(face, 0, 0, 13, 13, '#151c23'); picture.append(face); card.append(picture);
             const material = document.createElement('div'); material.textContent = present ? (s.material || 'Material unbekannt') : '–'; card.append(material);
             const weight = document.createElement('div'); weight.className = 'weight';
             const w = document.createElement('span'); w.textContent = present && Number.isFinite(s.remaining_weight) && s.remaining_weight >= 0 ? `${Math.round(s.remaining_weight)} g` : 'Gewicht unbekannt';

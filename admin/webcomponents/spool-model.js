@@ -15,7 +15,8 @@ export function weightStatus(remaining) {
 export function normalizeColor(value) {
     if (typeof value !== 'string') return '#78909c';
     const s = value.trim().replace(/^#/, '');
-    return /^[\da-f]{6}$/i.test(s) ? `#${s}` : '#78909c';
+    // Spoolman may send RRGGBBAA. Use its RGB hue opaquely so it matches the AFC color.
+    return /^[\da-f]{6}(?:[\da-f]{2})?$/i.test(s) ? `#${s.slice(0, 6)}` : '#78909c';
 }
 
 export function stateIds(instance) {
