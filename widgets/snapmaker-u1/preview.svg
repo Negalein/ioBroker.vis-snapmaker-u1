@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160" viewBox="0 0 400 160">
+  <rect x="2" y="2" width="396" height="156" rx="15" fill="#17232e"/>
+  <text x="14" y="25" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#eef4f7">Spoolman · AFC</text>
+  <g font-family="Arial,sans-serif" font-size="10" fill="#d5e0e6">
+    <rect x="12" y="36" width="89" height="111" rx="8" fill="#273743"/><text x="19" y="51">Extruder 1</text>
+    <rect x="107" y="36" width="89" height="111" rx="8" fill="#273743"/><text x="114" y="51">Extruder 2</text>
+    <rect x="202" y="36" width="89" height="111" rx="8" fill="#273743"/><text x="209" y="51">Extruder 3</text>
+    <rect x="297" y="36" width="91" height="111" rx="8" fill="#273743"/><text x="304" y="51">Extruder 4</text>
+  </g>
+  <g stroke="#91a3ae" stroke-width="3">
+    <ellipse cx="57" cy="94" rx="24" ry="34" fill="#4ba8cd"/><ellipse cx="152" cy="94" rx="24" ry="34" fill="#d88545"/>
+    <ellipse cx="247" cy="94" rx="24" ry="34" fill="#84af66"/><ellipse cx="343" cy="94" rx="24" ry="34" fill="#c66576"/>
+  </g>
+  <g fill="#273743" stroke="#273743" stroke-width="5">
+    <path d="M57 62v64M34 94h46M152 62v64M129 94h46M247 62v64M224 94h46M343 62v64M320 94h46"/>
+    <ellipse cx="57" cy="94" rx="7" ry="10"/><ellipse cx="152" cy="94" rx="7" ry="10"/><ellipse cx="247" cy="94" rx="7" ry="10"/><ellipse cx="343" cy="94" rx="7" ry="10"/>
+  </g>
+</svg>
+

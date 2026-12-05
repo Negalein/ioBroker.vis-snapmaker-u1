@@ -1,7 +1,7 @@
 {
   "common": {
-    "name": "vis-snapmaker-u1", "version": "0.0.2",
-    "news": { "0.0.2": { "en": "Fix eight-digit filament colors and projected spool rotation", "de": "Achtstellige Filamentfarben und perspektivische Spulendrehung korrigiert" } },
+    "name": "vis-snapmaker-u1", "version": "0.0.3",
+    "news": { "0.0.3": { "en": "Add a dedicated VIS 1 widget set and preview", "de": "Eigenes VIS-1-Widget-Set mit Vorschaubild hinzugefügt" }, "0.0.2": { "en": "Fix eight-digit filament colors and projected spool rotation", "de": "Achtstellige Filamentfarben und perspektivische Spulendrehung korrigiert" } },
     "titleLang": { "en": "Snapmaker U1 for VIS 1", "de": "Snapmaker U1 für VIS 1" },
     "desc": { "en": "Spoolman and AFC widget for VIS 1", "de": "Spoolman- und AFC-Widget für VIS 1" },
     "authors": ["Negalein"], "licenseInformation": { "license": "MIT", "type": "free" },
@@ -11,8 +11,9 @@
     "icon": "icon.svg", "extIcon": "https://raw.githubusercontent.com/Negalein/ioBroker.vis-snapmaker-u1/main/admin/icon.svg",
     "readme": "https://github.com/Negalein/ioBroker.vis-snapmaker-u1/blob/main/README.md",
     "dependencies": [{ "js-controller": ">=7.2.5" }, { "vis": ">=1.6.1" }],
-    "restartAdapters": ["vis"], "webComponents": ["webcomponents/spools.json"]
+    "restartAdapters": ["vis", "vis-2"], "webComponents": [],
+    "visWidgets": { "vis1Only": { "i18n": "component", "name": "vis1Only", "url": "snapmaker-u1/bridge.js", "components": [], "ignoreInVersions": [2] } }
   },
-  "native": {}, "instanceObjects": []
+  "native": { "always": true }, "instanceObjects": []
 }
 
