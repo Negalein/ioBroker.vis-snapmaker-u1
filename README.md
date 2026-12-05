@@ -2,7 +2,7 @@
 
 [Deutsch](README-de.md)
 
-Pre-release version 0.0.3 for a test server. The color and animation fixes in 0.0.2 have been confirmed by the user; the dedicated VIS 1 widget set and migration support in 0.0.3 still need verification on a test server. It has not been published to npm.
+Pre-release version 0.0.4 for a test server. It fixes a VIS 1 editor error that could hide the widget settings when the instance list was unavailable. The dedicated widget set, migration support and this fix still need verification on the test server. The color and animation fixes in 0.0.2 have been confirmed by the user. It has not been published to npm.
 
 ## Requirements
 
@@ -11,6 +11,8 @@ VIS 1.6.1, js-controller 7.2.5 and Snapmaker U1 adapter 0.0.14; Spoolman must be
 ## Test installation
 
 In ioBroker Admin, enable expert mode, open **Adapters → Install from custom URL**, and select this repository's GitHub address. Create an instance of this widget adapter if one is not created automatically, then restart both VIS and VIS 2. In the VIS 1 editor, add the widget from the **snapmaker-u1** set and select the Snapmaker U1 instance. Start with a test view and check multiple widget instances, view changes and restarts. A browser refresh or cache clear may be needed after updating.
+
+The instance field suggests discovered Snapmaker U1 instances and also accepts manual input, such as `snapmaker-u1.0`, if the list is unavailable. Re-select the widget after the connection is established to refresh its suggestions.
 
 Existing VIS 1 views that use the former VIS 1 web-component widget have a compatibility template intended to preserve their settings; this path must be tested on the actual server. Export the VIS projects before updating. A VIS 2 view that used the VIS 1 adapter's web-component widget must be changed to use the VIS 2 adapter's widget; the two widgets have different saved types. The VIS 2 adapter's web component may still be listed under Web components in VIS 1.
 

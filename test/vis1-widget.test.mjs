@@ -44,8 +44,35 @@ test('instance selector lists only Snapmaker instances for new and existing widg
     reply({rows:[{id:'system.adapter.snapmaker-u1.0'},{id:'system.adapter.snapmaker-u1.3'},{id:'system.adapter.other.0'}]});
     for (const id of ['tplSnapmakerU1Spools','tplWebComponent_snapmaker-u1-vis1-spools']) {
         const options = w.$(w.document.getElementById(id)).data('vis-attrs-meta').instance.options;
-        assert.deepEqual(Array.from(options, x=>x.value),['','snapmaker-u1.0','snapmaker-u1.3']);
+        assert.deepEqual(Array.from(options),['snapmaker-u1.0','snapmaker-u1.3']);
     }
+    dom.window.close();
+});
+
+test('instance entry stays editable while the list is unavailable', () => {
+    const {dom,w,bridge} = setup();
+    delete w.vis.conn;
+    bridge.configure();
+    for (const id of ['tplSnapmakerU1Spools','tplWebComponent_snapmaker-u1-vis1-spools']) {
+        const tpl = w.document.getElementById(id);
+        assert.match(tpl.getAttribute('data-vis-attrs'), /(?:^|;)instance\/auto,snapmaker-u1\.0(?:;|$)/);
+        assert.equal(w.$(tpl).data('vis-attrs-meta').instance.label, 'Snapmaker U1 instance');
+    }
+    dom.window.close();
+});
+
+test('instance lookup retries when the VIS socket connects later', () => {
+    const {dom,w,bridge} = setup();
+    delete w.vis.conn;
+    let retry;
+    w.setTimeout = fn => { retry = fn; };
+    bridge.configure();
+    let reply;
+    w.vis.conn = {_socket:{emit(...args){reply = args.at(-1);}}};
+    retry();
+    reply(null,{rows:[{id:'system.adapter.snapmaker-u1.5'}]});
+    const meta = w.$(w.document.getElementById('tplSnapmakerU1Spools')).data('vis-attrs-meta');
+    assert.deepEqual(Array.from(meta.instance.options),['snapmaker-u1.5']);
     dom.window.close();
 });
 

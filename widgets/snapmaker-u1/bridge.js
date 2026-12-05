@@ -78,19 +78,26 @@
         configure: function () {
             if (!vis.editMode) return;
             setMetadata();
-            if (!vis.conn || !vis.conn._socket) return;
-            vis.conn._socket.emit('getObjectView','system','instance',{startkey:'system.adapter.snapmaker-u1.',endkey:'system.adapter.snapmaker-u1.\u9999'},function (error, result) {
+            var attempts = 0;
+            function loadInstances() {
+                if (!vis.conn || !vis.conn._socket) {
+                    if (++attempts < 40) root.setTimeout(loadInstances, 250);
+                    return;
+                }
+                vis.conn._socket.emit('getObjectView','system','instance',{startkey:'system.adapter.snapmaker-u1.',endkey:'system.adapter.snapmaker-u1.\u9999'},function (error, result) {
                 if (error || !result || !Array.isArray(result.rows)) return;
-                var options = [{value:'',label:'–'}];
+                var options = [];
                 result.rows.forEach(function (row) {
                     var id = row && (row.id || (row.value && row.value._id));
                     if (typeof id === 'string' && /^system\.adapter\.snapmaker-u1\.\d+$/.test(id)) {
                         id = id.replace(/^system\.adapter\./, '');
-                        options.push({value:id,label:id});
+                        options.push(id);
                     }
                 });
                 setMetadata(options);
-            });
+                });
+            }
+            loadInstances();
         }
     };
     vis.binds.snapmakerU1 = bridge;

@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Vorabversion 0.0.3 für einen Testserver. Die Farb- und Animationskorrekturen in 0.0.2 wurden vom Nutzer bestätigt; das eigene VIS-1-Widget-Set und die Unterstützung bestehender Widgets in 0.0.3 müssen noch auf einem Testserver geprüft werden. Keine npm-Veröffentlichung.
+Vorabversion 0.0.4 für einen Testserver. Sie behebt einen Fehler im VIS-1-Editor, durch den die Widget-Einstellungen bei nicht verfügbarer Instanzliste verschwinden konnten. Das eigene Widget-Set, die Unterstützung bestehender Widgets und diese Korrektur müssen noch auf dem Testserver geprüft werden. Die Farb- und Animationskorrekturen in 0.0.2 wurden vom Nutzer bestätigt. Keine npm-Veröffentlichung.
 
 ## Voraussetzungen
 
@@ -11,6 +11,8 @@ VIS 1.6.1, js-controller 7.2.5 und Snapmaker-U1-Adapter 0.0.14; Spoolman muss im
 ## Testinstallation
 
 Im ioBroker Admin im Expertenmodus unter Adapter „Installieren aus eigener URL“ öffnen und die GitHub-Adresse dieses Repositories auswählen. Eine Instanz dieses Widget-Adapters anlegen, falls sie nicht automatisch angelegt wird; VIS und VIS 2 neu starten. Im VIS-1-Editor das Widget im Set „snapmaker-u1“ hinzufügen und die Snapmaker-U1-Instanz wählen. Auf einer Testansicht zunächst mit mehreren Widget-Instanzen, Ansichtswechsel und Neustart prüfen. Nach dem Update muss die Browserseite gegebenenfalls neu geladen oder der Cache geleert werden.
+
+Das Instanzfeld schlägt gefundene Snapmaker-U1-Instanzen vor und erlaubt alternativ die manuelle Eingabe, zum Beispiel `snapmaker-u1.0`. Nach dem Herstellen der Verbindung das Widget erneut auswählen, um die Vorschläge zu aktualisieren.
 
 Für vorhandene VIS-1-Views mit dem früheren Web-Component-Widget gibt es eine Kompatibilitätsvorlage, die die Einstellungen erhalten soll; dieser Weg muss auf dem echten Server geprüft werden. Vor dem Update die VIS-Projekte exportieren. Falls in einer VIS-2-View das Web-Component-Widget des VIS-1-Adapters verwendet wurde, muss es durch das Widget des VIS-2-Adapters ersetzt werden; die gespeicherten Widget-Typen sind unterschiedlich. Die Web-Komponente des VIS-2-Adapters kann in VIS 1 weiterhin unter „Web components“ erscheinen.
 
