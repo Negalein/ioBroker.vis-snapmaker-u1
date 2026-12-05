@@ -2,7 +2,7 @@
 
 [Deutsch](README-de.md)
 
-Pre-release version 0.0.4 for a test server. It fixes a VIS 1 editor error that could hide the widget settings when the instance list was unavailable. The dedicated widget set, migration support and this fix still need verification on the test server. The color and animation fixes in 0.0.2 have been confirmed by the user. It has not been published to npm.
+Pre-release version 0.0.5 for a test server. It corrects the localized appearance settings. The user confirmed that the VIS 1 widget settings are visible again in 0.0.4 and that the color and animation fixes in 0.0.2 work. The translation changes and migration support still need verification on the test server. It has not been published to npm.
 
 ## Requirements
 

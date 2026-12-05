@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Vorabversion 0.0.4 für einen Testserver. Sie behebt einen Fehler im VIS-1-Editor, durch den die Widget-Einstellungen bei nicht verfügbarer Instanzliste verschwinden konnten. Das eigene Widget-Set, die Unterstützung bestehender Widgets und diese Korrektur müssen noch auf dem Testserver geprüft werden. Die Farb- und Animationskorrekturen in 0.0.2 wurden vom Nutzer bestätigt. Keine npm-Veröffentlichung.
+Vorabversion 0.0.5 für einen Testserver. Sie korrigiert die übersetzten Darstellungsoptionen. Der Nutzer hat bestätigt, dass die VIS-1-Widget-Einstellungen mit 0.0.4 wieder sichtbar sind und die Farb- und Animationskorrekturen in 0.0.2 funktionieren. Die Übersetzung und die Unterstützung bestehender Widgets müssen noch auf dem Testserver geprüft werden. Keine npm-Veröffentlichung.
 
 ## Voraussetzungen
 

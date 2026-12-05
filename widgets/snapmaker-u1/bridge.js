@@ -19,10 +19,24 @@
     };
     if (vis.editMode && root.systemDictionary) root.systemDictionary.group_snapmakerU1Appearance = {en:'Appearance',de:'Darstellung'};
 
-    function setMetadata(options) {
+    function translate(word) {
         var language = vis.language || root.systemLang || 'en';
+        return word[language] || word.en;
+    }
+
+    function setMetadata(options) {
         var meta = {};
-        Object.keys(words).forEach(function (name) { meta[name] = {label: words[name][language] || words[name].en}; });
+        Object.keys(words).forEach(function (name) {
+            meta[name] = {};
+            Object.defineProperty(meta[name], 'label', {enumerable:true, get:function () { return translate(words[name]); }});
+        });
+        Object.defineProperty(meta.appearanceTheme, 'options', {enumerable:true, get:function () {
+            return [
+                {value:'auto', label:translate({en:'Auto',de:'Auto'})},
+                {value:'light', label:translate({en:'Light',de:'Hell'})},
+                {value:'dark', label:translate({en:'Dark',de:'Dunkel'})}
+            ];
+        }});
         if (options) meta.instance.options = options;
         templateIds.forEach(function (id) {
             var tpl = root.document.getElementById(id);
@@ -76,8 +90,8 @@
             });
         },
         configure: function () {
-            if (!vis.editMode) return;
             setMetadata();
+            if (!vis.editMode) return;
             var attempts = 0;
             function loadInstances() {
                 if (!vis.conn || !vis.conn._socket) {

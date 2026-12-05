@@ -1,7 +1,7 @@
 {
   "common": {
-    "name": "vis-snapmaker-u1", "version": "0.0.4",
-    "news": { "0.0.4": { "en": "Fix missing VIS 1 widget settings when the instance list is unavailable", "de": "Fehlende VIS-1-Widget-Einstellungen bei nicht verfügbarer Instanzliste behoben" }, "0.0.3": { "en": "Add a dedicated VIS 1 widget set and preview", "de": "Eigenes VIS-1-Widget-Set mit Vorschaubild hinzugefügt" }, "0.0.2": { "en": "Fix eight-digit filament colors and projected spool rotation", "de": "Achtstellige Filamentfarben und perspektivische Spulendrehung korrigiert" } },
+    "name": "vis-snapmaker-u1", "version": "0.0.5",
+    "news": { "0.0.5": { "en": "Correct and localize VIS 1 appearance options", "de": "Darstellungsoptionen in VIS 1 korrigiert und übersetzt" }, "0.0.4": { "en": "Fix missing VIS 1 widget settings when the instance list is unavailable", "de": "Fehlende VIS-1-Widget-Einstellungen bei nicht verfügbarer Instanzliste behoben" }, "0.0.3": { "en": "Add a dedicated VIS 1 widget set and preview", "de": "Eigenes VIS-1-Widget-Set mit Vorschaubild hinzugefügt" }, "0.0.2": { "en": "Fix eight-digit filament colors and projected spool rotation", "de": "Achtstellige Filamentfarben und perspektivische Spulendrehung korrigiert" } },
     "titleLang": { "en": "Snapmaker U1 for VIS 1", "de": "Snapmaker U1 für VIS 1" },
     "desc": { "en": "Spoolman and AFC widget for VIS 1", "de": "Spoolman- und AFC-Widget für VIS 1" },
     "authors": ["Negalein"], "licenseInformation": { "license": "MIT", "type": "free" },
