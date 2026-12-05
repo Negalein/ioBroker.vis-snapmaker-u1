@@ -26,14 +26,14 @@
         }
       },
       "camera1State": {
-        "type": "text",
+        "type": "objectId",
         "label": {
           "en": "Camera 1 stream state ID",
           "de": "Kamera 1 Stream-Datenpunkt"
         },
         "help": {
-          "en": "Full camera streamUrl state ID from the selected Snapmaker instance",
-          "de": "Vollständiger streamUrl-Datenpunkt der ausgewählten Snapmaker-Instanz"
+          "en": "Choose a state containing a camera stream URL",
+          "de": "Datenpunkt mit einer Kamera-Stream-URL auswählen"
         }
       },
       "camera1Mode": {
@@ -55,14 +55,14 @@
         ]
       },
       "camera2State": {
-        "type": "text",
+        "type": "objectId",
         "label": {
           "en": "Camera 2 stream state ID",
           "de": "Kamera 2 Stream-Datenpunkt"
         },
         "help": {
-          "en": "Full camera streamUrl state ID from the selected Snapmaker instance",
-          "de": "Vollständiger streamUrl-Datenpunkt der ausgewählten Snapmaker-Instanz"
+          "en": "Choose a state containing a camera stream URL",
+          "de": "Datenpunkt mit einer Kamera-Stream-URL auswählen"
         }
       },
       "camera2Mode": {

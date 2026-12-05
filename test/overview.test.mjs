@@ -30,7 +30,7 @@ test('multiple overviews preserve instance, visual settings and independent subs
 });
 test('overview manifest and preview are included',async()=>{
     const html=await readFile(new URL('../widgets/snapmaker-u1.html',import.meta.url),'utf8');assert.match(html,/id="tplSnapmakerU1Overview"/);
-    const manifest=JSON.parse(await readFile(new URL('../admin/webcomponents/overview.json',import.meta.url)));assert.equal(manifest.tag,'snapmaker-u1-vis1-overview');assert.equal(manifest.settings.items.batteryOid.type,'text');
+    const manifest=JSON.parse(await readFile(new URL('../admin/webcomponents/overview.json',import.meta.url)));assert.equal(manifest.tag,'snapmaker-u1-vis1-overview');assert.equal(manifest.settings.items.batteryOid.type,'objectId');assert.match(html,/batteryOid\/id/);
     assert.match(await readFile(new URL('../widgets/snapmaker-u1/overview-preview.svg',import.meta.url),'utf8'),/<svg/);
 });
 

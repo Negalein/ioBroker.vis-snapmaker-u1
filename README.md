@@ -2,7 +2,7 @@
 
 [Deutsch](README-de.md)
 
-Pre-release 0.0.6 adds a printer overview and a preview / two-camera widget. Both need practical verification on the test server. The user confirmed the Spoolman widget works as desired. No npm release has been made.
+Pre-release 0.0.7 provides object selection for camera streams and the optional battery state. Verify these selectors and streams on the test server. No npm release has been made.
 
 ## Requirements
 
@@ -24,9 +24,11 @@ Filament colors accept six-digit RGB and eight-digit RGBA hex codes, with or wit
 
 ## Printer overview and cameras
 
-The overview shows the print job, progress (already supplied as percent), layers, Z position, four tool temperatures, bed and chamber temperatures, estimated remaining time and connectivity. Optional: enter the full object ID of a battery state. Missing estimates are shown as unknown. The widget is read-only.
+The overview shows the print job, progress (already supplied as percent), layers, Z position, four tool temperatures, bed and chamber temperatures, estimated remaining time and connectivity. Optionally select a battery state with the object picker. Missing estimates are shown as unknown. The widget is read-only.
 
-The media widget shows the native print preview and up to two camera streams. Select the Snapmaker instance, then enter each full camera stream state ID, for example `snapmaker-u1.0.cameras.<camera-id>.streamUrl`, and choose **WebRTC / HTML** or **MJPEG** for that camera. Leave a camera field blank if unused. Fullscreen depends on browser support. Cameras and preview URLs must be reachable by the display device; HTTPS mixed-content restrictions or stream server iframe policies may prevent display. Camera service compatibility and actual streams require testing. Automatic resolution switching is not implemented.
+The media widget shows the native print preview and up to two camera streams. Select the Snapmaker instance, then select each camera stream state with the object picker, for example `snapmaker-u1.0.cameras.<camera-id>.streamUrl`, and choose **WebRTC / HTML** or **MJPEG** for that camera. Leave a camera field blank if unused. Fullscreen depends on browser support. Cameras and preview URLs must be reachable by the display device; HTTPS mixed-content restrictions or stream server iframe policies may prevent display. Camera service compatibility and actual streams require testing. Automatic resolution switching is not implemented.
+
+Camera stream states may come from any adapter; the selected state must contain an HTTP(S) URL.
 
 ## Appearance
 

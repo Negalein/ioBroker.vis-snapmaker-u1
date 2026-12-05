@@ -26,7 +26,7 @@
         }
       },
       "batteryOid": {
-        "type": "text",
+        "type": "objectId",
         "label": {
           "en": "Optional battery state ID",
           "de": "Optionaler Batterie-Datenpunkt"

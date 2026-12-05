@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Vorabversion 0.0.6 ergänzt eine Druckerübersicht und ein Widget für Druckvorschau und zwei Kameras. Beide müssen noch praktisch auf dem Testserver geprüft werden. Der Nutzer hat bestätigt, dass das Spoolman-Widget wie gewünscht funktioniert. Keine npm-Veröffentlichung.
+Vorabversion 0.0.7 ergänzt die Datenpunktauswahl für Kamerastreams und den optionalen Akku. Die Auswahl und die Streams müssen auf dem Testserver geprüft werden. Keine npm-Veröffentlichung.
 
 ## Voraussetzungen
 
@@ -24,9 +24,11 @@ Filamentfarben werden als sechsstelliger RGB- oder achtstelliger RGBA-Hexcode mi
 
 ## Druckerübersicht und Kameras
 
-Die Übersicht zeigt Druckauftrag, Fortschritt (der Adapter liefert bereits Prozentwerte), Layer, Z-Position, vier Extrudertemperaturen, Bett- und Kammertemperatur, geschätzte Restzeit und Verbindungsstatus. Optional kann der vollständige Datenpunkt eines Akkus eingetragen werden. Fehlende Schätzungen werden als unbekannt angezeigt. Das Widget ist schreibgeschützt.
+Die Übersicht zeigt Druckauftrag, Fortschritt (der Adapter liefert bereits Prozentwerte), Layer, Z-Position, vier Extrudertemperaturen, Bett- und Kammertemperatur, geschätzte Restzeit und Verbindungsstatus. Optional kann der Datenpunkt eines Akkus über die Datenpunktauswahl gewählt werden. Fehlende Schätzungen werden als unbekannt angezeigt. Das Widget ist schreibgeschützt.
 
-Das Medien-Widget zeigt die native Druckvorschau und bis zu zwei Kamerastreams. Snapmaker-Instanz wählen und den vollständigen Stream-Datenpunkt jeder Kamera eintragen, beispielsweise `snapmaker-u1.0.cameras.<kamera-id>.streamUrl`. Für jede Kamera **WebRTC / HTML** oder **MJPEG** auswählen. Nicht benötigte Kamerafelder leer lassen. Vollbild hängt vom Browser ab. Kamera- und Vorschauladressen müssen vom Anzeigegerät erreichbar sein; HTTPS-Mixed-Content oder iframe-Regeln des Streamservers können die Anzeige verhindern. Die Kompatibilität der Kameradienste und echte Streams müssen getestet werden. Die automatische Auflösungsumschaltung ist noch nicht implementiert.
+Das Medien-Widget zeigt die native Druckvorschau und bis zu zwei Kamerastreams. Snapmaker-Instanz wählen und den Stream-Datenpunkt jeder Kamera über die Datenpunktauswahl auswählen, beispielsweise `snapmaker-u1.0.cameras.<kamera-id>.streamUrl`. Für jede Kamera **WebRTC / HTML** oder **MJPEG** auswählen. Nicht benötigte Kamerafelder leer lassen. Vollbild hängt vom Browser ab. Kamera- und Vorschauladressen müssen vom Anzeigegerät erreichbar sein; HTTPS-Mixed-Content oder iframe-Regeln des Streamservers können die Anzeige verhindern. Die Kompatibilität der Kameradienste und echte Streams müssen getestet werden. Die automatische Auflösungsumschaltung ist noch nicht implementiert.
+
+Kamera-Stream-Datenpunkte können aus beliebigen Adaptern stammen; der gewählte Datenpunkt muss eine HTTP(S)-URL enthalten.
 
 ## Darstellung
 

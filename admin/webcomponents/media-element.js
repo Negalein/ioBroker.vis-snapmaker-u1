@@ -2,10 +2,11 @@ import { SpoolElement } from './spool-element.js';
 
 const messages={de:{title:'Druckvorschau & Kameras',thumbnail:'Druckvorschau',camera:'Kamera',missing:'Keine Quelle ausgewählt',noPreview:'Keine Druckvorschau',fullscreen:'Vollbild',failed:'Vollbild nicht verfügbar'},en:{title:'Print preview & cameras',thumbnail:'Print preview',camera:'Camera',missing:'No source selected',noPreview:'No print preview',fullscreen:'Fullscreen',failed:'Fullscreen unavailable'}};
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
-export function cameraState(instance,id){
+export function cameraState(_instance,id){
     if(typeof id!=='string')return '';
-    const value=id.trim(),prefix=`${instance}.cameras.`;
-    return value.startsWith(prefix) && /^[a-zA-Z0-9_-]+\.streamUrl$/.test(value.slice(prefix.length)) ? value : '';
+    const value=id.trim();
+    // The editor chooses any ioBroker state; never subscribe to a wildcard pattern.
+    return value && value !== 'nothing_selected' && value.length <= 512 && !/[\x00-\x1f*?]/.test(value) ? value : '';
 }
 export function mediaUrl(raw){
     if(typeof raw!=='string' || !raw.trim())return '';

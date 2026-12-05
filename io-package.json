@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.6",
+    "version": "0.0.7",
     "news": {
+      "0.0.7": {
+        "en": "Add object selection for camera streams and battery",
+        "de": "Datenpunktauswahl für Kamerastreams und Akku ergänzt"
+      },
       "0.0.6": {
         "en": "Add printer overview and camera widgets",
         "de": "Druckerübersicht und Kamera-Widget hinzugefügt"
