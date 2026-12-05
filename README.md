@@ -14,6 +14,8 @@ In ioBroker Admin, enable expert mode, open **Adapters → Install from custom U
 
 The instance field suggests discovered Snapmaker U1 instances and also accepts manual input, such as `snapmaker-u1.0`, if the list is unavailable. Re-select the widget after the connection is established to refresh its suggestions.
 
+When updating an existing VIS 1 widget set, restart the VIS 1 instance and wait until it is running; then run `iobroker upload vis widgets` on the ioBroker host and hard-refresh the editor. VIS 1.6.1 copies installed widget files on startup but may not upload changed widget files when its widget-set configuration has not changed. This command uploads the synchronized VIS widget files; it does not install the new adapter version, so update the adapter first.
+
 Existing VIS 1 views that use the former VIS 1 web-component widget have a compatibility template intended to preserve their settings; this path must be tested on the actual server. Export the VIS projects before updating. A VIS 2 view that used the VIS 1 adapter's web-component widget must be changed to use the VIS 2 adapter's widget; the two widgets have different saved types. The VIS 2 adapter's web component may still be listed under Web components in VIS 1.
 
 The widget warns that displayed values may be stale when the connection is unavailable. If nominal capacity is missing, it does not invent a fill level. The warning thresholds are below 300 g (yellow) and below 100 g (red). Optional rotation indicates a print in progress and the selected AFC lane; it does not measure actual filament movement. Lane selection still needs confirmation on the printer. The radius and 3D view are approximations using uniform spool geometry.
