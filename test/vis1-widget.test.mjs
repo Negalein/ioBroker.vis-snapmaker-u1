@@ -32,6 +32,7 @@ test('VIS 1 package isolates its native set from VIS 2 and keeps the old templat
     assert.equal(newTemplate.getAttribute('data-vis-set'),'snapmaker-u1');
     assert.ok(newTemplate.classList.contains('vis-tpl'));
     assert.ok(!oldTemplate.classList.contains('vis-tpl'));
+    assert.ok(w.document.getElementById('tplSnapmakerU1Overview').classList.contains('vis-tpl'));
     assert.equal(oldTemplate.getAttribute('data-vis-attrs'),newTemplate.getAttribute('data-vis-attrs'));
     const preview = await readFile(new URL('../widgets/snapmaker-u1/preview.svg', import.meta.url),'utf8');
     assert.match(preview,/<svg\b/);
@@ -42,7 +43,7 @@ test('instance selector lists only Snapmaker instances for new and existing widg
     const {dom,w,bridge,reply} = setup();
     bridge.configure();
     reply({rows:[{id:'system.adapter.snapmaker-u1.0'},{id:'system.adapter.snapmaker-u1.3'},{id:'system.adapter.other.0'}]});
-    for (const id of ['tplSnapmakerU1Spools','tplWebComponent_snapmaker-u1-vis1-spools']) {
+    for (const id of ['tplSnapmakerU1Spools','tplWebComponent_snapmaker-u1-vis1-spools','tplSnapmakerU1Overview']) {
         const options = w.$(w.document.getElementById(id)).data('vis-attrs-meta').instance.options;
         assert.deepEqual(Array.from(options),['snapmaker-u1.0','snapmaker-u1.3']);
     }

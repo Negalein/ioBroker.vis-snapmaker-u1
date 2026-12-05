@@ -1,15 +1,36 @@
 {
   "name": "iobroker.vis-snapmaker-u1",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "type": "module",
-  "description": "Snapmaker U1 Spoolman widget for ioBroker VIS 1",
+  "description": "Snapmaker U1 widgets for ioBroker VIS 1",
   "license": "MIT",
   "author": "Negalein",
-  "repository": { "type": "git", "url": "https://github.com/Negalein/ioBroker.vis-snapmaker-u1.git" },
-  "keywords": ["iobroker", "vis", "snapmaker", "spoolman"],
-  "files": ["admin/", "widgets/", "io-package.json", "LICENSE", "README.md", "README-de.md"],
-  "scripts": { "test": "node --test test/*.test.mjs" },
-  "devDependencies": { "jsdom": "^26.1.0" },
-  "engines": { "node": ">=20" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Negalein/ioBroker.vis-snapmaker-u1.git"
+  },
+  "keywords": [
+    "iobroker",
+    "vis",
+    "snapmaker",
+    "spoolman"
+  ],
+  "files": [
+    "admin/",
+    "widgets/",
+    "io-package.json",
+    "LICENSE",
+    "README.md",
+    "README-de.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
 

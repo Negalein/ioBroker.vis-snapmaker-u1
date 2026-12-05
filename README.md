@@ -1,8 +1,8 @@
-# Snapmaker U1 Spoolman / AFC for VIS 1
+# Snapmaker U1 widgets for VIS 1
 
 [Deutsch](README-de.md)
 
-Pre-release version 0.0.5 for a test server. It corrects the localized appearance settings. The user confirmed that the VIS 1 widget settings are visible again in 0.0.4 and that the color and animation fixes in 0.0.2 work. The translation changes and migration support still need verification on the test server. It has not been published to npm.
+Pre-release 0.0.6 adds a printer overview and a preview / two-camera widget. Both need practical verification on the test server. The user confirmed the Spoolman widget works as desired. No npm release has been made.
 
 ## Requirements
 
@@ -21,6 +21,12 @@ Existing VIS 1 views that use the former VIS 1 web-component widget have a compa
 The widget warns that displayed values may be stale when the connection is unavailable. If nominal capacity is missing, it does not invent a fill level. The warning thresholds are below 300 g (yellow) and below 100 g (red). Optional rotation indicates a print in progress and the selected AFC lane; it does not measure actual filament movement. Lane selection still needs confirmation on the printer. The radius and 3D view are approximations using uniform spool geometry.
 
 Filament colors accept six-digit RGB and eight-digit RGBA hex codes, with or without `#`. The widget displays the RGB part opaquely to match the AFC color; it does not visualize filament transparency.
+
+## Printer overview and cameras
+
+The overview shows the print job, progress (already supplied as percent), layers, Z position, four tool temperatures, bed and chamber temperatures, estimated remaining time and connectivity. Optional: enter the full object ID of a battery state. Missing estimates are shown as unknown. The widget is read-only.
+
+The media widget shows the native print preview and up to two camera streams. Select the Snapmaker instance, then enter each full camera stream state ID, for example `snapmaker-u1.0.cameras.<camera-id>.streamUrl`, and choose **WebRTC / HTML** or **MJPEG** for that camera. Leave a camera field blank if unused. Fullscreen depends on browser support. Cameras and preview URLs must be reachable by the display device; HTTPS mixed-content restrictions or stream server iframe policies may prevent display. Camera service compatibility and actual streams require testing. Automatic resolution switching is not implemented.
 
 ## Appearance
 

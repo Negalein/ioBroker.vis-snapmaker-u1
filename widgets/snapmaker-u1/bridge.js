@@ -4,11 +4,14 @@
     if (!root.vis || !root.vis.binds) return;
     var vis = root.vis;
     var tag = 'snapmaker-u1-vis1-spools';
-    var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools'];
-    var fields = ['instance','animate','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
+    var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools', 'tplSnapmakerU1Overview', 'tplSnapmakerU1Media'];
+    var fields = ['instance','animate','batteryOid','camera1State','camera2State','camera1Mode','camera2Mode','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
     var bools = ['animate','fontItalic','fontUnderline'];
     var words = {
         instance:{en:'Snapmaker U1 instance',de:'Snapmaker-U1-Instanz'}, animate:{en:'Animate active spool',de:'Aktive Spule drehen'},
+        batteryOid:{en:'Optional battery state ID',de:'Optionaler Batterie-Datenpunkt'},
+        camera1State:{en:'Camera 1 stream state ID',de:'Kamera 1 Stream-Datenpunkt'}, camera2State:{en:'Camera 2 stream state ID',de:'Kamera 2 Stream-Datenpunkt'},
+        camera1Mode:{en:'Camera 1 format',de:'Kamera 1 Format'}, camera2Mode:{en:'Camera 2 format',de:'Kamera 2 Format'},
         appearanceTheme:{en:'Base theme',de:'Grunddesign'},
         panelColor:{en:'Panel background',de:'Panel-Hintergrund'}, cardColor:{en:'Card background',de:'Karten-Hintergrund'},
         textColor:{en:'Text color',de:'Textfarbe'}, mutedColor:{en:'Secondary text color',de:'Nebentextfarbe'},
@@ -37,6 +40,7 @@
                 {value:'dark', label:translate({en:'Dark',de:'Dunkel'})}
             ];
         }});
+        ['camera1Mode','camera2Mode'].forEach(function (name) { meta[name].options = [{value:'iframe',label:'WebRTC / HTML'},{value:'mjpeg',label:'MJPEG'}]; });
         if (options) meta.instance.options = options;
         templateIds.forEach(function (id) {
             var tpl = root.document.getElementById(id);
@@ -66,7 +70,7 @@
         loadComponent: function () {
             return import(new URL('../adapter/vis-snapmaker-u1/webcomponents/entry.js', root.document.baseURI).href);
         },
-        render: function (element, data) {
+        render: function (element, data, componentTag) {
             var target = element && !element.nodeType && typeof element.length === 'number' ? element[0] : element;
             if (!target) return;
             var config = settingsOf(data);
@@ -76,7 +80,7 @@
             bridge.loadComponent().then(function () {
                 if (cancelled || !target.isConnected) return;
                 if (!vis.webComponents || typeof vis.webComponents.getSocket !== 'function') throw new Error('VIS 1.6.1 Web Component socket unavailable');
-                var spool = root.document.createElement(tag);
+                var spool = root.document.createElement(componentTag || tag);
                 spool.socket = vis.webComponents.getSocket();
                 spool.settings = config.settings;
                 spool.theme = {type: inferTheme(target, config.theme)};
@@ -89,6 +93,8 @@
                 }
             });
         },
+        renderOverview: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-overview'); },
+        renderMedia: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-media'); },
         configure: function () {
             setMetadata();
             if (!vis.editMode) return;

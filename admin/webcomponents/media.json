@@ -1,0 +1,303 @@
+{
+  "manifestVersion": 1,
+  "tag": "snapmaker-u1-vis1-media",
+  "module": "./entry.js",
+  "name": {
+    "en": "Snapmaker U1 Preview & cameras",
+    "de": "Snapmaker U1 Druckvorschau & Kameras"
+  },
+  "description": {
+    "en": "Print preview and two camera streams",
+    "de": "Druckvorschau und zwei Kamerastreams"
+  },
+  "size": {
+    "width": 900,
+    "height": 300
+  },
+  "settings": {
+    "type": "panel",
+    "items": {
+      "instance": {
+        "type": "instance",
+        "adapter": "snapmaker-u1",
+        "label": {
+          "en": "Snapmaker U1 instance",
+          "de": "Snapmaker-U1-Instanz"
+        }
+      },
+      "camera1State": {
+        "type": "text",
+        "label": {
+          "en": "Camera 1 stream state ID",
+          "de": "Kamera 1 Stream-Datenpunkt"
+        },
+        "help": {
+          "en": "Full camera streamUrl state ID from the selected Snapmaker instance",
+          "de": "Vollständiger streamUrl-Datenpunkt der ausgewählten Snapmaker-Instanz"
+        }
+      },
+      "camera1Mode": {
+        "type": "select",
+        "default": "iframe",
+        "label": {
+          "en": "Camera 1 format",
+          "de": "Kamera 1 Format"
+        },
+        "options": [
+          {
+            "value": "iframe",
+            "label": "WebRTC / HTML"
+          },
+          {
+            "value": "mjpeg",
+            "label": "MJPEG"
+          }
+        ]
+      },
+      "camera2State": {
+        "type": "text",
+        "label": {
+          "en": "Camera 2 stream state ID",
+          "de": "Kamera 2 Stream-Datenpunkt"
+        },
+        "help": {
+          "en": "Full camera streamUrl state ID from the selected Snapmaker instance",
+          "de": "Vollständiger streamUrl-Datenpunkt der ausgewählten Snapmaker-Instanz"
+        }
+      },
+      "camera2Mode": {
+        "type": "select",
+        "default": "mjpeg",
+        "label": {
+          "en": "Camera 2 format",
+          "de": "Kamera 2 Format"
+        },
+        "options": [
+          {
+            "value": "iframe",
+            "label": "WebRTC / HTML"
+          },
+          {
+            "value": "mjpeg",
+            "label": "MJPEG"
+          }
+        ]
+      },
+      "appearance": {
+        "type": "header",
+        "text": {
+          "en": "Appearance",
+          "de": "Darstellung"
+        }
+      },
+      "appearanceTheme": {
+        "type": "select",
+        "default": "auto",
+        "label": {
+          "en": "Base theme",
+          "de": "Grunddesign"
+        },
+        "options": [
+          {
+            "value": "auto",
+            "label": {
+              "en": "Automatic",
+              "de": "Automatisch"
+            }
+          },
+          {
+            "value": "light",
+            "label": {
+              "en": "Light",
+              "de": "Hell"
+            }
+          },
+          {
+            "value": "dark",
+            "label": {
+              "en": "Dark",
+              "de": "Dunkel"
+            }
+          }
+        ]
+      },
+      "panelColor": {
+        "type": "color",
+        "label": {
+          "en": "Panel background",
+          "de": "Panel-Hintergrund"
+        },
+        "help": {
+          "en": "Empty uses the base theme",
+          "de": "Leer verwendet das Grunddesign"
+        }
+      },
+      "cardColor": {
+        "type": "color",
+        "label": {
+          "en": "Spool card background",
+          "de": "Spulenkarten-Hintergrund"
+        },
+        "help": {
+          "en": "Empty uses the base theme",
+          "de": "Leer verwendet das Grunddesign"
+        }
+      },
+      "textColor": {
+        "type": "color",
+        "label": {
+          "en": "Text color",
+          "de": "Textfarbe"
+        },
+        "help": {
+          "en": "Empty uses the base theme",
+          "de": "Leer verwendet das Grunddesign"
+        }
+      },
+      "mutedColor": {
+        "type": "color",
+        "label": {
+          "en": "Secondary text color",
+          "de": "Farbe für Nebentexte"
+        },
+        "help": {
+          "en": "Empty uses the base theme",
+          "de": "Leer verwendet das Grunddesign"
+        }
+      },
+      "fontPreset": {
+        "type": "select",
+        "default": "default",
+        "label": {
+          "en": "Font",
+          "de": "Schriftart"
+        },
+        "options": [
+          {
+            "value": "default",
+            "label": {
+              "en": "Default (Arial)",
+              "de": "Standard (Arial)"
+            }
+          },
+          {
+            "value": "arial",
+            "label": "Arial"
+          },
+          {
+            "value": "verdana",
+            "label": "Verdana"
+          },
+          {
+            "value": "trebuchet",
+            "label": "Trebuchet MS"
+          },
+          {
+            "value": "georgia",
+            "label": "Georgia"
+          },
+          {
+            "value": "times",
+            "label": "Times New Roman"
+          },
+          {
+            "value": "courier",
+            "label": "Courier New"
+          },
+          {
+            "value": "system",
+            "label": {
+              "en": "System font",
+              "de": "Systemschrift"
+            }
+          }
+        ]
+      },
+      "fontFamily": {
+        "type": "text",
+        "label": {
+          "en": "Custom font family",
+          "de": "Eigene Schriftart"
+        },
+        "help": {
+          "en": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
+          "de": "Optionaler Schriftname oder CSS-Schriftliste; hat Vorrang vor der Schriftauswahl. Die Schrift muss auf dem Anzeigegerät verfügbar sein."
+        }
+      },
+      "fontSize": {
+        "type": "number",
+        "min": 8,
+        "max": 60,
+        "step": 1,
+        "default": 14,
+        "label": {
+          "en": "Font size (px)",
+          "de": "Schriftgröße (px)"
+        }
+      },
+      "fontWeight": {
+        "type": "select",
+        "default": "400",
+        "label": {
+          "en": "Font weight",
+          "de": "Schriftstärke"
+        },
+        "options": [
+          {
+            "value": "400",
+            "label": {
+              "en": "Normal",
+              "de": "Normal"
+            }
+          },
+          {
+            "value": "500",
+            "label": {
+              "en": "Medium",
+              "de": "Mittel"
+            }
+          },
+          {
+            "value": "600",
+            "label": {
+              "en": "Semi-bold",
+              "de": "Halbfett"
+            }
+          },
+          {
+            "value": "700",
+            "label": {
+              "en": "Bold",
+              "de": "Fett"
+            }
+          },
+          {
+            "value": "800",
+            "label": {
+              "en": "Extra bold",
+              "de": "Extrafett"
+            }
+          }
+        ]
+      },
+      "fontItalic": {
+        "type": "checkbox",
+        "default": false,
+        "label": {
+          "en": "Italic",
+          "de": "Kursiv"
+        }
+      },
+      "fontUnderline": {
+        "type": "checkbox",
+        "default": false,
+        "label": {
+          "en": "Underline",
+          "de": "Unterstrichen"
+        }
+      }
+    }
+  },
+  "icon": "media-preview.svg"
+}
+
