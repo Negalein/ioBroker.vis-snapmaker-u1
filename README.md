@@ -2,13 +2,13 @@
 
 [Deutsch](README-de.md)
 
-Development candidate 0.0.10 for VIS 1. The VIS 1.5.6 compatibility changes require testing on an actual installation before release.
+Beta 0.0.10 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
 ## Requirements
 
-VIS 1.5.6 or newer, js-controller 7.2.5 and Snapmaker U1 adapter 0.0.14; Spoolman must be configured in the main adapter. The widget reads native states and does not write data. A browser with ES modules and Web Components is required; the VIS 1 Cordova app is not supported by its host. VIS 1.5.6 support is pending practical verification.
+VIS 1.5.6 or newer, js-controller 7.2.5 and Snapmaker U1 adapter 0.0.14; Spoolman must be configured in the main adapter. The widget reads native states and does not write data. A browser with ES modules and Web Components is required; the VIS 1 Cordova app is not supported by its host. Version 0.0.10 was tested with VIS 1.5.6 on an ioBroker test system.
 
 ## Test installation
 
@@ -20,7 +20,7 @@ When updating an existing VIS 1 widget set, restart the VIS 1 instance and wait 
 
 Existing VIS 1 views that use the former VIS 1 web-component widget have a compatibility template intended to preserve their settings; this path must be tested on the actual server. Export the VIS projects before updating. A VIS 2 view that used the VIS 1 adapter's web-component widget must be changed to use the VIS 2 adapter's widget; the two widgets have different saved types. The VIS 2 adapter's web component may still be listed under Web components in VIS 1.
 
-The widget warns that displayed values may be stale when the connection is unavailable. If nominal capacity is missing, it does not invent a fill level. The warning thresholds are below 300 g (yellow) and below 100 g (red). Optional rotation indicates a print in progress and the selected AFC lane; it does not measure actual filament movement. Lane selection still needs confirmation on the printer. The radius and 3D view are approximations using uniform spool geometry.
+The widget warns that displayed values may be stale when the printer connection is unavailable. If nominal capacity is missing, it does not invent a fill level. The warning thresholds are below 300 g (yellow) and below 100 g (red). Optional rotation indicates a print in progress and the selected AFC lane; it does not measure actual filament movement. The radius and 3D view are approximations using uniform spool geometry.
 
 Filament colors accept six-digit RGB and eight-digit RGBA hex codes, with or without `#`. The widget displays the RGB part opaquely to match the AFC color; it does not visualize filament transparency.
 
@@ -34,7 +34,7 @@ Camera stream states may come from any adapter; the selected state must contain 
 
 ## Appearance
 
-Each widget has its own appearance settings: automatic, light or dark base theme; panel, card, text, secondary text, warning and alarm colors; font selection or a custom font family, size, weight, italic and underline. Empty color fields use the base theme. A custom font family overrides the selection; the font must be installed or otherwise available on the display device. Filament colors continue to come from Spoolman. Check contrast when choosing custom colors. These editor settings still require testing in VIS 1.6.1.
+Each widget has its own appearance settings: automatic, light or dark base theme; panel, card, text, secondary text, warning and alarm colors; font selection or a custom font family, size, weight, italic and underline. Empty color fields use the base theme. A custom font family overrides the selection; the font must be installed or otherwise available on the display device. Filament colors continue to come from Spoolman. Check contrast when choosing custom colors.
 
 ## Development
 
@@ -42,9 +42,9 @@ Run `npm ci` and `npm test` in this repository. This package is independent and 
 
 ## Changelog
 
-### 0.0.10 (development)
+### 0.0.10
 
-- Add a legacy VIS data connection for testing with VIS 1.5.6.
+- Support VIS 1.5.6 with a compatible data connection and editor settings.
 - Remove the unnecessary VIS 2 restart and unused configuration value.
 
 ### 0.0.9
