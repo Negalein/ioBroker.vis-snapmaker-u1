@@ -185,6 +185,10 @@ test('VIS 1.5 refreshes active states after reconnect and uses scoped theme labe
     const tpl=w.document.getElementById('tplSnapmakerU1Spools');
     assert.match(tpl.getAttribute('data-vis-attrs'),/appearanceTheme\[auto\]\/custom,snapmakerU1\.editTheme/);
     assert.deepEqual({...bridge.editTheme('appearanceTheme').choices},{Auto:'auto',Hell:'light',Dunkel:'dark'});
+    const media=w.document.getElementById('tplSnapmakerU1Media');
+    assert.match(media.getAttribute('data-vis-attrs'),/camera1Mode\[iframe\]\/custom,snapmakerU1\.editCameraMode/);
+    assert.match(media.getAttribute('data-vis-attrs'),/camera2Mode\[mjpeg\]\/custom,snapmakerU1\.editCameraMode/);
+    assert.deepEqual({...bridge.editCameraMode('camera1Mode').choices},{'WebRTC / HTML':'iframe',MJPEG:'mjpeg'});
     assert.equal(w.systemDictionary.appearanceTheme.de,'Grunddesign');
     bridge.loadComponent=()=>Promise.resolve();
     const target=w.document.createElement('div');w.document.body.append(target);bridge.render(target,{});

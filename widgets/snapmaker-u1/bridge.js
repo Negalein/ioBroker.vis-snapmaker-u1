@@ -149,6 +149,8 @@
                 var attrs = tpl.getAttribute('data-vis-attrs');
                 if (!attrs) return;
                 attrs = attrs.replace('appearanceTheme[auto]/select,auto,light,dark', 'appearanceTheme[auto]/custom,snapmakerU1.editTheme');
+                attrs = attrs.replace('camera1Mode[iframe]/select,iframe,mjpeg', 'camera1Mode[iframe]/custom,snapmakerU1.editCameraMode');
+                attrs = attrs.replace('camera2Mode[mjpeg]/select,iframe,mjpeg', 'camera2Mode[mjpeg]/custom,snapmakerU1.editCameraMode');
                 if (options && options.length) attrs = attrs.replace(/instance\/auto(?:,[^;]*)?/, 'instance/auto,' + options.join(','));
                 tpl.setAttribute('data-vis-attrs', attrs);
             }
@@ -180,6 +182,9 @@
             choices[translate({en:'Light',de:'Hell'})] = 'light';
             choices[translate({en:'Dark',de:'Dunkel'})] = 'dark';
             return vis.editSelect(name, choices);
+        },
+        editCameraMode: function (name) {
+            return vis.editSelect(name, {'WebRTC / HTML':'iframe', MJPEG:'mjpeg'});
         },
         loadComponent: function () {
             return import(new URL('../adapter/vis-snapmaker-u1/webcomponents/entry.js', root.document.baseURI).href);
