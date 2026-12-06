@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Beta 0.0.8 für VIS 1. Druckerübersicht, Kameras und Spoolman sind enthalten; Kamerastreams und Einstellungen bitte auf dem eigenen Testsystem prüfen.
+Beta 0.0.9 für VIS 1. Druckerübersicht, Kameras und Spoolman sind enthalten; Kamerastreams und Einstellungen bitte auf dem eigenen Testsystem prüfen.
 
 [Snapmaker U1 – Herstellerinformationen](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -42,6 +42,10 @@ Jedes Widget besitzt eigene Einstellungen: automatisches, helles oder dunkles Gr
 
 ## Änderungen
 
+### 0.0.9
+
+- Verifizierte öffentliche Veröffentlichung vorbereiten.
+
 ### 0.0.8
 
 - Erste öffentliche Beta mit Druckerübersicht, Kamera- und Spoolman-Widgets vorbereitet.
@@ -49,4 +53,3 @@ Jedes Widget besitzt eigene Einstellungen: automatisches, helles oder dunkles Gr
 ## Lizenz
 
 MIT; siehe [LICENSE](LICENSE).
-

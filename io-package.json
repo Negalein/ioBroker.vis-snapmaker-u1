@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "news": {
+      "0.0.9": {
+        "en": "Prepare a verified public release.",
+        "de": "Verifizierte öffentliche Veröffentlichung vorbereiten.",
+        "ru": "Подготовка проверенного публичного выпуска.",
+        "pt": "Preparar uma versão pública verificada.",
+        "nl": "Een gecontroleerde openbare uitgave voorbereiden.",
+        "fr": "Préparer une publication publique vérifiée.",
+        "it": "Preparazione di una versione pubblica verificata.",
+        "es": "Preparar una publicación pública verificada.",
+        "pl": "Przygotowanie zweryfikowanego wydania publicznego.",
+        "uk": "Підготовка перевіреного публічного випуску.",
+        "zh-cn": "准备经过验证的公开版本。"
+      },
       "0.0.8": {
         "en": "Beta with printer overview, cameras and Spoolman.",
         "de": "Beta mit Druckerübersicht, Kameras und Spoolman.",
@@ -102,4 +115,3 @@
   },
   "instanceObjects": []
 }
-

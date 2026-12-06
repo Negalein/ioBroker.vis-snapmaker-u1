@@ -2,7 +2,7 @@
 
 [Deutsch](README-de.md)
 
-Beta 0.0.8 for VIS 1. Printer overview, cameras and Spoolman are included; verify camera streams and settings on your own test system.
+Beta 0.0.9 for VIS 1. Printer overview, cameras and Spoolman are included; verify camera streams and settings on your own test system.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -42,6 +42,10 @@ Run `npm ci` and `npm test` in this repository. This package is independent and 
 
 ## Changelog
 
+### 0.0.9
+
+- Prepare a verified public release.
+
 ### 0.0.8
 
 - Prepare the first public beta with printer overview, camera and Spoolman widgets.
@@ -49,4 +53,3 @@ Run `npm ci` and `npm test` in this repository. This package is independent and 
 ## License
 
 Copyright (c) 2026 Negalein <negalein@gmail.com>. MIT; see [LICENSE](LICENSE).
-
