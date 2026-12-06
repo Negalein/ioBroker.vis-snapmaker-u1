@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
+import { EventEmitter } from 'node:events';
 
 const html = await readFile(new URL('../widgets/snapmaker-u1.html', import.meta.url), 'utf8');
 const bridgeCode = await readFile(new URL('../widgets/snapmaker-u1/bridge.js', import.meta.url), 'utf8');
@@ -25,7 +26,9 @@ test('VIS 1 package isolates its native set from VIS 2 and keeps the old templat
     const {dom,w} = setup();
     assert.ok(!io.common.webComponents || io.common.webComponents.length === 0);
     assert.deepEqual(io.common.visWidgets.vis1Only.ignoreInVersions,[2]);
-    assert.equal(io.native.always,true);
+    assert.deepEqual(io.native,{});
+    assert.deepEqual(io.common.restartAdapters,['vis']);
+    assert.equal(io.common.dependencies.find(item => item.vis).vis,'>=1.5.6');
     assert.ok(pkg.files.includes('widgets/'));
     const newTemplate = w.document.getElementById('tplSnapmakerU1Spools');
     const oldTemplate = w.document.getElementById('tplWebComponent_snapmaker-u1-vis1-spools');
@@ -127,6 +130,76 @@ test('destroying before an async import finishes cannot resurrect a widget', asy
     w.$(outer).data('destroy')(); finish();
     await new Promise(resolve=>setImmediate(resolve));
     assert.equal(inner.children.length,0);
+    dom.window.close();
+});
+
+test('VIS 1.5 uses one shared connection, supports updates and releases subscriptions', async () => {
+    const {dom,w,bridge} = setup();
+    delete w.vis.webComponents;
+    const raw = new EventEmitter();
+    const subscribed = [], removed = [], requests = [];
+    w.vis.conn = {
+        _socket: raw, _isConnected: true,
+        subscribe(ids) { subscribed.push(Array.from(ids)); },
+        unsubscribe(ids) { removed.push(Array.from(ids)); },
+        getStates(ids, cb) { requests.push({ids:Array.from(ids), cb}); }
+    };
+    bridge.loadComponent = () => Promise.resolve();
+    const targets = [0,1].map(() => {const e=w.document.createElement('div');w.document.body.append(e);bridge.render(e,{});return e;});
+    await new Promise(resolve=>setImmediate(resolve));
+    const one = targets[0].firstElementChild.socket;
+    const two = targets[1].firstElementChild.socket;
+    assert.equal(one,two);
+    const events1=[], events2=[];
+    const h1=(id,state)=>events1.push([id,state.val]);
+    const h2=(id,state)=>events2.push([id,state.val]);
+    one.subscribeState(['a.0.value'], h1);
+    two.subscribeState(['a.0.value','a.0.other'], h2);
+    assert.deepEqual(subscribed,[['a.0.value*'],['a.0.other*']]);
+    const initial=one.getState('a.0.value');
+    raw.emit('stateChange','a.0.value',{val:42});
+    requests[0].cb(null,{'a.0.value':{val:10}});
+    assert.equal((await initial).val,10);
+    assert.deepEqual(events1,[['a.0.value',42]]);
+    assert.deepEqual(events2,[['a.0.value',42]]);
+    one.unsubscribeState(['a.0.value'], h1);
+    assert.deepEqual(removed,[]);
+    raw.emit('stateChange','a.0.value',{val:43});
+    assert.deepEqual(events1,[['a.0.value',42]]);
+    assert.deepEqual(events2,[['a.0.value',42],['a.0.value',43]]);
+    two.unsubscribeState(['a.0.value','a.0.other'], h2);
+    assert.deepEqual(removed,[['a.0.value*','a.0.other*']]);
+    assert.equal(raw.listenerCount('stateChange'),0);
+    assert.equal(raw.listenerCount('connect'),0);
+    dom.window.close();
+});
+
+test('VIS 1.5 refreshes active states after reconnect and uses scoped theme labels', async () => {
+    const {dom,w,bridge} = setup();
+    delete w.vis.webComponents;
+    w.vis.language='de';
+    const raw = new EventEmitter(), requests=[], subscriptions=[];
+    w.vis.conn={_socket:raw,_isConnected:true,subscribe:ids=>subscriptions.push(Array.from(ids)),unsubscribe(){},getStates(ids,cb){requests.push(cb);}};
+    w.vis.editSelect=(name,choices)=>({name,choices});
+    bridge.configure();
+    const tpl=w.document.getElementById('tplSnapmakerU1Spools');
+    assert.match(tpl.getAttribute('data-vis-attrs'),/appearanceTheme\[auto\]\/custom,snapmakerU1\.editTheme/);
+    assert.deepEqual({...bridge.editTheme('appearanceTheme').choices},{Auto:'auto',Hell:'light',Dunkel:'dark'});
+    assert.equal(w.systemDictionary.appearanceTheme.de,'Grunddesign');
+    bridge.loadComponent=()=>Promise.resolve();
+    const target=w.document.createElement('div');w.document.body.append(target);bridge.render(target,{});
+    await new Promise(resolve=>setImmediate(resolve));
+    const socket=target.firstElementChild.socket, events=[];
+    const handler=(id,state)=>events.push(state.val);
+    socket.subscribeState(['x'],handler);
+    requests[0](null,{x:{val:1}});
+    raw.emit('connect');
+    raw.emit('stateChange','x',{val:3});
+    requests[1](null,{x:{val:2}});
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.deepEqual(subscriptions,[['x*'],['x*']]);
+    assert.deepEqual(events,[3]);
+    socket.unsubscribeState(['x'],handler);
     dom.window.close();
 });
 

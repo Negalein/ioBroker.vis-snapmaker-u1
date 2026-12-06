@@ -1,4 +1,4 @@
-/* The VIS 1 widget-set wrapper uses VIS 1.6.1's own Web Component socket. */
+/* The VIS 1 widget-set wrapper supports both the legacy and web-component hosts. */
 (function (root) {
     'use strict';
     if (!root.vis || !root.vis.binds) return;
@@ -20,7 +20,107 @@
         fontSize:{en:'Font size (px)',de:'Schriftgröße (px)'}, fontWeight:{en:'Font weight',de:'Schriftstärke'},
         fontItalic:{en:'Italic',de:'Kursiv'}, fontUnderline:{en:'Underline',de:'Unterstrichen'}
     };
-    if (vis.editMode && root.systemDictionary) root.systemDictionary.group_snapmakerU1Appearance = {en:'Appearance',de:'Darstellung'};
+    if (vis.editMode && root.systemDictionary) {
+        root.systemDictionary.group_snapmakerU1Appearance = {en:'Appearance',de:'Darstellung'};
+        // VIS 1.5 does not understand vis-attrs-meta. Add only missing words,
+        // so other widget sets keep their existing dictionary entries.
+        Object.keys(words).forEach(function (name) {
+            if (!root.systemDictionary[name]) root.systemDictionary[name] = words[name];
+        });
+    }
+
+    // VIS 1.5 has no Web Component socket. Share one adapter for all widgets,
+    // with independent callbacks and a single underlying subscription per ID.
+    function createLegacySocket() {
+        var conn = vis.conn;
+        if (!conn || !conn._socket || typeof conn.getStates !== 'function') throw new Error('VIS connection unavailable');
+        var raw = conn._socket;
+        var listeners = new Map();
+        var pending = new Map();
+        var revisions = new Map();
+        var attached = false;
+        var retry;
+        function dispatch(id, state) {
+            if (!listeners.has(id)) return;
+            revisions.set(id, (revisions.get(id) || 0) + 1);
+            Array.from(listeners.get(id)).forEach(function (handler) { handler(id, state); });
+        }
+        function fetchStates(ids, notify) {
+            if (!ids.length) return Promise.resolve({});
+            var before = new Map(ids.map(function (id) { return [id, revisions.get(id) || 0]; }));
+            var request = new Promise(function (resolve) {
+                conn.getStates(ids, function (err, states) { resolve(!err && states ? states : {}); });
+            });
+            ids.forEach(function (id) { pending.set(id, request); });
+            request.then(function (states) {
+                ids.forEach(function (id) {
+                    if (pending.get(id) === request) pending.delete(id);
+                    if (notify && listeners.has(id) && before.get(id) === (revisions.get(id) || 0) && states[id] !== undefined) dispatch(id, states[id]);
+                });
+            });
+            return request;
+        }
+        function reconnect() {
+            root.clearTimeout(retry);
+            retry = undefined;
+            if (!listeners.size) return;
+            if (!conn._isConnected) {
+                retry = root.setTimeout(reconnect, 100);
+                return;
+            }
+            var ids = Array.from(listeners.keys());
+            conn.subscribe(ids.map(function (id) { return id + '*'; }));
+            fetchStates(ids, true);
+        }
+        function attach() {
+            if (attached) return;
+            raw.on('stateChange', dispatch);
+            raw.on('connect', reconnect);
+            attached = true;
+        }
+        function detach() {
+            if (!attached) return;
+            raw.off('stateChange', dispatch);
+            raw.off('connect', reconnect);
+            root.clearTimeout(retry);
+            retry = undefined;
+            attached = false;
+        }
+        return {
+            get systemLang() { return vis.language || root.systemLang || 'en'; },
+            subscribeState: function (ids, handler) {
+                var added = [];
+                ids.forEach(function (id) {
+                    if (!listeners.has(id)) { listeners.set(id, new Set()); added.push(id); }
+                    listeners.get(id).add(handler);
+                });
+                attach();
+                if (added.length && conn._isConnected) {
+                    // A distinct pattern avoids canceling an exact subscription used by VIS.
+                    conn.subscribe(added.map(function (id) { return id + '*'; }));
+                    fetchStates(added, false);
+                } else if (added.length && !retry) {
+                    reconnect();
+                }
+            },
+            unsubscribeState: function (ids, handler) {
+                var removed = [];
+                ids.forEach(function (id) {
+                    var callbacks = listeners.get(id);
+                    if (!callbacks) return;
+                    callbacks.delete(handler);
+                    if (!callbacks.size) { listeners.delete(id); revisions.delete(id); removed.push(id + '*'); }
+                });
+                if (removed.length && conn._isConnected) conn.unsubscribe(removed);
+                if (!listeners.size) detach();
+            },
+            getState: function (id) {
+                var request = pending.get(id) || (conn._isConnected ? fetchStates([id], false) : Promise.resolve({}));
+                return request.then(function (states) { return states[id] === undefined ? null : states[id]; });
+            }
+        };
+    }
+    var legacySocket;
 
     function translate(word) {
         var language = vis.language || root.systemLang || 'en';
@@ -45,6 +145,13 @@
         templateIds.forEach(function (id) {
             var tpl = root.document.getElementById(id);
             if (tpl && root.$) root.$(tpl).data('vis-attrs-meta', meta);
+            if (tpl && !vis.webComponents) {
+                var attrs = tpl.getAttribute('data-vis-attrs');
+                if (!attrs) return;
+                attrs = attrs.replace('appearanceTheme[auto]/select,auto,light,dark', 'appearanceTheme[auto]/custom,snapmakerU1.editTheme');
+                if (options && options.length) attrs = attrs.replace(/instance\/auto(?:,[^;]*)?/, 'instance/auto,' + options.join(','));
+                tpl.setAttribute('data-vis-attrs', attrs);
+            }
         });
     }
 
@@ -67,6 +174,13 @@
         return (Number(color[0]) * 299 + Number(color[1]) * 587 + Number(color[2]) * 114) / 1000 > 160 ? 'dark' : 'light';
     }
     var bridge = {
+        editTheme: function (name) {
+            var choices = {};
+            choices[translate({en:'Auto',de:'Auto'})] = 'auto';
+            choices[translate({en:'Light',de:'Hell'})] = 'light';
+            choices[translate({en:'Dark',de:'Dunkel'})] = 'dark';
+            return vis.editSelect(name, choices);
+        },
         loadComponent: function () {
             return import(new URL('../adapter/vis-snapmaker-u1/webcomponents/entry.js', root.document.baseURI).href);
         },
@@ -79,9 +193,8 @@
             if (widget && root.$) root.$(widget).data('destroy', function () { cancelled = true; target.replaceChildren(); });
             bridge.loadComponent().then(function () {
                 if (cancelled || !target.isConnected) return;
-                if (!vis.webComponents || typeof vis.webComponents.getSocket !== 'function') throw new Error('VIS 1.6.1 Web Component socket unavailable');
                 var spool = root.document.createElement(componentTag || tag);
-                spool.socket = vis.webComponents.getSocket();
+                spool.socket = vis.webComponents && typeof vis.webComponents.getSocket === 'function' ? vis.webComponents.getSocket() : (legacySocket || (legacySocket = createLegacySocket()));
                 spool.settings = config.settings;
                 spool.theme = {type: inferTheme(target, config.theme)};
                 spool.editMode = !!vis.editMode;

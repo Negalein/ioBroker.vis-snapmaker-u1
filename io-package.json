@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.9",
+    "version": "0.0.10",
     "news": {
+      "0.0.10": {
+        "en": "Add compatibility with VIS 1.5.6.",
+        "de": "Kompatibilität mit VIS 1.5.6 ergänzen."
+      },
       "0.0.9": {
         "en": "Prepare a verified public release.",
         "de": "Verifizierte öffentliche Veröffentlichung vorbereiten.",
@@ -83,12 +87,11 @@
         "js-controller": ">=7.2.5"
       },
       {
-        "vis": ">=1.6.1"
+        "vis": ">=1.5.6"
       }
     ],
     "restartAdapters": [
-      "vis",
-      "vis-2"
+      "vis"
     ],
     "visWidgets": {
       "vis1Only": {
@@ -110,8 +113,7 @@
       "spoolman"
     ]
   },
-  "native": {
-    "always": true
-  },
+  "native": {},
   "instanceObjects": []
 }
+

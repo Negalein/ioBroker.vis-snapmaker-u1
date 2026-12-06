@@ -2,17 +2,17 @@
 
 [Deutsch](README-de.md)
 
-Beta 0.0.9 for VIS 1. Printer overview, cameras and Spoolman are included; verify camera streams and settings on your own test system.
+Development candidate 0.0.10 for VIS 1. The VIS 1.5.6 compatibility changes require testing on an actual installation before release.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
 ## Requirements
 
-VIS 1.6.1, js-controller 7.2.5 and Snapmaker U1 adapter 0.0.14; Spoolman must be configured in the main adapter. The widget reads native states and does not write data. A browser with ES modules and Web Components is required; the VIS 1 Cordova app is not supported by its host.
+VIS 1.5.6 or newer, js-controller 7.2.5 and Snapmaker U1 adapter 0.0.14; Spoolman must be configured in the main adapter. The widget reads native states and does not write data. A browser with ES modules and Web Components is required; the VIS 1 Cordova app is not supported by its host. VIS 1.5.6 support is pending practical verification.
 
 ## Test installation
 
-When the adapter is available in the ioBroker latest repository, install it through ioBroker Admin. Create an instance of this widget adapter if one is not created automatically, then restart both VIS and VIS 2. In the VIS 1 editor, add the widget from the **snapmaker-u1** set and select the Snapmaker U1 instance. Start with a test view and check multiple widget instances, view changes and restarts. A browser refresh or cache clear may be needed after updating.
+When the adapter is available in the ioBroker latest repository, install it through ioBroker Admin. Create an instance of this widget adapter if one is not created automatically, then restart VIS. In the VIS 1 editor, add the widget from the **snapmaker-u1** set and select the Snapmaker U1 instance. Start with a test view and check multiple widget instances, view changes and restarts. A browser refresh or cache clear may be needed after updating.
 
 The instance field suggests discovered Snapmaker U1 instances and also accepts manual input, such as `snapmaker-u1.0`, if the list is unavailable. Re-select the widget after the connection is established to refresh its suggestions.
 
@@ -42,6 +42,11 @@ Run `npm ci` and `npm test` in this repository. This package is independent and 
 
 ## Changelog
 
+### 0.0.10 (development)
+
+- Add a legacy VIS data connection for testing with VIS 1.5.6.
+- Remove the unnecessary VIS 2 restart and unused configuration value.
+
 ### 0.0.9
 
 - Prepare a verified public release.
@@ -53,3 +58,4 @@ Run `npm ci` and `npm test` in this repository. This package is independent and 
 ## License
 
 Copyright (c) 2026 Negalein <negalein@gmail.com>. MIT; see [LICENSE](LICENSE).
+
