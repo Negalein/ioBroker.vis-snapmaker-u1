@@ -48,5 +48,5 @@ Run `npm ci` and `npm test` in this repository. This package is independent and 
 
 ## License
 
-Copyright (c) 2026 Negalein. MIT; see [LICENSE](LICENSE).
+Copyright (c) 2026 Negalein <negalein@gmail.com>. MIT; see [LICENSE](LICENSE).
 

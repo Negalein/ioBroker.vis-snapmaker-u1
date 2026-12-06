@@ -1,11 +1,11 @@
 name: Test and Release
 on:
   push:
-    branches: ['**']
+    branches: ['main', '*', 'codex/**']
     tags: ['v[0-9]+.[0-9]+.[0-9]+', 'v[0-9]+.[0-9]+.[0-9]+-**']
   pull_request: {}
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.ref }}
   cancel-in-progress: true
 jobs:
   check-and-lint:
