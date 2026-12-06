@@ -2,7 +2,9 @@
 
 [Deutsch](README-de.md)
 
-Pre-release 0.0.7 provides object selection for camera streams and the optional battery state. Verify these selectors and streams on the test server. No npm release has been made.
+Beta 0.0.8 for VIS 1. Printer overview, cameras and Spoolman are included; verify camera streams and settings on your own test system.
+
+[Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
 ## Requirements
 
@@ -10,7 +12,7 @@ VIS 1.6.1, js-controller 7.2.5 and Snapmaker U1 adapter 0.0.14; Spoolman must be
 
 ## Test installation
 
-In ioBroker Admin, enable expert mode, open **Adapters → Install from custom URL**, and select this repository's GitHub address. Create an instance of this widget adapter if one is not created automatically, then restart both VIS and VIS 2. In the VIS 1 editor, add the widget from the **snapmaker-u1** set and select the Snapmaker U1 instance. Start with a test view and check multiple widget instances, view changes and restarts. A browser refresh or cache clear may be needed after updating.
+When the adapter is available in the ioBroker latest repository, install it through ioBroker Admin. Create an instance of this widget adapter if one is not created automatically, then restart both VIS and VIS 2. In the VIS 1 editor, add the widget from the **snapmaker-u1** set and select the Snapmaker U1 instance. Start with a test view and check multiple widget instances, view changes and restarts. A browser refresh or cache clear may be needed after updating.
 
 The instance field suggests discovered Snapmaker U1 instances and also accepts manual input, such as `snapmaker-u1.0`, if the list is unavailable. Re-select the widget after the connection is established to refresh its suggestions.
 
@@ -37,4 +39,14 @@ Each widget has its own appearance settings: automatic, light or dark base theme
 ## Development
 
 Run `npm ci` and `npm test` in this repository. This package is independent and does not require the VIS 2 version. The source code is MIT licensed; see [LICENSE](LICENSE).
+
+## Changelog
+
+### 0.0.8
+
+- Prepare the first public beta with printer overview, camera and Spoolman widgets.
+
+## License
+
+Copyright (c) 2026 Negalein. MIT; see [LICENSE](LICENSE).
 

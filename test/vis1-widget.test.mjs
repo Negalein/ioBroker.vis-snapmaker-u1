@@ -23,7 +23,7 @@ function setup() {
 
 test('VIS 1 package isolates its native set from VIS 2 and keeps the old template', async () => {
     const {dom,w} = setup();
-    assert.deepEqual(io.common.webComponents, []);
+    assert.ok(!io.common.webComponents || io.common.webComponents.length === 0);
     assert.deepEqual(io.common.visWidgets.vis1Only.ignoreInVersions,[2]);
     assert.equal(io.native.always,true);
     assert.ok(pkg.files.includes('widgets/'));

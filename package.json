@@ -1,10 +1,10 @@
 {
   "name": "iobroker.vis-snapmaker-u1",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "type": "module",
   "description": "Snapmaker U1 widgets for ioBroker VIS 1",
   "license": "MIT",
-  "author": "Negalein",
+  "author": "Negalein <negalein@gmail.com>",
   "repository": {
     "type": "git",
     "url": "https://github.com/Negalein/ioBroker.vis-snapmaker-u1.git"
@@ -13,7 +13,8 @@
     "iobroker",
     "vis",
     "snapmaker",
-    "spoolman"
+    "spoolman",
+    "ioBroker"
   ],
   "files": [
     "admin/",
@@ -24,13 +25,19 @@
     "README-de.md"
   ],
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "test:package": "mocha test/package.cjs --exit"
   },
   "devDependencies": {
+    "@iobroker/testing": "^6.3.4",
     "jsdom": "^26.1.0"
   },
   "engines": {
     "node": ">=20"
+  },
+  "homepage": "https://github.com/Negalein/ioBroker.vis-snapmaker-u1",
+  "bugs": {
+    "url": "https://github.com/Negalein/ioBroker.vis-snapmaker-u1/issues"
   }
 }
 
