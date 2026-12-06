@@ -30,7 +30,8 @@ jobs:
       - run: npm test
   deploy:
     needs: [check-and-lint, adapter-tests]
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    # Opt in only after npm trusted publishing has been configured for this repository.
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && vars.NPM_TRUSTED_PUBLISHING == 'true'
     runs-on: ubuntu-latest
     permissions:
       id-token: write
