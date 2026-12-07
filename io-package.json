@@ -5,7 +5,16 @@
     "news": {
       "0.0.10": {
         "en": "Add compatibility with VIS 1.5.6.",
-        "de": "Kompatibilität mit VIS 1.5.6 ergänzen."
+        "de": "Kompatibilität mit VIS 1.5.6 ergänzen.",
+        "ru": "Добавлена совместимость с VIS 1.5.6.",
+        "pt": "Adicionar compatibilidade com o VIS 1.5.6.",
+        "nl": "Compatibiliteit met VIS 1.5.6 toevoegen.",
+        "fr": "Ajouter la compatibilité avec VIS 1.5.6.",
+        "it": "Aggiungere la compatibilità con VIS 1.5.6.",
+        "es": "Añadir compatibilidad con VIS 1.5.6.",
+        "pl": "Dodano zgodność z VIS 1.5.6.",
+        "uk": "Додано сумісність із VIS 1.5.6.",
+        "zh-cn": "添加对 VIS 1.5.6 的兼容支持。"
       },
       "0.0.9": {
         "en": "Prepare a verified public release.",
@@ -116,4 +125,3 @@
   "native": {},
   "instanceObjects": []
 }
-
