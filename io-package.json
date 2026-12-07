@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.10",
+    "version": "0.0.11",
     "news": {
+      "0.0.11": {
+        "en": "Complete translations of release notes.",
+        "de": "Übersetzungen der Versionshinweise vervollständigen.",
+        "ru": "Дополнены переводы примечаний к выпуску.",
+        "pt": "Completar as traduções das notas de versão.",
+        "nl": "Vertalingen van de releaseopmerkingen aanvullen.",
+        "fr": "Compléter les traductions des notes de version.",
+        "it": "Completare le traduzioni delle note di rilascio.",
+        "es": "Completar las traducciones de las notas de la versión.",
+        "pl": "Uzupełniono tłumaczenia informacji o wydaniu.",
+        "uk": "Доповнено переклади приміток до випуску.",
+        "zh-cn": "补全发行说明的翻译。"
+      },
       "0.0.10": {
         "en": "Add compatibility with VIS 1.5.6.",
         "de": "Kompatibilität mit VIS 1.5.6 ergänzen.",

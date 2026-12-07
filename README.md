@@ -2,7 +2,7 @@
 
 [Deutsch](README-de.md)
 
-Beta 0.0.10 for VIS 1. Printer overview, cameras and Spoolman are included.
+Beta 0.0.11 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -42,6 +42,10 @@ Run `npm ci` and `npm test` in this repository. This package is independent and 
 
 ## Changelog
 
+### 0.0.11
+
+- Complete translations of release notes.
+
 ### 0.0.10
 
 - Support VIS 1.5.6 with a compatible data connection and editor settings.
@@ -58,4 +62,3 @@ Run `npm ci` and `npm test` in this repository. This package is independent and 
 ## License
 
 Copyright (c) 2026 Negalein <negalein@gmail.com>. MIT; see [LICENSE](LICENSE).
-

@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Beta 0.0.10 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
+Beta 0.0.11 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 [Snapmaker U1 – Herstellerinformationen](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -42,6 +42,10 @@ Jedes Widget besitzt eigene Einstellungen: automatisches, helles oder dunkles Gr
 
 ## Änderungen
 
+### 0.0.11
+
+- Übersetzungen der Versionshinweise vervollständigt.
+
 ### 0.0.10
 
 - VIS 1.5.6 mit kompatibler Datenverbindung und Editor-Einstellungen unterstützen.
@@ -58,4 +62,3 @@ Jedes Widget besitzt eigene Einstellungen: automatisches, helles oder dunkles Gr
 ## Lizenz
 
 MIT; siehe [LICENSE](LICENSE).
-
