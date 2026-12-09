@@ -22,7 +22,7 @@
     "io-package.json",
     "LICENSE",
     "README.md",
-    "README-de.md"
+    "doc/"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -33,7 +33,7 @@
     "jsdom": "^26.1.0"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "homepage": "https://github.com/Negalein/ioBroker.vis-snapmaker-u1",
   "bugs": {

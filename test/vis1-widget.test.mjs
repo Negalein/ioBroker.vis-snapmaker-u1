@@ -92,6 +92,9 @@ test('theme options and widget labels follow the editor language without changin
         assert.equal(meta.appearanceTheme.label, 'Grunddesign');
         assert.equal(meta.instance.label, 'Snapmaker-U1-Instanz');
         assert.deepEqual(Array.from(meta.appearanceTheme.options, x=>[x.value,x.label]), [['auto','Auto'],['light','Hell'],['dark','Dunkel']]);
+        w.vis.language = 'fr';
+        assert.equal(meta.appearanceTheme.label, 'Base theme');
+        assert.deepEqual(Array.from(meta.appearanceTheme.options, x=>[x.value,x.label]), [['auto','Auto'],['light','Light'],['dark','Dark']]);
         w.vis.language = 'en';
     }
     dom.window.close();
@@ -206,4 +209,3 @@ test('VIS 1.5 refreshes active states after reconnect and uses scoped theme labe
     socket.unsubscribeState(['x'],handler);
     dom.window.close();
 });
-

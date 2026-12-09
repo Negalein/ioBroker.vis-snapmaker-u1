@@ -1,6 +1,10 @@
 import { windingRadius, normalizeColor, weightStatus } from './spool-model.js';
 
 const NS = 'http://www.w3.org/2000/svg';
+const labels = {
+    en: { connected:'Connected', offline:'Offline – values may be outdated', unknownConnection:'Connection unknown', active:'Active', ready:'Ready', unknown:'Unknown', noSpool:'No spool', noData:'No data', spool:'Spool', unknownMaterial:'Material unknown', unknownWeight:'Weight unknown' },
+    de: { connected:'Verbunden', offline:'Offline – Werte möglicherweise veraltet', unknownConnection:'Verbindung unbekannt', active:'Aktiv', ready:'Bereit', unknown:'Unbekannt', noSpool:'Keine Spule', noData:'Keine Daten', spool:'Spule', unknownMaterial:'Material unbekannt', unknownWeight:'Gewicht unbekannt' },
+};
 function svg(tag, attrs = {}) {
     const node = document.createElementNS(NS, tag);
     for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
@@ -26,6 +30,7 @@ export class SpoolView extends HTMLElement {
     set data(value) { this._data = value || {}; if (this.isConnected) this.render(); }
     get data() { return this._data; }
     render() {
+        const t = labels[String(this._socket?.systemLang || 'en').toLowerCase().startsWith('de') ? 'de' : 'en'];
         const style = document.createElement('style');
         style.textContent = `
             :host {display:block;width:100%;height:100%;font-family:var(--u1-font-family,Arial,sans-serif);font-size:var(--u1-font-size,14px);font-weight:var(--u1-font-weight,400);font-style:var(--u1-font-style,normal);text-decoration:var(--u1-text-decoration,none);color:var(--u1-text-color,#eaf0f5);--panel:var(--u1-panel-color,#17202a);--card:var(--u1-card-color,#202b36);--muted:var(--u1-muted-color,#aab8c5)}
@@ -42,7 +47,7 @@ export class SpoolView extends HTMLElement {
         const panel = document.createElement('div'); panel.className = 'panel';
         const title = document.createElement('h2'); title.textContent = 'Spoolman · AFC'; panel.append(title);
         const connection = document.createElement('div'); connection.className = 'meta';
-        connection.textContent = this._data.connected === true && this._data.apiConnected === true ? 'Verbunden' : this._data.connected === false || this._data.apiConnected === false ? 'Offline – Werte möglicherweise veraltet' : 'Verbindung unbekannt';
+        connection.textContent = this._data.connected === true && this._data.apiConnected === true ? t.connected : this._data.connected === false || this._data.apiConnected === false ? t.offline : t.unknownConnection;
         panel.append(connection);
         const grid = document.createElement('div'); grid.className = 'grid'; panel.append(grid);
         for (let i = 0; i < 4; i++) {
@@ -57,9 +62,9 @@ export class SpoolView extends HTMLElement {
             card.style.setProperty('--filament', color);
             const top = document.createElement('div'); top.className = 'top';
             const label = document.createElement('strong'); label.textContent = `Extruder ${i + 1}`;
-            const state = document.createElement('span'); state.textContent = selected ? 'Aktiv' : present ? 'Bereit' : '–'; top.append(label, state); card.append(top);
-            const name = document.createElement('div'); name.className = 'name'; name.textContent = present ? (s.name || 'Unbekannt') : s.active === false ? 'Keine Spule' : 'Keine Daten'; card.append(name);
-            const picture = svg('svg', { viewBox:'0 0 210 180', role:'img', 'aria-label': `Spule ${i + 1}` });
+            const state = document.createElement('span'); state.textContent = selected ? t.active : present ? t.ready : '–'; top.append(label, state); card.append(top);
+            const name = document.createElement('div'); name.className = 'name'; name.textContent = present ? (s.name || t.unknown) : s.active === false ? t.noSpool : t.noData; card.append(name);
+            const picture = svg('svg', { viewBox:'0 0 210 180', role:'img', 'aria-label': `${t.spool} ${i + 1}` });
             ellipse(picture, 112, 150, 73, 11, '#000', { opacity:'.2' });
             ellipse(picture, 128, 88, 59, 70, '#303943');
             picture.append(svg('path', { d:'M105 18 H128 V158 H105 Z', fill:'#333d47' }));
@@ -80,9 +85,9 @@ export class SpoolView extends HTMLElement {
             ellipse(face, 0, 0, 72, 72, 'none', {stroke:'#48525e','stroke-width':'8'});
             ellipse(face, 0, 0, 29, 29, '#3b4651');
             ellipse(face, 0, 0, 13, 13, '#151c23'); picture.append(face); card.append(picture);
-            const material = document.createElement('div'); material.textContent = present ? (s.material || 'Material unbekannt') : '–'; card.append(material);
+            const material = document.createElement('div'); material.textContent = present ? (s.material || t.unknownMaterial) : '–'; card.append(material);
             const weight = document.createElement('div'); weight.className = 'weight';
-            const w = document.createElement('span'); w.textContent = present && Number.isFinite(s.remaining_weight) && s.remaining_weight >= 0 ? `${Math.round(s.remaining_weight)} g` : 'Gewicht unbekannt';
+            const w = document.createElement('span'); w.textContent = present && Number.isFinite(s.remaining_weight) && s.remaining_weight >= 0 ? `${Math.round(s.remaining_weight)} g` : t.unknownWeight;
             const pct = document.createElement('span'); pct.textContent = radius === null ? '–' : `${Math.round(Math.min(1,s.remaining_weight/s.initial_weight)*100)} %`;
             weight.append(w,pct); card.append(weight);
             const meta = document.createElement('div'); meta.className='meta'; meta.textContent = s.lane || ''; card.append(meta); grid.append(card);
@@ -90,4 +95,3 @@ export class SpoolView extends HTMLElement {
         this.shadowRoot.replaceChildren(style, panel);
     }
 }
-

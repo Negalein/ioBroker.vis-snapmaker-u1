@@ -20,8 +20,15 @@
         fontSize:{en:'Font size (px)',de:'Schriftgröße (px)'}, fontWeight:{en:'Font weight',de:'Schriftstärke'},
         fontItalic:{en:'Italic',de:'Kursiv'}, fontUnderline:{en:'Underline',de:'Unterstrichen'}
     };
+    var supportedLanguages = ['ru','pt','nl','fr','it','es','pl','uk','zh-cn'];
+    Object.keys(words).forEach(function (name) {
+        supportedLanguages.forEach(function (language) { words[name][language] = words[name].en; });
+    });
     if (vis.editMode && root.systemDictionary) {
         root.systemDictionary.group_snapmakerU1Appearance = {en:'Appearance',de:'Darstellung'};
+        supportedLanguages.forEach(function (language) {
+            root.systemDictionary.group_snapmakerU1Appearance[language] = 'Appearance';
+        });
         // VIS 1.5 does not understand vis-attrs-meta. Add only missing words,
         // so other widget sets keep their existing dictionary entries.
         Object.keys(words).forEach(function (name) {
@@ -240,4 +247,3 @@
     };
     vis.binds.snapmakerU1 = bridge;
 })(window);
-

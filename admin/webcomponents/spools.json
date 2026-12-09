@@ -1,41 +1,562 @@
 {
-  "manifestVersion": 1, "tag": "snapmaker-u1-vis1-spools", "module": "./entry.js",
-  "name": { "en": "Snapmaker U1 Spoolman / AFC", "de": "Snapmaker U1 Spoolman / AFC" },
-  "description": { "en": "Four native Spoolman slots", "de": "Vier native Spoolman-Spulen" },
-  "size": { "width": 800, "height": 300 },
-  "settings": { "type": "panel", "items": {
-    "instance": { "type": "instance", "adapter": "snapmaker-u1", "label": { "en": "Snapmaker U1 instance", "de": "Snapmaker-U1-Instanz" } },
-    "animate": { "type": "checkbox", "default": false, "label": { "en": "Animate selected spool while printing", "de": "Aktive Spule während des Drucks drehen" } },
-    "appearance": { "type": "header", "text": { "en": "Appearance", "de": "Darstellung" } },
-    "appearanceTheme": { "type": "select", "default": "auto", "label": { "en": "Base theme", "de": "Grunddesign" }, "options": [
-      { "value": "auto", "label": { "en": "Automatic", "de": "Automatisch" } },
-      { "value": "light", "label": { "en": "Light", "de": "Hell" } },
-      { "value": "dark", "label": { "en": "Dark", "de": "Dunkel" } }
-    ] },
-    "panelColor": { "type": "color", "label": { "en": "Panel background", "de": "Panel-Hintergrund" }, "help": { "en": "Empty uses the base theme", "de": "Leer verwendet das Grunddesign" } },
-    "cardColor": { "type": "color", "label": { "en": "Spool card background", "de": "Spulenkarten-Hintergrund" }, "help": { "en": "Empty uses the base theme", "de": "Leer verwendet das Grunddesign" } },
-    "textColor": { "type": "color", "label": { "en": "Text color", "de": "Textfarbe" }, "help": { "en": "Empty uses the base theme", "de": "Leer verwendet das Grunddesign" } },
-    "mutedColor": { "type": "color", "label": { "en": "Secondary text color", "de": "Farbe für Nebentexte" }, "help": { "en": "Empty uses the base theme", "de": "Leer verwendet das Grunddesign" } },
-    "warningColor": { "type": "color", "label": { "en": "Warning border color", "de": "Rahmenfarbe Warnung" } },
-    "alarmColor": { "type": "color", "label": { "en": "Alarm border color", "de": "Rahmenfarbe Alarm" } },
-    "fontPreset": { "type": "select", "default": "default", "label": { "en": "Font", "de": "Schriftart" }, "options": [
-      { "value": "default", "label": { "en": "Default (Arial)", "de": "Standard (Arial)" } },
-      { "value": "arial", "label": "Arial" }, { "value": "verdana", "label": "Verdana" },
-      { "value": "trebuchet", "label": "Trebuchet MS" }, { "value": "georgia", "label": "Georgia" },
-      { "value": "times", "label": "Times New Roman" }, { "value": "courier", "label": "Courier New" },
-      { "value": "system", "label": { "en": "System font", "de": "Systemschrift" } }
-    ] },
-    "fontFamily": { "type": "text", "label": { "en": "Custom font family", "de": "Eigene Schriftart" }, "help": { "en": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.", "de": "Optionaler Schriftname oder CSS-Schriftliste; hat Vorrang vor der Schriftauswahl. Die Schrift muss auf dem Anzeigegerät verfügbar sein." } },
-    "fontSize": { "type": "number", "min": 8, "max": 60, "step": 1, "default": 14, "label": { "en": "Font size (px)", "de": "Schriftgröße (px)" } },
-    "fontWeight": { "type": "select", "default": "400", "label": { "en": "Font weight", "de": "Schriftstärke" }, "options": [
-      { "value": "400", "label": { "en": "Normal", "de": "Normal" } },
-      { "value": "500", "label": { "en": "Medium", "de": "Mittel" } },
-      { "value": "600", "label": { "en": "Semi-bold", "de": "Halbfett" } },
-      { "value": "700", "label": { "en": "Bold", "de": "Fett" } },
-      { "value": "800", "label": { "en": "Extra bold", "de": "Extrafett" } }
-    ] },
-    "fontItalic": { "type": "checkbox", "default": false, "label": { "en": "Italic", "de": "Kursiv" } },
-    "fontUnderline": { "type": "checkbox", "default": false, "label": { "en": "Underline", "de": "Unterstrichen" } }
-  } }
+  "manifestVersion": 1,
+  "tag": "snapmaker-u1-vis1-spools",
+  "module": "./entry.js",
+  "name": {
+    "en": "Snapmaker U1 Spoolman / AFC",
+    "de": "Snapmaker U1 Spoolman / AFC",
+    "ru": "Snapmaker U1 Spoolman / AFC",
+    "pt": "Snapmaker U1 Spoolman / AFC",
+    "nl": "Snapmaker U1 Spoolman / AFC",
+    "fr": "Snapmaker U1 Spoolman / AFC",
+    "it": "Snapmaker U1 Spoolman / AFC",
+    "es": "Snapmaker U1 Spoolman / AFC",
+    "pl": "Snapmaker U1 Spoolman / AFC",
+    "uk": "Snapmaker U1 Spoolman / AFC",
+    "zh-cn": "Snapmaker U1 Spoolman / AFC"
+  },
+  "description": {
+    "en": "Four native Spoolman slots",
+    "de": "Vier native Spoolman-Spulen",
+    "ru": "Four native Spoolman slots",
+    "pt": "Four native Spoolman slots",
+    "nl": "Four native Spoolman slots",
+    "fr": "Four native Spoolman slots",
+    "it": "Four native Spoolman slots",
+    "es": "Four native Spoolman slots",
+    "pl": "Four native Spoolman slots",
+    "uk": "Four native Spoolman slots",
+    "zh-cn": "Four native Spoolman slots"
+  },
+  "size": {
+    "width": 800,
+    "height": 300
+  },
+  "settings": {
+    "type": "panel",
+    "items": {
+      "instance": {
+        "type": "instance",
+        "adapter": "snapmaker-u1",
+        "label": {
+          "en": "Snapmaker U1 instance",
+          "de": "Snapmaker-U1-Instanz",
+          "ru": "Snapmaker U1 instance",
+          "pt": "Snapmaker U1 instance",
+          "nl": "Snapmaker U1 instance",
+          "fr": "Snapmaker U1 instance",
+          "it": "Snapmaker U1 instance",
+          "es": "Snapmaker U1 instance",
+          "pl": "Snapmaker U1 instance",
+          "uk": "Snapmaker U1 instance",
+          "zh-cn": "Snapmaker U1 instance"
+        }
+      },
+      "animate": {
+        "type": "checkbox",
+        "default": false,
+        "label": {
+          "en": "Animate selected spool while printing",
+          "de": "Aktive Spule während des Drucks drehen",
+          "ru": "Animate selected spool while printing",
+          "pt": "Animate selected spool while printing",
+          "nl": "Animate selected spool while printing",
+          "fr": "Animate selected spool while printing",
+          "it": "Animate selected spool while printing",
+          "es": "Animate selected spool while printing",
+          "pl": "Animate selected spool while printing",
+          "uk": "Animate selected spool while printing",
+          "zh-cn": "Animate selected spool while printing"
+        }
+      },
+      "appearance": {
+        "type": "header",
+        "text": {
+          "en": "Appearance",
+          "de": "Darstellung",
+          "ru": "Appearance",
+          "pt": "Appearance",
+          "nl": "Appearance",
+          "fr": "Appearance",
+          "it": "Appearance",
+          "es": "Appearance",
+          "pl": "Appearance",
+          "uk": "Appearance",
+          "zh-cn": "Appearance"
+        }
+      },
+      "appearanceTheme": {
+        "type": "select",
+        "default": "auto",
+        "label": {
+          "en": "Base theme",
+          "de": "Grunddesign",
+          "ru": "Base theme",
+          "pt": "Base theme",
+          "nl": "Base theme",
+          "fr": "Base theme",
+          "it": "Base theme",
+          "es": "Base theme",
+          "pl": "Base theme",
+          "uk": "Base theme",
+          "zh-cn": "Base theme"
+        },
+        "options": [
+          {
+            "value": "auto",
+            "label": {
+              "en": "Automatic",
+              "de": "Automatisch",
+              "ru": "Automatic",
+              "pt": "Automatic",
+              "nl": "Automatic",
+              "fr": "Automatic",
+              "it": "Automatic",
+              "es": "Automatic",
+              "pl": "Automatic",
+              "uk": "Automatic",
+              "zh-cn": "Automatic"
+            }
+          },
+          {
+            "value": "light",
+            "label": {
+              "en": "Light",
+              "de": "Hell",
+              "ru": "Light",
+              "pt": "Light",
+              "nl": "Light",
+              "fr": "Light",
+              "it": "Light",
+              "es": "Light",
+              "pl": "Light",
+              "uk": "Light",
+              "zh-cn": "Light"
+            }
+          },
+          {
+            "value": "dark",
+            "label": {
+              "en": "Dark",
+              "de": "Dunkel",
+              "ru": "Dark",
+              "pt": "Dark",
+              "nl": "Dark",
+              "fr": "Dark",
+              "it": "Dark",
+              "es": "Dark",
+              "pl": "Dark",
+              "uk": "Dark",
+              "zh-cn": "Dark"
+            }
+          }
+        ]
+      },
+      "panelColor": {
+        "type": "color",
+        "label": {
+          "en": "Panel background",
+          "de": "Panel-Hintergrund",
+          "ru": "Panel background",
+          "pt": "Panel background",
+          "nl": "Panel background",
+          "fr": "Panel background",
+          "it": "Panel background",
+          "es": "Panel background",
+          "pl": "Panel background",
+          "uk": "Panel background",
+          "zh-cn": "Panel background"
+        },
+        "help": {
+          "en": "Empty uses the base theme",
+          "de": "Leer verwendet das Grunddesign",
+          "ru": "Empty uses the base theme",
+          "pt": "Empty uses the base theme",
+          "nl": "Empty uses the base theme",
+          "fr": "Empty uses the base theme",
+          "it": "Empty uses the base theme",
+          "es": "Empty uses the base theme",
+          "pl": "Empty uses the base theme",
+          "uk": "Empty uses the base theme",
+          "zh-cn": "Empty uses the base theme"
+        }
+      },
+      "cardColor": {
+        "type": "color",
+        "label": {
+          "en": "Spool card background",
+          "de": "Spulenkarten-Hintergrund",
+          "ru": "Spool card background",
+          "pt": "Spool card background",
+          "nl": "Spool card background",
+          "fr": "Spool card background",
+          "it": "Spool card background",
+          "es": "Spool card background",
+          "pl": "Spool card background",
+          "uk": "Spool card background",
+          "zh-cn": "Spool card background"
+        },
+        "help": {
+          "en": "Empty uses the base theme",
+          "de": "Leer verwendet das Grunddesign",
+          "ru": "Empty uses the base theme",
+          "pt": "Empty uses the base theme",
+          "nl": "Empty uses the base theme",
+          "fr": "Empty uses the base theme",
+          "it": "Empty uses the base theme",
+          "es": "Empty uses the base theme",
+          "pl": "Empty uses the base theme",
+          "uk": "Empty uses the base theme",
+          "zh-cn": "Empty uses the base theme"
+        }
+      },
+      "textColor": {
+        "type": "color",
+        "label": {
+          "en": "Text color",
+          "de": "Textfarbe",
+          "ru": "Text color",
+          "pt": "Text color",
+          "nl": "Text color",
+          "fr": "Text color",
+          "it": "Text color",
+          "es": "Text color",
+          "pl": "Text color",
+          "uk": "Text color",
+          "zh-cn": "Text color"
+        },
+        "help": {
+          "en": "Empty uses the base theme",
+          "de": "Leer verwendet das Grunddesign",
+          "ru": "Empty uses the base theme",
+          "pt": "Empty uses the base theme",
+          "nl": "Empty uses the base theme",
+          "fr": "Empty uses the base theme",
+          "it": "Empty uses the base theme",
+          "es": "Empty uses the base theme",
+          "pl": "Empty uses the base theme",
+          "uk": "Empty uses the base theme",
+          "zh-cn": "Empty uses the base theme"
+        }
+      },
+      "mutedColor": {
+        "type": "color",
+        "label": {
+          "en": "Secondary text color",
+          "de": "Farbe für Nebentexte",
+          "ru": "Secondary text color",
+          "pt": "Secondary text color",
+          "nl": "Secondary text color",
+          "fr": "Secondary text color",
+          "it": "Secondary text color",
+          "es": "Secondary text color",
+          "pl": "Secondary text color",
+          "uk": "Secondary text color",
+          "zh-cn": "Secondary text color"
+        },
+        "help": {
+          "en": "Empty uses the base theme",
+          "de": "Leer verwendet das Grunddesign",
+          "ru": "Empty uses the base theme",
+          "pt": "Empty uses the base theme",
+          "nl": "Empty uses the base theme",
+          "fr": "Empty uses the base theme",
+          "it": "Empty uses the base theme",
+          "es": "Empty uses the base theme",
+          "pl": "Empty uses the base theme",
+          "uk": "Empty uses the base theme",
+          "zh-cn": "Empty uses the base theme"
+        }
+      },
+      "warningColor": {
+        "type": "color",
+        "label": {
+          "en": "Warning border color",
+          "de": "Rahmenfarbe Warnung",
+          "ru": "Warning border color",
+          "pt": "Warning border color",
+          "nl": "Warning border color",
+          "fr": "Warning border color",
+          "it": "Warning border color",
+          "es": "Warning border color",
+          "pl": "Warning border color",
+          "uk": "Warning border color",
+          "zh-cn": "Warning border color"
+        }
+      },
+      "alarmColor": {
+        "type": "color",
+        "label": {
+          "en": "Alarm border color",
+          "de": "Rahmenfarbe Alarm",
+          "ru": "Alarm border color",
+          "pt": "Alarm border color",
+          "nl": "Alarm border color",
+          "fr": "Alarm border color",
+          "it": "Alarm border color",
+          "es": "Alarm border color",
+          "pl": "Alarm border color",
+          "uk": "Alarm border color",
+          "zh-cn": "Alarm border color"
+        }
+      },
+      "fontPreset": {
+        "type": "select",
+        "default": "default",
+        "label": {
+          "en": "Font",
+          "de": "Schriftart",
+          "ru": "Font",
+          "pt": "Font",
+          "nl": "Font",
+          "fr": "Font",
+          "it": "Font",
+          "es": "Font",
+          "pl": "Font",
+          "uk": "Font",
+          "zh-cn": "Font"
+        },
+        "options": [
+          {
+            "value": "default",
+            "label": {
+              "en": "Default (Arial)",
+              "de": "Standard (Arial)",
+              "ru": "Default (Arial)",
+              "pt": "Default (Arial)",
+              "nl": "Default (Arial)",
+              "fr": "Default (Arial)",
+              "it": "Default (Arial)",
+              "es": "Default (Arial)",
+              "pl": "Default (Arial)",
+              "uk": "Default (Arial)",
+              "zh-cn": "Default (Arial)"
+            }
+          },
+          {
+            "value": "arial",
+            "label": "Arial"
+          },
+          {
+            "value": "verdana",
+            "label": "Verdana"
+          },
+          {
+            "value": "trebuchet",
+            "label": "Trebuchet MS"
+          },
+          {
+            "value": "georgia",
+            "label": "Georgia"
+          },
+          {
+            "value": "times",
+            "label": "Times New Roman"
+          },
+          {
+            "value": "courier",
+            "label": "Courier New"
+          },
+          {
+            "value": "system",
+            "label": {
+              "en": "System font",
+              "de": "Systemschrift",
+              "ru": "System font",
+              "pt": "System font",
+              "nl": "System font",
+              "fr": "System font",
+              "it": "System font",
+              "es": "System font",
+              "pl": "System font",
+              "uk": "System font",
+              "zh-cn": "System font"
+            }
+          }
+        ]
+      },
+      "fontFamily": {
+        "type": "text",
+        "label": {
+          "en": "Custom font family",
+          "de": "Eigene Schriftart",
+          "ru": "Custom font family",
+          "pt": "Custom font family",
+          "nl": "Custom font family",
+          "fr": "Custom font family",
+          "it": "Custom font family",
+          "es": "Custom font family",
+          "pl": "Custom font family",
+          "uk": "Custom font family",
+          "zh-cn": "Custom font family"
+        },
+        "help": {
+          "en": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
+          "de": "Optionaler Schriftname oder CSS-Schriftliste; hat Vorrang vor der Schriftauswahl. Die Schrift muss auf dem Anzeigegerät verfügbar sein.",
+          "ru": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
+          "pt": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
+          "nl": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
+          "fr": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
+          "it": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
+          "es": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
+          "pl": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
+          "uk": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
+          "zh-cn": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device."
+        }
+      },
+      "fontSize": {
+        "type": "number",
+        "min": 8,
+        "max": 60,
+        "step": 1,
+        "default": 14,
+        "label": {
+          "en": "Font size (px)",
+          "de": "Schriftgröße (px)",
+          "ru": "Font size (px)",
+          "pt": "Font size (px)",
+          "nl": "Font size (px)",
+          "fr": "Font size (px)",
+          "it": "Font size (px)",
+          "es": "Font size (px)",
+          "pl": "Font size (px)",
+          "uk": "Font size (px)",
+          "zh-cn": "Font size (px)"
+        }
+      },
+      "fontWeight": {
+        "type": "select",
+        "default": "400",
+        "label": {
+          "en": "Font weight",
+          "de": "Schriftstärke",
+          "ru": "Font weight",
+          "pt": "Font weight",
+          "nl": "Font weight",
+          "fr": "Font weight",
+          "it": "Font weight",
+          "es": "Font weight",
+          "pl": "Font weight",
+          "uk": "Font weight",
+          "zh-cn": "Font weight"
+        },
+        "options": [
+          {
+            "value": "400",
+            "label": {
+              "en": "Normal",
+              "de": "Normal",
+              "ru": "Normal",
+              "pt": "Normal",
+              "nl": "Normal",
+              "fr": "Normal",
+              "it": "Normal",
+              "es": "Normal",
+              "pl": "Normal",
+              "uk": "Normal",
+              "zh-cn": "Normal"
+            }
+          },
+          {
+            "value": "500",
+            "label": {
+              "en": "Medium",
+              "de": "Mittel",
+              "ru": "Medium",
+              "pt": "Medium",
+              "nl": "Medium",
+              "fr": "Medium",
+              "it": "Medium",
+              "es": "Medium",
+              "pl": "Medium",
+              "uk": "Medium",
+              "zh-cn": "Medium"
+            }
+          },
+          {
+            "value": "600",
+            "label": {
+              "en": "Semi-bold",
+              "de": "Halbfett",
+              "ru": "Semi-bold",
+              "pt": "Semi-bold",
+              "nl": "Semi-bold",
+              "fr": "Semi-bold",
+              "it": "Semi-bold",
+              "es": "Semi-bold",
+              "pl": "Semi-bold",
+              "uk": "Semi-bold",
+              "zh-cn": "Semi-bold"
+            }
+          },
+          {
+            "value": "700",
+            "label": {
+              "en": "Bold",
+              "de": "Fett",
+              "ru": "Bold",
+              "pt": "Bold",
+              "nl": "Bold",
+              "fr": "Bold",
+              "it": "Bold",
+              "es": "Bold",
+              "pl": "Bold",
+              "uk": "Bold",
+              "zh-cn": "Bold"
+            }
+          },
+          {
+            "value": "800",
+            "label": {
+              "en": "Extra bold",
+              "de": "Extrafett",
+              "ru": "Extra bold",
+              "pt": "Extra bold",
+              "nl": "Extra bold",
+              "fr": "Extra bold",
+              "it": "Extra bold",
+              "es": "Extra bold",
+              "pl": "Extra bold",
+              "uk": "Extra bold",
+              "zh-cn": "Extra bold"
+            }
+          }
+        ]
+      },
+      "fontItalic": {
+        "type": "checkbox",
+        "default": false,
+        "label": {
+          "en": "Italic",
+          "de": "Kursiv",
+          "ru": "Italic",
+          "pt": "Italic",
+          "nl": "Italic",
+          "fr": "Italic",
+          "it": "Italic",
+          "es": "Italic",
+          "pl": "Italic",
+          "uk": "Italic",
+          "zh-cn": "Italic"
+        }
+      },
+      "fontUnderline": {
+        "type": "checkbox",
+        "default": false,
+        "label": {
+          "en": "Underline",
+          "de": "Unterstrichen",
+          "ru": "Underline",
+          "pt": "Underline",
+          "nl": "Underline",
+          "fr": "Underline",
+          "it": "Underline",
+          "es": "Underline",
+          "pl": "Underline",
+          "uk": "Underline",
+          "zh-cn": "Underline"
+        }
+      }
+    }
+  }
 }
-

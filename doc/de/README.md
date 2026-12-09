@@ -1,6 +1,6 @@
 # Snapmaker-U1-Widgets für VIS 1
 
-[English](README.md)
+[English](../../README.md)
 
 Beta 0.0.11 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
@@ -35,30 +35,3 @@ Kamera-Stream-Datenpunkte können aus beliebigen Adaptern stammen; der gewählte
 ## Darstellung
 
 Jedes Widget besitzt eigene Einstellungen: automatisches, helles oder dunkles Grunddesign; Farben für Panel, Karten, Text, Nebentext, Warnung und Alarm; Schriftauswahl oder eigene Schriftart, Schriftgröße, Schriftstärke, Kursiv und Unterstreichung. Leere Farbfelder verwenden das Grunddesign. Eine eigene Schriftart hat Vorrang vor der Auswahl; die Schrift muss auf dem Anzeigegerät installiert oder anderweitig verfügbar sein. Die Filamentfarben stammen weiterhin aus Spoolman. Bei eigenen Farben auf ausreichenden Kontrast achten.
-
-## Entwicklung
-
-`npm ci` und `npm test` im Repository. Das Paket ist eigenständig; die VIS-2-Version ist nicht erforderlich. Quellcode MIT, siehe LICENSE.
-
-## Änderungen
-
-### 0.0.11
-
-- Übersetzungen der Versionshinweise vervollständigt.
-
-### 0.0.10
-
-- VIS 1.5.6 mit kompatibler Datenverbindung und Editor-Einstellungen unterstützen.
-- Unnötigen VIS-2-Neustart und ungenutzten Konfigurationswert entfernen.
-
-### 0.0.9
-
-- Verifizierte öffentliche Veröffentlichung vorbereiten.
-
-### 0.0.8
-
-- Erste öffentliche Beta mit Druckerübersicht, Kamera- und Spoolman-Widgets vorbereitet.
-
-## Lizenz
-
-MIT; siehe [LICENSE](LICENSE).
