@@ -9,10 +9,10 @@ const { SpoolElement } = await import('../admin/webcomponents/spool-element.js')
 customElements.define('translation-test-spool', class extends SpoolElement {});
 
 test('spool messages follow German and English and fall back to English', () => {
-    for (const [language, connection, weight, aria] of [
-        ['de', 'Verbindung unbekannt', 'Gewicht unbekannt', 'Spule 1'],
-        ['en', 'Connection unknown', 'Weight unknown', 'Spool 1'],
-        ['fr', 'Connection unknown', 'Weight unknown', 'Spool 1'],
+    for (const [language, connection, weight, aria, connected, active, empty, offline] of [
+        ['de', 'Verbindung unbekannt', 'Gewicht unbekannt', 'Spule 1', 'Verbunden', 'Aktiv', 'Keine Spule', 'Offline – Werte möglicherweise veraltet'],
+        ['en', 'Connection unknown', 'Weight unknown', 'Spool 1', 'Connected', 'Active', 'No spool', 'Offline – values may be outdated'],
+        ['fr', 'Connection unknown', 'Weight unknown', 'Spool 1', 'Connected', 'Active', 'No spool', 'Offline – values may be outdated'],
     ]) {
         const element = document.createElement('translation-test-spool');
         element.socket = { systemLang: language };
@@ -20,6 +20,12 @@ test('spool messages follow German and English and fall back to English', () => 
         assert.match(element.shadowRoot.textContent, new RegExp(connection));
         assert.match(element.shadowRoot.textContent, new RegExp(weight));
         assert.equal(element.shadowRoot.querySelector('svg').getAttribute('aria-label'), aria);
+        element.data = { connected: true, apiConnected: true, currentLane: 'E2', slots: [{active:true,lane:'E2'}, {active:false}] };
+        assert.ok(element.shadowRoot.textContent.includes(connected));
+        assert.ok(element.shadowRoot.textContent.includes(active));
+        assert.ok(element.shadowRoot.textContent.includes(empty));
+        element.data = { connected: false };
+        assert.ok(element.shadowRoot.textContent.includes(offline));
         element.remove();
     }
 });
