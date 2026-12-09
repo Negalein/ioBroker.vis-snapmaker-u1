@@ -43,3 +43,21 @@ test('all translated widget manifest entries provide every ioBroker language', a
         check(JSON.parse(await readFile(new URL(`../admin/webcomponents/${file}`, import.meta.url), 'utf8')));
     }
 });
+
+test('theme names are translated in all widget manifests', async () => {
+    for (const file of ['spools.json', 'overview.json', 'media.json']) {
+        const obj = JSON.parse(await readFile(new URL(`../admin/webcomponents/${file}`, import.meta.url), 'utf8'));
+        const entries = [];
+        function visit(value) {
+            if (!value || typeof value !== 'object') return;
+            if (value.en === 'Light' || value.en === 'Dark') entries.push(value);
+            else Object.values(value).forEach(visit);
+        }
+        visit(obj);
+        assert.equal(entries.length, 2);
+        for (const entry of entries) {
+            assert.notEqual(entry.fr, entry.en);
+            assert.notEqual(entry['zh-cn'], entry.en);
+        }
+    }
+});

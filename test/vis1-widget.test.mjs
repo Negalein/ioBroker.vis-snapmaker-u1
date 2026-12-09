@@ -93,8 +93,12 @@ test('theme options and widget labels follow the editor language without changin
         assert.equal(meta.instance.label, 'Snapmaker-U1-Instanz');
         assert.deepEqual(Array.from(meta.appearanceTheme.options, x=>[x.value,x.label]), [['auto','Auto'],['light','Hell'],['dark','Dunkel']]);
         w.vis.language = 'fr';
+        assert.equal(meta.appearanceTheme.label, 'Thème de base');
+        assert.deepEqual(Array.from(meta.appearanceTheme.options, x=>[x.value,x.label]), [['auto','Auto'],['light','Clair'],['dark','Sombre']]);
+        w.vis.language = 'zh-cn';
+        assert.deepEqual(Array.from(meta.appearanceTheme.options, x=>[x.value,x.label]), [['auto','自动'],['light','浅色'],['dark','深色']]);
+        w.vis.language = 'unknown';
         assert.equal(meta.appearanceTheme.label, 'Base theme');
-        assert.deepEqual(Array.from(meta.appearanceTheme.options, x=>[x.value,x.label]), [['auto','Auto'],['light','Light'],['dark','Dark']]);
         w.vis.language = 'en';
     }
     dom.window.close();

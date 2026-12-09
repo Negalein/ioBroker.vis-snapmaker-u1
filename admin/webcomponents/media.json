@@ -5,28 +5,28 @@
   "name": {
     "en": "Snapmaker U1 Preview & cameras",
     "de": "Snapmaker U1 Druckvorschau & Kameras",
-    "ru": "Snapmaker U1 Preview & cameras",
-    "pt": "Snapmaker U1 Preview & cameras",
-    "nl": "Snapmaker U1 Preview & cameras",
-    "fr": "Snapmaker U1 Preview & cameras",
-    "it": "Snapmaker U1 Preview & cameras",
-    "es": "Snapmaker U1 Preview & cameras",
-    "pl": "Snapmaker U1 Preview & cameras",
-    "uk": "Snapmaker U1 Preview & cameras",
-    "zh-cn": "Snapmaker U1 Preview & cameras"
+    "ru": "Предварительный просмотр Snapmaker U1 и камеры",
+    "pt": "Visualização e câmeras do Snapmaker U1",
+    "nl": "Snapmaker U1 Preview en camera's",
+    "fr": "Snapmaker U1 Aperçu et caméras",
+    "it": "Anteprima Snapmaker U1 e fotocamere",
+    "es": "Vista previa y cámaras de Snapmaker U1",
+    "pl": "Snapmaker U1 Podgląd i kamery",
+    "uk": "Snapmaker U1 Попередній перегляд і камери",
+    "zh-cn": "Snapmaker U1 预览和相机"
   },
   "description": {
     "en": "Print preview and two camera streams",
     "de": "Druckvorschau und zwei Kamerastreams",
-    "ru": "Print preview and two camera streams",
-    "pt": "Print preview and two camera streams",
-    "nl": "Print preview and two camera streams",
-    "fr": "Print preview and two camera streams",
-    "it": "Print preview and two camera streams",
-    "es": "Print preview and two camera streams",
-    "pl": "Print preview and two camera streams",
-    "uk": "Print preview and two camera streams",
-    "zh-cn": "Print preview and two camera streams"
+    "ru": "Предварительный просмотр печати и два потока с камеры",
+    "pt": "Visualização de impressão e dois fluxos de câmera",
+    "nl": "Afdrukvoorbeeld en twee camerastreams",
+    "fr": "Aperçu avant impression et deux flux de caméra",
+    "it": "Anteprima di stampa e due flussi della fotocamera",
+    "es": "Vista previa de impresión y dos transmisiones de cámara",
+    "pl": "Podgląd wydruku i dwa strumienie z kamer",
+    "uk": "Попередній перегляд і два потоки камери",
+    "zh-cn": "打印预览和两个相机流"
   },
   "size": {
     "width": 900,
@@ -41,15 +41,15 @@
         "label": {
           "en": "Snapmaker U1 instance",
           "de": "Snapmaker-U1-Instanz",
-          "ru": "Snapmaker U1 instance",
-          "pt": "Snapmaker U1 instance",
-          "nl": "Snapmaker U1 instance",
-          "fr": "Snapmaker U1 instance",
-          "it": "Snapmaker U1 instance",
-          "es": "Snapmaker U1 instance",
-          "pl": "Snapmaker U1 instance",
-          "uk": "Snapmaker U1 instance",
-          "zh-cn": "Snapmaker U1 instance"
+          "ru": "Экземпляр Snapmaker U1",
+          "pt": "Instância do Snapmaker U1",
+          "nl": "Snapmaker U1-instantie",
+          "fr": "Instance Snapmaker U1",
+          "it": "Istanza Snapmaker U1",
+          "es": "Instancia Snapmaker U1",
+          "pl": "Instancja Snapmakera U1",
+          "uk": "Примірник Snapmaker U1",
+          "zh-cn": "Snapmaker U1 实例"
         }
       },
       "camera1State": {
@@ -57,28 +57,28 @@
         "label": {
           "en": "Camera 1 stream state ID",
           "de": "Kamera 1 Stream-Datenpunkt",
-          "ru": "Camera 1 stream state ID",
-          "pt": "Camera 1 stream state ID",
-          "nl": "Camera 1 stream state ID",
-          "fr": "Camera 1 stream state ID",
-          "it": "Camera 1 stream state ID",
-          "es": "Camera 1 stream state ID",
-          "pl": "Camera 1 stream state ID",
-          "uk": "Camera 1 stream state ID",
-          "zh-cn": "Camera 1 stream state ID"
+          "ru": "Идентификатор состояния потока камеры 1",
+          "pt": "ID do estado do stream da câmera 1",
+          "nl": "Camera 1 streamstatus-ID",
+          "fr": "ID d’état du flux de la caméra 1",
+          "it": "ID dello stato del flusso della telecamera 1",
+          "es": "ID de estado de transmisión de la cámara 1",
+          "pl": "Identyfikator stanu strumienia kamery 1",
+          "uk": "Ідентифікатор стану потоку камери 1",
+          "zh-cn": "摄像机1流状态ID"
         },
         "help": {
           "en": "Choose a state containing a camera stream URL",
           "de": "Datenpunkt mit einer Kamera-Stream-URL auswählen",
-          "ru": "Choose a state containing a camera stream URL",
-          "pt": "Choose a state containing a camera stream URL",
-          "nl": "Choose a state containing a camera stream URL",
-          "fr": "Choose a state containing a camera stream URL",
-          "it": "Choose a state containing a camera stream URL",
-          "es": "Choose a state containing a camera stream URL",
-          "pl": "Choose a state containing a camera stream URL",
-          "uk": "Choose a state containing a camera stream URL",
-          "zh-cn": "Choose a state containing a camera stream URL"
+          "ru": "Выберите состояние, содержащее URL-адрес потока камеры.",
+          "pt": "Escolha um estado que contenha um URL de stream de câmera",
+          "nl": "Kies een staat die een camerastream-URL bevat",
+          "fr": "Choisissez un état contenant une URL de flux de caméra",
+          "it": "Scegli uno stato contenente l'URL dello streaming della telecamera",
+          "es": "Elija un estado que contenga una URL de transmisión de cámara",
+          "pl": "Wybierz stan zawierający adres URL strumienia z kamery",
+          "uk": "Виберіть стан, що містить URL-адресу потоку камери",
+          "zh-cn": "选择包含摄像头流 URL 的状态"
         }
       },
       "camera1Mode": {
@@ -87,15 +87,15 @@
         "label": {
           "en": "Camera 1 format",
           "de": "Kamera 1 Format",
-          "ru": "Camera 1 format",
-          "pt": "Camera 1 format",
-          "nl": "Camera 1 format",
-          "fr": "Camera 1 format",
-          "it": "Camera 1 format",
-          "es": "Camera 1 format",
-          "pl": "Camera 1 format",
-          "uk": "Camera 1 format",
-          "zh-cn": "Camera 1 format"
+          "ru": "Формат камеры 1",
+          "pt": "Formato da câmera 1",
+          "nl": "Formaat camera 1",
+          "fr": "Format de la caméra 1",
+          "it": "Formato telecamera 1",
+          "es": "Formato de cámara 1",
+          "pl": "Format kamery 1",
+          "uk": "Формат камери 1",
+          "zh-cn": "摄像头 1 格式"
         },
         "options": [
           {
@@ -113,28 +113,28 @@
         "label": {
           "en": "Camera 2 stream state ID",
           "de": "Kamera 2 Stream-Datenpunkt",
-          "ru": "Camera 2 stream state ID",
-          "pt": "Camera 2 stream state ID",
-          "nl": "Camera 2 stream state ID",
-          "fr": "Camera 2 stream state ID",
-          "it": "Camera 2 stream state ID",
-          "es": "Camera 2 stream state ID",
-          "pl": "Camera 2 stream state ID",
-          "uk": "Camera 2 stream state ID",
-          "zh-cn": "Camera 2 stream state ID"
+          "ru": "Идентификатор состояния потока камеры 2",
+          "pt": "ID do estado do fluxo da câmera 2",
+          "nl": "Camera 2 streamstatus-ID",
+          "fr": "ID de l'état du flux de la caméra 2",
+          "it": "ID dello stato del flusso della telecamera 2",
+          "es": "ID de estado de transmisión de la cámara 2",
+          "pl": "Identyfikator stanu strumienia kamery 2",
+          "uk": "Ідентифікатор стану потоку камери 2",
+          "zh-cn": "摄像机2流状态ID"
         },
         "help": {
           "en": "Choose a state containing a camera stream URL",
           "de": "Datenpunkt mit einer Kamera-Stream-URL auswählen",
-          "ru": "Choose a state containing a camera stream URL",
-          "pt": "Choose a state containing a camera stream URL",
-          "nl": "Choose a state containing a camera stream URL",
-          "fr": "Choose a state containing a camera stream URL",
-          "it": "Choose a state containing a camera stream URL",
-          "es": "Choose a state containing a camera stream URL",
-          "pl": "Choose a state containing a camera stream URL",
-          "uk": "Choose a state containing a camera stream URL",
-          "zh-cn": "Choose a state containing a camera stream URL"
+          "ru": "Выберите состояние, содержащее URL-адрес потока камеры.",
+          "pt": "Escolha um estado que contenha um URL de stream de câmera",
+          "nl": "Kies een staat die een camerastream-URL bevat",
+          "fr": "Choisissez un état contenant une URL de flux de caméra",
+          "it": "Scegli uno stato contenente l'URL dello streaming della telecamera",
+          "es": "Elija un estado que contenga una URL de transmisión de cámara",
+          "pl": "Wybierz stan zawierający adres URL strumienia z kamery",
+          "uk": "Виберіть стан, що містить URL-адресу потоку камери",
+          "zh-cn": "选择包含摄像头流 URL 的状态"
         }
       },
       "camera2Mode": {
@@ -143,15 +143,15 @@
         "label": {
           "en": "Camera 2 format",
           "de": "Kamera 2 Format",
-          "ru": "Camera 2 format",
-          "pt": "Camera 2 format",
-          "nl": "Camera 2 format",
-          "fr": "Camera 2 format",
-          "it": "Camera 2 format",
-          "es": "Camera 2 format",
-          "pl": "Camera 2 format",
-          "uk": "Camera 2 format",
-          "zh-cn": "Camera 2 format"
+          "ru": "Формат камеры 2",
+          "pt": "Formato da câmera 2",
+          "nl": "Formaat camera 2",
+          "fr": "Format de la caméra 2",
+          "it": "Formato telecamera 2",
+          "es": "Formato de cámara 2",
+          "pl": "Format kamery 2",
+          "uk": "Формат камери 2",
+          "zh-cn": "摄像头 2 格式"
         },
         "options": [
           {
@@ -169,15 +169,15 @@
         "text": {
           "en": "Appearance",
           "de": "Darstellung",
-          "ru": "Appearance",
-          "pt": "Appearance",
-          "nl": "Appearance",
-          "fr": "Appearance",
-          "it": "Appearance",
-          "es": "Appearance",
-          "pl": "Appearance",
-          "uk": "Appearance",
-          "zh-cn": "Appearance"
+          "ru": "Внешний вид",
+          "pt": "Aparência",
+          "nl": "Uiterlijk",
+          "fr": "Apparence",
+          "it": "Aspetto",
+          "es": "Apariencia",
+          "pl": "Wygląd",
+          "uk": "Зовнішній вигляд",
+          "zh-cn": "外观"
         }
       },
       "appearanceTheme": {
@@ -186,15 +186,15 @@
         "label": {
           "en": "Base theme",
           "de": "Grunddesign",
-          "ru": "Base theme",
-          "pt": "Base theme",
-          "nl": "Base theme",
-          "fr": "Base theme",
-          "it": "Base theme",
-          "es": "Base theme",
-          "pl": "Base theme",
-          "uk": "Base theme",
-          "zh-cn": "Base theme"
+          "ru": "Базовая тема",
+          "pt": "Tema básico",
+          "nl": "Basisthema",
+          "fr": "Thème de base",
+          "it": "Tema di base",
+          "es": "Tema base",
+          "pl": "Motyw bazowy",
+          "uk": "Основна тема",
+          "zh-cn": "基础主题"
         },
         "options": [
           {
@@ -202,15 +202,15 @@
             "label": {
               "en": "Automatic",
               "de": "Automatisch",
-              "ru": "Automatic",
-              "pt": "Automatic",
-              "nl": "Automatic",
-              "fr": "Automatic",
-              "it": "Automatic",
-              "es": "Automatic",
-              "pl": "Automatic",
-              "uk": "Automatic",
-              "zh-cn": "Automatic"
+              "ru": "Автоматический",
+              "pt": "Automático",
+              "nl": "Automatisch",
+              "fr": "Automatique",
+              "it": "Automatico",
+              "es": "Automático",
+              "pl": "Automatyczny",
+              "uk": "Автоматичний",
+              "zh-cn": "自动"
             }
           },
           {
@@ -218,15 +218,15 @@
             "label": {
               "en": "Light",
               "de": "Hell",
-              "ru": "Light",
-              "pt": "Light",
-              "nl": "Light",
-              "fr": "Light",
-              "it": "Light",
-              "es": "Light",
-              "pl": "Light",
-              "uk": "Light",
-              "zh-cn": "Light"
+              "ru": "Светлая",
+              "pt": "Claro",
+              "nl": "Licht",
+              "fr": "Clair",
+              "it": "Chiaro",
+              "es": "Claro",
+              "pl": "Jasny",
+              "uk": "Світла",
+              "zh-cn": "浅色"
             }
           },
           {
@@ -234,15 +234,15 @@
             "label": {
               "en": "Dark",
               "de": "Dunkel",
-              "ru": "Dark",
-              "pt": "Dark",
-              "nl": "Dark",
-              "fr": "Dark",
-              "it": "Dark",
-              "es": "Dark",
-              "pl": "Dark",
-              "uk": "Dark",
-              "zh-cn": "Dark"
+              "ru": "Тёмная",
+              "pt": "Escuro",
+              "nl": "Donker",
+              "fr": "Sombre",
+              "it": "Scuro",
+              "es": "Oscuro",
+              "pl": "Ciemny",
+              "uk": "Темна",
+              "zh-cn": "深色"
             }
           }
         ]
@@ -252,28 +252,28 @@
         "label": {
           "en": "Panel background",
           "de": "Panel-Hintergrund",
-          "ru": "Panel background",
-          "pt": "Panel background",
-          "nl": "Panel background",
-          "fr": "Panel background",
-          "it": "Panel background",
-          "es": "Panel background",
-          "pl": "Panel background",
-          "uk": "Panel background",
-          "zh-cn": "Panel background"
+          "ru": "Фон панели",
+          "pt": "Fundo do painel",
+          "nl": "Paneelachtergrond",
+          "fr": "Fond du panneau",
+          "it": "Sfondo del pannello",
+          "es": "Fondo del panel",
+          "pl": "Tło panelu",
+          "uk": "Фон панелі",
+          "zh-cn": "面板背景"
         },
         "help": {
           "en": "Empty uses the base theme",
           "de": "Leer verwendet das Grunddesign",
-          "ru": "Empty uses the base theme",
-          "pt": "Empty uses the base theme",
-          "nl": "Empty uses the base theme",
-          "fr": "Empty uses the base theme",
-          "it": "Empty uses the base theme",
-          "es": "Empty uses the base theme",
-          "pl": "Empty uses the base theme",
-          "uk": "Empty uses the base theme",
-          "zh-cn": "Empty uses the base theme"
+          "ru": "Если пусто, используется базовая тема",
+          "pt": "Em branco, usa o tema básico",
+          "nl": "Leeg gebruikt het basisthema",
+          "fr": "Vide : utilise le thème de base",
+          "it": "Se vuoto, usa il tema di base",
+          "es": "Vacío utiliza el tema base",
+          "pl": "Puste pole używa motywu bazowego",
+          "uk": "Якщо порожньо, використовується основна тема",
+          "zh-cn": "留空时使用基础主题"
         }
       },
       "cardColor": {
@@ -281,28 +281,28 @@
         "label": {
           "en": "Spool card background",
           "de": "Spulenkarten-Hintergrund",
-          "ru": "Spool card background",
-          "pt": "Spool card background",
-          "nl": "Spool card background",
-          "fr": "Spool card background",
-          "it": "Spool card background",
-          "es": "Spool card background",
-          "pl": "Spool card background",
-          "uk": "Spool card background",
-          "zh-cn": "Spool card background"
+          "ru": "Фон карточки катушки",
+          "pt": "Fundo do cartão do carretel",
+          "nl": "Achtergrond van spoelkaart",
+          "fr": "Fond de la carte de bobine",
+          "it": "Sfondo della scheda bobina",
+          "es": "Fondo de la tarjeta de bobina",
+          "pl": "Tło karty szpuli",
+          "uk": "Фон картки котушки",
+          "zh-cn": "线轴卡片背景"
         },
         "help": {
           "en": "Empty uses the base theme",
           "de": "Leer verwendet das Grunddesign",
-          "ru": "Empty uses the base theme",
-          "pt": "Empty uses the base theme",
-          "nl": "Empty uses the base theme",
-          "fr": "Empty uses the base theme",
-          "it": "Empty uses the base theme",
-          "es": "Empty uses the base theme",
-          "pl": "Empty uses the base theme",
-          "uk": "Empty uses the base theme",
-          "zh-cn": "Empty uses the base theme"
+          "ru": "Если пусто, используется базовая тема",
+          "pt": "Em branco, usa o tema básico",
+          "nl": "Leeg gebruikt het basisthema",
+          "fr": "Vide : utilise le thème de base",
+          "it": "Se vuoto, usa il tema di base",
+          "es": "Vacío utiliza el tema base",
+          "pl": "Puste pole używa motywu bazowego",
+          "uk": "Якщо порожньо, використовується основна тема",
+          "zh-cn": "留空时使用基础主题"
         }
       },
       "textColor": {
@@ -310,28 +310,28 @@
         "label": {
           "en": "Text color",
           "de": "Textfarbe",
-          "ru": "Text color",
-          "pt": "Text color",
-          "nl": "Text color",
-          "fr": "Text color",
-          "it": "Text color",
-          "es": "Text color",
-          "pl": "Text color",
-          "uk": "Text color",
-          "zh-cn": "Text color"
+          "ru": "Цвет текста",
+          "pt": "Cor do texto",
+          "nl": "Tekstkleur",
+          "fr": "Couleur du texte",
+          "it": "Colore del testo",
+          "es": "Color del texto",
+          "pl": "Kolor tekstu",
+          "uk": "Колір тексту",
+          "zh-cn": "文字颜色"
         },
         "help": {
           "en": "Empty uses the base theme",
           "de": "Leer verwendet das Grunddesign",
-          "ru": "Empty uses the base theme",
-          "pt": "Empty uses the base theme",
-          "nl": "Empty uses the base theme",
-          "fr": "Empty uses the base theme",
-          "it": "Empty uses the base theme",
-          "es": "Empty uses the base theme",
-          "pl": "Empty uses the base theme",
-          "uk": "Empty uses the base theme",
-          "zh-cn": "Empty uses the base theme"
+          "ru": "Если пусто, используется базовая тема",
+          "pt": "Em branco, usa o tema básico",
+          "nl": "Leeg gebruikt het basisthema",
+          "fr": "Vide : utilise le thème de base",
+          "it": "Se vuoto, usa il tema di base",
+          "es": "Vacío utiliza el tema base",
+          "pl": "Puste pole używa motywu bazowego",
+          "uk": "Якщо порожньо, використовується основна тема",
+          "zh-cn": "留空时使用基础主题"
         }
       },
       "mutedColor": {
@@ -339,28 +339,28 @@
         "label": {
           "en": "Secondary text color",
           "de": "Farbe für Nebentexte",
-          "ru": "Secondary text color",
-          "pt": "Secondary text color",
-          "nl": "Secondary text color",
-          "fr": "Secondary text color",
-          "it": "Secondary text color",
-          "es": "Secondary text color",
-          "pl": "Secondary text color",
-          "uk": "Secondary text color",
-          "zh-cn": "Secondary text color"
+          "ru": "Дополнительный цвет текста",
+          "pt": "Cor do texto secundário",
+          "nl": "Secundaire tekstkleur",
+          "fr": "Couleur du texte secondaire",
+          "it": "Colore del testo secondario",
+          "es": "Color de texto secundario",
+          "pl": "Dodatkowy kolor tekstu",
+          "uk": "Вторинний колір тексту",
+          "zh-cn": "辅助文字颜色"
         },
         "help": {
           "en": "Empty uses the base theme",
           "de": "Leer verwendet das Grunddesign",
-          "ru": "Empty uses the base theme",
-          "pt": "Empty uses the base theme",
-          "nl": "Empty uses the base theme",
-          "fr": "Empty uses the base theme",
-          "it": "Empty uses the base theme",
-          "es": "Empty uses the base theme",
-          "pl": "Empty uses the base theme",
-          "uk": "Empty uses the base theme",
-          "zh-cn": "Empty uses the base theme"
+          "ru": "Если пусто, используется базовая тема",
+          "pt": "Em branco, usa o tema básico",
+          "nl": "Leeg gebruikt het basisthema",
+          "fr": "Vide : utilise le thème de base",
+          "it": "Se vuoto, usa il tema di base",
+          "es": "Vacío utiliza el tema base",
+          "pl": "Puste pole używa motywu bazowego",
+          "uk": "Якщо порожньо, використовується основна тема",
+          "zh-cn": "留空时使用基础主题"
         }
       },
       "fontPreset": {
@@ -369,15 +369,15 @@
         "label": {
           "en": "Font",
           "de": "Schriftart",
-          "ru": "Font",
-          "pt": "Font",
-          "nl": "Font",
-          "fr": "Font",
-          "it": "Font",
-          "es": "Font",
-          "pl": "Font",
-          "uk": "Font",
-          "zh-cn": "Font"
+          "ru": "Шрифт",
+          "pt": "Fonte",
+          "nl": "Lettertype",
+          "fr": "Police",
+          "it": "Carattere",
+          "es": "fuente",
+          "pl": "Czcionka",
+          "uk": "Шрифт",
+          "zh-cn": "字体"
         },
         "options": [
           {
@@ -385,15 +385,15 @@
             "label": {
               "en": "Default (Arial)",
               "de": "Standard (Arial)",
-              "ru": "Default (Arial)",
-              "pt": "Default (Arial)",
-              "nl": "Default (Arial)",
-              "fr": "Default (Arial)",
-              "it": "Default (Arial)",
-              "es": "Default (Arial)",
-              "pl": "Default (Arial)",
-              "uk": "Default (Arial)",
-              "zh-cn": "Default (Arial)"
+              "ru": "По умолчанию (Arial)",
+              "pt": "Padrão (Arial)",
+              "nl": "Standaard (Arial)",
+              "fr": "Par défaut (Arial)",
+              "it": "Predefinito (Arial)",
+              "es": "Predeterminado (Arial)",
+              "pl": "Domyślny (Arial)",
+              "uk": "За замовчуванням (Arial)",
+              "zh-cn": "默认（Arial）"
             }
           },
           {
@@ -425,15 +425,15 @@
             "label": {
               "en": "System font",
               "de": "Systemschrift",
-              "ru": "System font",
-              "pt": "System font",
-              "nl": "System font",
-              "fr": "System font",
-              "it": "System font",
-              "es": "System font",
-              "pl": "System font",
-              "uk": "System font",
-              "zh-cn": "System font"
+              "ru": "Системный шрифт",
+              "pt": "Fonte do sistema",
+              "nl": "Systeemlettertype",
+              "fr": "Police système",
+              "it": "Carattere di sistema",
+              "es": "Fuente del sistema",
+              "pl": "Czcionka systemowa",
+              "uk": "Системний шрифт",
+              "zh-cn": "系统字体"
             }
           }
         ]
@@ -443,28 +443,28 @@
         "label": {
           "en": "Custom font family",
           "de": "Eigene Schriftart",
-          "ru": "Custom font family",
-          "pt": "Custom font family",
-          "nl": "Custom font family",
-          "fr": "Custom font family",
-          "it": "Custom font family",
-          "es": "Custom font family",
-          "pl": "Custom font family",
-          "uk": "Custom font family",
-          "zh-cn": "Custom font family"
+          "ru": "Пользовательское семейство шрифтов",
+          "pt": "Família de fontes personalizadas",
+          "nl": "Aangepaste lettertypefamilie",
+          "fr": "Famille de polices personnalisée",
+          "it": "Famiglia di caratteri personalizzata",
+          "es": "Familia de fuentes personalizadas",
+          "pl": "Niestandardowa rodzina czcionek",
+          "uk": "Настроюване сімейство шрифтів",
+          "zh-cn": "自定义字体系列"
         },
         "help": {
           "en": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
           "de": "Optionaler Schriftname oder CSS-Schriftliste; hat Vorrang vor der Schriftauswahl. Die Schrift muss auf dem Anzeigegerät verfügbar sein.",
-          "ru": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
-          "pt": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
-          "nl": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
-          "fr": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
-          "it": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
-          "es": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
-          "pl": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
-          "uk": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device.",
-          "zh-cn": "Optional font name or CSS font-family list; overrides the font selection. The font must be available on the display device."
+          "ru": "Необязательное имя шрифта или список семейств шрифтов CSS; переопределяет выбор шрифта. Шрифт должен быть доступен на устройстве отображения.",
+          "pt": "Nome da fonte opcional ou lista da família de fontes CSS; substitui a seleção da fonte. A fonte deve estar disponível no dispositivo de exibição.",
+          "nl": "Optionele lettertypenaam of CSS-lettertypefamilielijst; overschrijft de lettertypeselectie. Het lettertype moet beschikbaar zijn op het weergaveapparaat.",
+          "fr": "Nom de police facultatif ou liste de familles de polices CSS ; remplace la sélection de police. La police doit être disponible sur le périphérique d'affichage.",
+          "it": "Nome del carattere opzionale o elenco della famiglia di caratteri CSS; sovrascrive la selezione del carattere. Il carattere deve essere disponibile sul dispositivo di visualizzazione.",
+          "es": "Nombre de fuente opcional o lista de familia de fuentes CSS; anula la selección de fuente. La fuente debe estar disponible en el dispositivo de visualización.",
+          "pl": "Opcjonalna nazwa czcionki lub lista rodzin czcionek CSS; zastępuje wybór czcionki. Czcionka musi być dostępna na urządzeniu wyświetlającym.",
+          "uk": "Додаткова назва шрифту або список сімейства шрифтів CSS; перекриває вибір шрифту. Шрифт повинен бути доступний на дисплеї.",
+          "zh-cn": "可选的字体名称或 CSS 字体系列列表；覆盖字体选择。该字体必须在显示设备上可用。"
         }
       },
       "fontSize": {
@@ -476,15 +476,15 @@
         "label": {
           "en": "Font size (px)",
           "de": "Schriftgröße (px)",
-          "ru": "Font size (px)",
-          "pt": "Font size (px)",
-          "nl": "Font size (px)",
-          "fr": "Font size (px)",
-          "it": "Font size (px)",
-          "es": "Font size (px)",
-          "pl": "Font size (px)",
-          "uk": "Font size (px)",
-          "zh-cn": "Font size (px)"
+          "ru": "Размер шрифта (пикселей)",
+          "pt": "Tamanho da fonte (px)",
+          "nl": "Lettergrootte (px)",
+          "fr": "Taille de la police (px)",
+          "it": "Dimensione carattere (px)",
+          "es": "Tamaño de fuente (px)",
+          "pl": "Rozmiar czcionki (px)",
+          "uk": "Розмір шрифту (px)",
+          "zh-cn": "字体大小（像素）"
         }
       },
       "fontWeight": {
@@ -493,15 +493,15 @@
         "label": {
           "en": "Font weight",
           "de": "Schriftstärke",
-          "ru": "Font weight",
-          "pt": "Font weight",
-          "nl": "Font weight",
-          "fr": "Font weight",
-          "it": "Font weight",
-          "es": "Font weight",
-          "pl": "Font weight",
-          "uk": "Font weight",
-          "zh-cn": "Font weight"
+          "ru": "Насыщенность шрифта",
+          "pt": "Espessura da fonte",
+          "nl": "Lettergewicht",
+          "fr": "Graisse de la police",
+          "it": "Spessore del carattere",
+          "es": "Grosor de fuente",
+          "pl": "Grubość czcionki",
+          "uk": "Товщина шрифту",
+          "zh-cn": "字体粗细"
         },
         "options": [
           {
@@ -509,15 +509,15 @@
             "label": {
               "en": "Normal",
               "de": "Normal",
-              "ru": "Normal",
+              "ru": "Обычный",
               "pt": "Normal",
-              "nl": "Normal",
+              "nl": "Normaal",
               "fr": "Normal",
-              "it": "Normal",
+              "it": "Normale",
               "es": "Normal",
-              "pl": "Normal",
-              "uk": "Normal",
-              "zh-cn": "Normal"
+              "pl": "Normalna",
+              "uk": "Звичайний",
+              "zh-cn": "常规"
             }
           },
           {
@@ -525,15 +525,15 @@
             "label": {
               "en": "Medium",
               "de": "Mittel",
-              "ru": "Medium",
-              "pt": "Medium",
-              "nl": "Medium",
-              "fr": "Medium",
-              "it": "Medium",
-              "es": "Medium",
-              "pl": "Medium",
-              "uk": "Medium",
-              "zh-cn": "Medium"
+              "ru": "Средний",
+              "pt": "Médio",
+              "nl": "Gemiddeld",
+              "fr": "Moyen",
+              "it": "Medio",
+              "es": "Medio",
+              "pl": "Średnia",
+              "uk": "Середній",
+              "zh-cn": "中等"
             }
           },
           {
@@ -541,15 +541,15 @@
             "label": {
               "en": "Semi-bold",
               "de": "Halbfett",
-              "ru": "Semi-bold",
-              "pt": "Semi-bold",
-              "nl": "Semi-bold",
-              "fr": "Semi-bold",
-              "it": "Semi-bold",
-              "es": "Semi-bold",
-              "pl": "Semi-bold",
-              "uk": "Semi-bold",
-              "zh-cn": "Semi-bold"
+              "ru": "Полужирный",
+              "pt": "Seminegrito",
+              "nl": "Halfvet",
+              "fr": "Semi-gras",
+              "it": "Semigrassetto",
+              "es": "Seminegrita",
+              "pl": "Półgruba",
+              "uk": "Напівжирний",
+              "zh-cn": "半粗体"
             }
           },
           {
@@ -557,15 +557,15 @@
             "label": {
               "en": "Bold",
               "de": "Fett",
-              "ru": "Bold",
-              "pt": "Bold",
-              "nl": "Bold",
-              "fr": "Bold",
-              "it": "Bold",
-              "es": "Bold",
-              "pl": "Bold",
-              "uk": "Bold",
-              "zh-cn": "Bold"
+              "ru": "Жирный",
+              "pt": "Negrito",
+              "nl": "Vet",
+              "fr": "Gras",
+              "it": "Grassetto",
+              "es": "Negrita",
+              "pl": "Pogrubiona",
+              "uk": "Жирний",
+              "zh-cn": "粗体"
             }
           },
           {
@@ -573,15 +573,15 @@
             "label": {
               "en": "Extra bold",
               "de": "Extrafett",
-              "ru": "Extra bold",
-              "pt": "Extra bold",
-              "nl": "Extra bold",
-              "fr": "Extra bold",
-              "it": "Extra bold",
-              "es": "Extra bold",
-              "pl": "Extra bold",
-              "uk": "Extra bold",
-              "zh-cn": "Extra bold"
+              "ru": "Очень жирный",
+              "pt": "Extra negrito",
+              "nl": "Extra vet",
+              "fr": "Extra gras",
+              "it": "Nerissimo",
+              "es": "Extra negrita",
+              "pl": "Bardzo gruba",
+              "uk": "Дуже жирний",
+              "zh-cn": "特粗体"
             }
           }
         ]
@@ -592,15 +592,15 @@
         "label": {
           "en": "Italic",
           "de": "Kursiv",
-          "ru": "Italic",
-          "pt": "Italic",
-          "nl": "Italic",
-          "fr": "Italic",
-          "it": "Italic",
-          "es": "Italic",
-          "pl": "Italic",
-          "uk": "Italic",
-          "zh-cn": "Italic"
+          "ru": "Курсив",
+          "pt": "Itálico",
+          "nl": "Cursief",
+          "fr": "Italique",
+          "it": "Corsivo",
+          "es": "cursiva",
+          "pl": "Kursywa",
+          "uk": "Курсив",
+          "zh-cn": "斜体"
         }
       },
       "fontUnderline": {
@@ -609,15 +609,15 @@
         "label": {
           "en": "Underline",
           "de": "Unterstrichen",
-          "ru": "Underline",
-          "pt": "Underline",
-          "nl": "Underline",
-          "fr": "Underline",
-          "it": "Underline",
-          "es": "Underline",
-          "pl": "Underline",
-          "uk": "Underline",
-          "zh-cn": "Underline"
+          "ru": "Подчеркнуть",
+          "pt": "Sublinhado",
+          "nl": "Onderstreep",
+          "fr": "Souligner",
+          "it": "Sottolineare",
+          "es": "subrayado",
+          "pl": "Podkreśl",
+          "uk": "Підкреслити",
+          "zh-cn": "下划线"
         }
       }
     }
