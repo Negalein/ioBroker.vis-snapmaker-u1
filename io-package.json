@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.11",
+    "version": "0.0.12",
     "news": {
+      "0.0.12": {
+        "en": "Improve widget language fallback, documentation, and Node.js requirements.",
+        "de": "Sprachrückfall der Widgets, Dokumentation und Node.js-Anforderungen verbessern.",
+        "ru": "Улучшены резервный язык виджетов, документация и требования к Node.js.",
+        "pt": "Melhorar o idioma alternativo dos widgets, a documentação e os requisitos do Node.js.",
+        "nl": "Taalterugval van widgets, documentatie en Node.js-vereisten verbeteren.",
+        "fr": "Améliorer la langue de repli des widgets, la documentation et les exigences Node.js.",
+        "it": "Migliorare la lingua alternativa dei widget, la documentazione e i requisiti Node.js.",
+        "es": "Mejorar el idioma alternativo de los widgets, la documentación y los requisitos de Node.js.",
+        "pl": "Poprawiono język zastępczy widżetów, dokumentację i wymagania Node.js.",
+        "uk": "Покращено резервну мову віджетів, документацію та вимоги до Node.js.",
+        "zh-cn": "改进组件的备用语言、文档和 Node.js 要求。"
+      },
       "0.0.11": {
         "en": "Complete translations of release notes.",
         "de": "Übersetzungen der Versionshinweise vervollständigen.",

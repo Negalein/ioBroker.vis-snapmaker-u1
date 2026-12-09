@@ -2,7 +2,7 @@
 
 [Deutsch](doc/de/README.md)
 
-Beta 0.0.11 for VIS 1. Printer overview, cameras and Spoolman are included.
+Beta 0.0.12 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -41,6 +41,10 @@ Each widget has its own appearance settings: automatic, light or dark base theme
 Run `npm ci` and `npm test` in this repository. This package is independent and does not require the VIS 2 version. The source code is MIT licensed; see [LICENSE](LICENSE).
 
 ## Changelog
+
+### 0.0.12
+
+- Improve widget language fallback, documentation and Node.js requirements.
 
 ### 0.0.11
 
