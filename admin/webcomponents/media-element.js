@@ -6,6 +6,8 @@ export function cameraState(_instance,id){
     if(typeof id!=='string')return '';
     const value=id.trim();
     // The editor chooses any ioBroker state; never subscribe to a wildcard pattern.
+    // Control characters are intentionally rejected in state IDs.
+    // eslint-disable-next-line no-control-regex
     return value && value !== 'nothing_selected' && value.length <= 512 && !/[\x00-\x1f*?]/.test(value) ? value : '';
 }
 export function mediaUrl(raw){
@@ -62,4 +64,3 @@ export class MediaElement extends SpoolElement {
     }
     disconnectedCallback(){super.disconnectedCallback();if(this._mediaNodes){for(const card of this._mediaNodes.cards){card.media?.remove();card.media=null;card.url='';}}}
 }
-

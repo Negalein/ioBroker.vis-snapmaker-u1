@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.13",
+    "version": "0.0.14",
     "news": {
+      "0.0.14": {
+        "en": "Add lint checks, release tooling and dependency maintenance.",
+        "de": "Lint-Prüfung, Release-Werkzeuge und Abhängigkeitspflege ergänzen.",
+        "ru": "Добавлены проверки кода, инструменты выпуска и обновление зависимостей.",
+        "pt": "Adicionar verificações de código, ferramentas de lançamento e manutenção de dependências.",
+        "nl": "Codecontroles, releasehulpmiddelen en afhankelijkheidsonderhoud toevoegen.",
+        "fr": "Ajouter des contrôles de code, des outils de publication et la maintenance des dépendances.",
+        "it": "Aggiungere controlli del codice, strumenti di rilascio e manutenzione delle dipendenze.",
+        "es": "Añadir comprobaciones de código, herramientas de publicación y mantenimiento de dependencias.",
+        "pl": "Dodano kontrolę kodu, narzędzia wydania i aktualizację zależności.",
+        "uk": "Додано перевірки коду, інструменти випуску та оновлення залежностей.",
+        "zh-cn": "添加代码检查、发布工具和依赖维护。"
+      },
       "0.0.13": {
         "en": "Translate widget configuration labels into all ioBroker languages.",
         "de": "Widget-Einstellungen in alle ioBroker-Sprachen übersetzen.",

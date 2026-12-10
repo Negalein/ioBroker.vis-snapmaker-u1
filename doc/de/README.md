@@ -2,7 +2,7 @@
 
 [English](../../README.md)
 
-Beta 0.0.13 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
+Beta 0.0.14 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 [Snapmaker U1 – Herstellerinformationen](https://www.snapmaker.com/en/snapmaker-u1)
 

@@ -2,7 +2,7 @@
 
 [Deutsch](doc/de/README.md)
 
-Beta 0.0.13 for VIS 1. Printer overview, cameras and Spoolman are included.
+Beta 0.0.14 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -38,9 +38,17 @@ Each widget has its own appearance settings: automatic, light or dark base theme
 
 ## Development
 
-Run `npm ci` and `npm test` in this repository. This package is independent and does not require the VIS 2 version. The source code is MIT licensed; see [LICENSE](LICENSE).
+Run `npm ci`, `npm run lint` and `npm test` in this repository. This package is independent and does not require the VIS 2 version. The source code is MIT licensed; see [LICENSE](LICENSE).
+
+For releases, add English changes under `WORK IN PROGRESS` and run `npm run release -- patch --dry` to preview. The release script prepares the version and tag locally; pushing the tag triggers the existing trusted npm publishing workflow. Older release notes are archived in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+### 0.0.14
+
+- Add lint checks, release tooling and dependency maintenance.
 
 ### 0.0.13
 
@@ -58,14 +66,6 @@ Run `npm ci` and `npm test` in this repository. This package is independent and 
 
 - Support VIS 1.5.6 with a compatible data connection and editor settings.
 - Remove the unnecessary VIS 2 restart and unused configuration value.
-
-### 0.0.9
-
-- Prepare a verified public release.
-
-### 0.0.8
-
-- Prepare the first public beta with printer overview, camera and Spoolman widgets.
 
 ## License
 
