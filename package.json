@@ -37,7 +37,7 @@
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/testing": "^6.3.4",
     "globals": "^17.6.0",
-    "jsdom": "^26.1.0"
+    "jsdom": "^31.0.1"
   },
   "engines": {
     "node": ">=22"
