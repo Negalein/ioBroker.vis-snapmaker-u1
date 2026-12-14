@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.14",
+    "version": "0.0.15",
     "news": {
+      "0.0.15": {
+        "en": "Add a compact read-only status widget with print state, filename, progress and remaining time.",
+        "de": "Kompakte Statuskachel mit Druckstatus, Dateiname, Fortschritt und Restzeit hinzugefügt.",
+        "ru": "Добавлен компактный виджет со статусом печати, именем файла, прогрессом и оставшимся временем.",
+        "pt": "Adicionado um widget compacto com estado da impressão, nome do ficheiro, progresso e tempo restante.",
+        "nl": "Compacte widget toegevoegd met afdrukstatus, bestandsnaam, voortgang en resterende tijd.",
+        "fr": "Ajout d’un widget compact avec état d’impression, nom du fichier, progression et temps restant.",
+        "it": "Aggiunto un widget compatto con stato di stampa, nome del file, avanzamento e tempo residuo.",
+        "es": "Añadido un widget compacto con estado de impresión, nombre de archivo, progreso y tiempo restante.",
+        "pl": "Dodano kompaktowy widżet ze stanem druku, nazwą pliku, postępem i pozostałym czasem.",
+        "uk": "Додано компактний віджет зі станом друку, іменем файлу, прогресом і часом до завершення.",
+        "zh-cn": "新增紧凑状态小组件，显示打印状态、文件名、进度和剩余时间。"
+      },
       "0.0.14": {
         "en": "Add lint checks, release tooling and dependency maintenance.",
         "de": "Lint-Prüfung, Release-Werkzeuge und Abhängigkeitspflege ergänzen.",
