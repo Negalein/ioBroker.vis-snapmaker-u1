@@ -10,3 +10,7 @@ import { MediaElement } from './media-element.js';
 class Vis1MediaElement extends MediaElement {}
 if (!customElements.get('snapmaker-u1-vis1-media')) customElements.define('snapmaker-u1-vis1-media', Vis1MediaElement);
 
+
+import { CompactElement } from './compact-element.js';
+class Vis1CompactElement extends CompactElement {}
+if (!customElements.get('snapmaker-u1-vis1-compact')) customElements.define('snapmaker-u1-vis1-compact', Vis1CompactElement);

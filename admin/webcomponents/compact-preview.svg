@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="130" viewBox="0 0 300 130">
+  <rect x="1" y="1" width="298" height="128" rx="12" fill="#17202a"/>
+  <g font-family="Arial,sans-serif" fill="#eaf0f5">
+    <text x="15" y="29" font-size="16" font-weight="bold">Snapmaker U1</text>
+    <rect x="218" y="12" width="67" height="24" rx="12" fill="#263544"/>
+    <text x="251.5" y="28.5" text-anchor="middle" fill="#69b9ff" font-size="12">Printing</text>
+    <text x="15" y="61" fill="#b6c4d2" font-size="14">Mounting-bracket.gcode</text>
+    <rect x="15" y="74" width="270" height="6" rx="3" fill="#263544"/>
+    <rect x="15" y="74" width="184" height="6" rx="3" fill="#69b9ff"/>
+    <text x="15" y="105" font-size="14" font-weight="bold">68%</text>
+    <text x="285" y="105" text-anchor="end" fill="#b6c4d2" font-size="13">Time left: 42 min</text>
+  </g>
+</svg>

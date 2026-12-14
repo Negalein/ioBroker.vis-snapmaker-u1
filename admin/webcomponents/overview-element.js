@@ -17,13 +17,15 @@ function value(value, suffix='', digits=0) { return finite(value) ? `${value.toF
 
 /** Read-only overview: independent subscriptions and isolated styles per widget. */
 export class OverviewElement extends SpoolElement {
+    static statePaths = paths;
+
     _sync() {
         const instance = this._settings.instance;
         const battery = typeof this._settings.batteryOid === 'string' ? this._settings.batteryOid.trim() : '';
         if (!this.isConnected || !this._socket || !/^snapmaker-u1\.\d+$/.test(instance || '')) { this.render(); return; }
         if (this._subscription && this._subscription.battery === battery) { this.render(); return; }
         if (this._subscription) this._stop();
-        const ids = paths.map(p=>`${instance}.${p}`);
+        const ids = this.constructor.statePaths.map(p=>`${instance}.${p}`);
         if (battery && !ids.includes(battery)) ids.push(battery);
         const sub = {socket:this._socket, instance, battery, ids, seen:new Set()};
         sub.handler = (id,state) => { if (this._subscription !== sub || !ids.includes(id)) return; sub.seen.add(id); this._values.set(id,state?.val ?? null); this.render(); };

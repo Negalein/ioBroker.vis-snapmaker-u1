@@ -4,7 +4,7 @@
     if (!root.vis || !root.vis.binds) return;
     var vis = root.vis;
     var tag = 'snapmaker-u1-vis1-spools';
-    var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools', 'tplSnapmakerU1Overview', 'tplSnapmakerU1Media'];
+    var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools', 'tplSnapmakerU1Overview', 'tplSnapmakerU1Media', 'tplSnapmakerU1Compact'];
     var fields = ['instance','animate','batteryOid','camera1State','camera2State','camera1Mode','camera2Mode','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
     var bools = ['animate','fontItalic','fontUnderline'];
     var words = {
@@ -455,6 +455,7 @@
             });
         },
         renderOverview: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-overview'); },
+        renderCompact: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-compact'); },
         renderMedia: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-media'); },
         configure: function () {
             setMetadata();

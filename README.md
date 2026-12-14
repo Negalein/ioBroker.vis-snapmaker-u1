@@ -6,6 +6,10 @@ Beta 0.0.14 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
+## Compact status tile
+
+**Snapmaker U1 Compact Status** shows the print status, filename, progress and remaining time in a compact, read-only tile. It updates live and hides stale print values when the connection is unavailable. Place it independently of the preview and cameras.
+
 ## Requirements
 
 VIS 1.5.6 or newer, js-controller 7.2.5 and Snapmaker U1 adapter 0.0.14; Spoolman must be configured in the main adapter. The widget reads native states and does not write data. A browser with ES modules and Web Components is required; the VIS 1 Cordova app is not supported by its host. Version 0.0.10 was tested with VIS 1.5.6 on an ioBroker test system.
@@ -45,6 +49,8 @@ For releases, add English changes under `WORK IN PROGRESS` and run `npm run rele
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+- Add a compact, read-only Snapmaker U1 status tile.
 
 ### 0.0.14
 
