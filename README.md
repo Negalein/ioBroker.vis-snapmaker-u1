@@ -6,6 +6,10 @@ Beta 0.0.15 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
+## Single camera
+
+**Snapmaker U1 Single Camera** displays one stream without a print preview. Add it twice to position and resize two cameras independently. In each widget, choose a state containing an HTTP(S) stream URL and the matching mode (**WebRTC / HTML** for an embedded camera page, or **MJPEG** for a direct image stream). The fullscreen button expands the selected camera when the browser permits fullscreen. The existing combined widget is still available.
+
 ## Compact status tile
 
 **Snapmaker U1 Compact Status** shows the print status, filename, progress and remaining time in a compact, read-only tile. It updates live and hides stale print values when the connection is unavailable. Place it independently of the preview and cameras.
@@ -49,6 +53,8 @@ For releases, add English changes under `WORK IN PROGRESS` and run `npm run rele
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+- Add an independently placeable single-camera widget.
 
 ### 0.0.15
 

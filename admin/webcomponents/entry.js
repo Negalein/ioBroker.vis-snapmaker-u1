@@ -14,3 +14,7 @@ if (!customElements.get('snapmaker-u1-vis1-media')) customElements.define('snapm
 import { CompactElement } from './compact-element.js';
 class Vis1CompactElement extends CompactElement {}
 if (!customElements.get('snapmaker-u1-vis1-compact')) customElements.define('snapmaker-u1-vis1-compact', Vis1CompactElement);
+
+import { CameraElement } from './camera-element.js';
+class Vis1CameraElement extends CameraElement {}
+if (!customElements.get('snapmaker-u1-vis1-camera')) customElements.define('snapmaker-u1-vis1-camera', Vis1CameraElement);
