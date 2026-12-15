@@ -6,6 +6,10 @@ Beta 0.0.16 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 [Snapmaker U1 – Herstellerinformationen](https://www.snapmaker.com/en/snapmaker-u1)
 
+## Temperaturverlauf
+
+**Snapmaker U1 Temperaturverlauf** zeigt Live-Kurven für vier Düsen, Druckbett und Einhausung, sofern die gewählte Instanz diese Temperaturen liefert. Der Zeitraum ist von 5 bis 60 Minuten einstellbar (Standard: 30 Minuten). Die Kachel erfasst alle 10 Sekunden einen Messpunkt und speichert nur in der geöffneten Ansicht. Bei Verbindungsunterbrechungen bleibt eine Lücke. Nach dem Öffnen oder Neuladen beginnt die Aufzeichnung neu. History, SQL oder InfluxDB sind nicht erforderlich. Die Kachel steuert keine Heizung.
+
 ## Einzelkamera
 
 **Snapmaker U1 Einzelkamera** zeigt genau einen Stream ohne Druckvorschau. Füge das Widget zweimal hinzu, um zwei Kameras unabhängig zu platzieren und zu skalieren. Wähle je Widget einen Datenpunkt mit einer HTTP(S)-Stream-URL und das passende Format (**WebRTC / HTML** für eine eingebettete Kameraseite oder **MJPEG** für einen direkten Bildstream). Das Vollbild-Symbol vergrößert die gewählte Kamera, wenn der Browser Vollbild erlaubt. Das bisherige Kombi-Widget bleibt verfügbar.

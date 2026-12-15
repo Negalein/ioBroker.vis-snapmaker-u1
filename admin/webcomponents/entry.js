@@ -18,3 +18,7 @@ if (!customElements.get('snapmaker-u1-vis1-compact')) customElements.define('sna
 import { CameraElement } from './camera-element.js';
 class Vis1CameraElement extends CameraElement {}
 if (!customElements.get('snapmaker-u1-vis1-camera')) customElements.define('snapmaker-u1-vis1-camera', Vis1CameraElement);
+
+import { TemperatureElement } from './temperature-element.js';
+class Vis1TemperatureElement extends TemperatureElement {}
+if (!customElements.get('snapmaker-u1-vis1-temperature')) customElements.define('snapmaker-u1-vis1-temperature', Vis1TemperatureElement);

@@ -4,14 +4,15 @@
     if (!root.vis || !root.vis.binds) return;
     var vis = root.vis;
     var tag = 'snapmaker-u1-vis1-spools';
-    var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools', 'tplSnapmakerU1Overview', 'tplSnapmakerU1Media', 'tplSnapmakerU1Compact', 'tplSnapmakerU1Camera'];
-    var fields = ['instance','animate','batteryOid','camera1State','camera2State','camera1Mode','camera2Mode','cameraStateId','cameraMode','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
+    var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools', 'tplSnapmakerU1Overview', 'tplSnapmakerU1Media', 'tplSnapmakerU1Compact', 'tplSnapmakerU1Camera', 'tplSnapmakerU1Temperature'];
+    var fields = ['instance','animate','batteryOid','camera1State','camera2State','camera1Mode','camera2Mode','cameraStateId','cameraMode','historyMinutes','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
     var bools = ['animate','fontItalic','fontUnderline'];
     var words = {
         instance:{en:'Snapmaker U1 instance',de:'Snapmaker-U1-Instanz'}, animate:{en:'Animate active spool',de:'Aktive Spule drehen'},
         batteryOid:{en:'Optional battery state ID',de:'Optionaler Batterie-Datenpunkt'},
         camera1State:{en:'Camera 1 stream state ID',de:'Kamera 1 Stream-Datenpunkt'}, camera2State:{en:'Camera 2 stream state ID',de:'Kamera 2 Stream-Datenpunkt'},
         camera1Mode:{en:'Camera 1 format',de:'Kamera 1 Format'}, camera2Mode:{en:'Camera 2 format',de:'Kamera 2 Format'},
+        historyMinutes:{"en":"Display range (minutes)","de":"Zeitraum (Minuten)","ru":"Интервал (минуты)","pt":"Intervalo (minutos)","nl":"Periode (minuten)","fr":"Période (minutes)","it":"Intervallo (minuti)","es":"Intervalo (minutos)","pl":"Zakres (minuty)","uk":"Період (хвилини)","zh-cn":"显示时长（分钟）"},
         cameraStateId:{en:'Stream state ID',de:'Stream-Datenpunkt'}, cameraMode:{en:'Stream format',de:'Stream-Format'},
         appearanceTheme:{en:'Base theme',de:'Grunddesign'},
         panelColor:{en:'Panel background',de:'Panel-Hintergrund'}, cardColor:{en:'Card background',de:'Karten-Hintergrund'},
@@ -458,6 +459,7 @@
         },
         renderOverview: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-overview'); },
         renderCompact: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-compact'); },
+        renderTemperature: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-temperature'); },
         renderCamera: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-camera'); },
         renderMedia: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-media'); },
         configure: function () {

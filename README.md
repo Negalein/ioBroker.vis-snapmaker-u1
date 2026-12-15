@@ -6,6 +6,10 @@ Beta 0.0.16 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
+## Temperature history
+
+**Snapmaker U1 Temperature History** shows live curves for four nozzles, the print bed and the enclosure, if the selected instance reports those temperatures. Set a display range of 5–60 minutes (30 by default). It samples every 10 seconds while mounted, stores readings only in the open widget, and shows gaps instead of connecting across an outage. There is no backfill after opening or reloading, and no History, SQL or InfluxDB adapter is needed. It does not control any heaters.
+
 ## Single camera
 
 **Snapmaker U1 Single Camera** displays one stream without a print preview. Add it twice to position and resize two cameras independently. In each widget, choose a state containing an HTTP(S) stream URL and the matching mode (**WebRTC / HTML** for an embedded camera page, or **MJPEG** for a direct image stream). The fullscreen button expands the selected camera when the browser permits fullscreen. The existing combined widget is still available.
