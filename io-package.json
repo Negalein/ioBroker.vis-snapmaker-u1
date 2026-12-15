@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.15",
+    "version": "0.0.16",
     "news": {
+      "0.0.16": {
+        "en": "Add a standalone camera widget with MJPEG, WebRTC / HTML and fullscreen.",
+        "de": "Einzelkamera-Widget mit MJPEG, WebRTC / HTML und Vollbild hinzugefügt.",
+        "ru": "Добавлен отдельный виджет камеры с MJPEG, WebRTC / HTML и полноэкранным режимом.",
+        "pt": "Adicionado um widget de câmara independente com MJPEG, WebRTC / HTML e ecrã inteiro.",
+        "nl": "Losse camerawidget toegevoegd met MJPEG, WebRTC / HTML en volledig scherm.",
+        "fr": "Ajout d’un widget caméra indépendant avec MJPEG, WebRTC / HTML et plein écran.",
+        "it": "Aggiunto un widget fotocamera indipendente con MJPEG, WebRTC / HTML e schermo intero.",
+        "es": "Añadido un widget de cámara independiente con MJPEG, WebRTC / HTML y pantalla completa.",
+        "pl": "Dodano osobny widżet kamery z MJPEG, WebRTC / HTML i trybem pełnoekranowym.",
+        "uk": "Додано окремий віджет камери з MJPEG, WebRTC / HTML і повноекранним режимом.",
+        "zh-cn": "新增独立摄像头小组件，支持 MJPEG、WebRTC / HTML 和全屏。"
+      },
       "0.0.15": {
         "en": "Add a compact read-only status widget with print state, filename, progress and remaining time.",
         "de": "Kompakte Statuskachel mit Druckstatus, Dateiname, Fortschritt und Restzeit hinzugefügt.",

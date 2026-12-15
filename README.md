@@ -2,7 +2,7 @@
 
 [Deutsch](doc/de/README.md)
 
-Beta 0.0.15 for VIS 1. Printer overview, cameras and Spoolman are included.
+Beta 0.0.16 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -55,6 +55,10 @@ For releases, add English changes under `WORK IN PROGRESS` and run `npm run rele
 ### **WORK IN PROGRESS**
 
 - Add an independently placeable single-camera widget.
+
+### 0.0.16
+
+- Add a standalone camera widget with MJPEG, WebRTC / HTML and fullscreen.
 
 ### 0.0.15
 
