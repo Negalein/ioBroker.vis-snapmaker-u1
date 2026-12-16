@@ -14,6 +14,8 @@ Beta 0.0.17 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 **Snapmaker U1 Print Controls** sends only Pause or Resume, after an explicit confirmation, through the main adapter. Requires Snapmaker U1 adapter 0.0.15 or newer, explicit PAXX12 mode and permission to write the corresponding job states. Only the matching action for the current job is available. The widget shows success only after the printer state changes; if there is no confirmation, verify the printer before retrying. No commands are sent in edit mode.
 
+The **Axes** tab requires the matching main-adapter test build. It offers 1, 10 and 100 mm (starts at 1 mm) and Home All. The adapter checks idle state, homing, position and limits; it rechecks them before moving. Home All and 100 mm movements require a second click.
+
 ## Temperature history
 
 **Snapmaker U1 Temperature History** shows live curves for four nozzles, the print bed and the enclosure, if the selected instance reports those temperatures. Set a display range of 5–60 minutes (30 by default). It samples every 10 seconds while mounted, stores readings only in the open widget, and shows gaps instead of connecting across an outage. There is no backfill after opening or reloading, and no History, SQL or InfluxDB adapter is needed. It does not control any heaters. Each curve and its legend marker share a configurable color under Appearance. Leave a color unset to use the theme default.

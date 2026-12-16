@@ -31,7 +31,7 @@ async function fixture() {
     widget.settings={instance:first};
     document.body.append(widget);
     await tick();
-    const [pause,resume,confirm,cancel] = widget.shadowRoot.querySelectorAll('button');
+    const [pause,resume,confirm,cancel] = widget.shadowRoot.querySelectorAll('.buttons button');
     const status = () => widget.shadowRoot.querySelector('p').textContent;
     const update = (key,val) => callback(`${first}.${key}`,{val});
     return {widget,socket,calls,pause,resume,confirm,cancel,status,update};

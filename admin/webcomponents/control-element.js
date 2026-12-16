@@ -1,8 +1,12 @@
+import { AxesElement } from './axes-element.js';
 import { OverviewElement } from './overview-element.js';
+
+class ControlAxesElement extends AxesElement {}
+if (!customElements.get("snapmaker-u1-vis1-control-axes")) customElements.define("snapmaker-u1-vis1-control-axes", ControlAxesElement);
 
 const labels = {
     de: {
-        title:'Snapmaker U1 Drucksteuerung', pause:'Pause', resume:'Fortsetzen', cancel:'Nicht senden',
+        title:'Snapmaker U1 Drucksteuerung', printTab:'Druck', axesTab:'Achsen', pause:'Pause', resume:'Fortsetzen', cancel:'Nicht senden',
         confirmPause:'Pause bestätigen', confirmResume:'Fortsetzen bestätigen', editor:'Im Editor werden keine Befehle gesendet.',
         offline:'Warte auf einen verbundenen, bereiten Drucker.', readonly:'Dieser Host erlaubt hier keine Steuerbefehle.',
         firmware:'Steuerung nur bei ausdrücklich gewähltem PAXX12-Modus verfügbar.', idle:'Kein steuerbarer Druckauftrag.',
@@ -13,7 +17,7 @@ const labels = {
         askPause:'Diesen Druck pausieren?', askResume:'Diesen Druck fortsetzen?', donePause:'Drucker meldet: Druck pausiert.', doneResume:'Drucker meldet: Druck läuft.',
     },
     en: {
-        title:'Snapmaker U1 Print Controls', pause:'Pause', resume:'Resume', cancel:'Do not send',
+        title:'Snapmaker U1 Print Controls', printTab:'Print', axesTab:'Axes', pause:'Pause', resume:'Resume', cancel:'Do not send',
         confirmPause:'Confirm pause', confirmResume:'Confirm resume', editor:'No commands are sent in edit mode.',
         offline:'Waiting for a connected, ready printer.', readonly:'This host cannot send control commands.',
         firmware:'Controls require explicit PAXX12 firmware mode.', idle:'No print job available to control.',
@@ -27,7 +31,7 @@ const labels = {
 const css = `
 :host{display:block;width:100%;height:100%;font:var(--u1-font-size,14px) var(--u1-font-family,Arial,sans-serif);color:var(--u1-text-color,#eaf0f5);--panel:var(--u1-panel-color,#17202a);--card:var(--u1-card-color,#263544)}
 :host([theme=light]){color:var(--u1-text-color,#182432);--panel:var(--u1-panel-color,#eef3f8);--card:var(--u1-card-color,#dce6f0)}
-*{box-sizing:border-box}[hidden]{display:none!important}.panel{height:100%;overflow:auto;background:var(--panel);padding:10px;border-radius:10px;display:grid;align-content:start;gap:7px}.job{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.buttons{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;color:inherit;background:var(--card);border:1px solid currentColor;border-radius:6px;inline-size:44px;block-size:44px;padding:0;display:grid;place-items:center;cursor:pointer}button svg{width:22px;height:22px;display:block;pointer-events:none}button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:2px solid currentColor;outline-offset:1px}.note{margin:0;font-size:.86em}
+*{box-sizing:border-box}[hidden]{display:none!important}.panel{height:100%;overflow:auto;background:var(--panel);padding:10px;border-radius:10px;display:grid;align-content:start;gap:7px}.job{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.buttons{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;color:inherit;background:var(--card);border:1px solid currentColor;border-radius:6px;inline-size:44px;block-size:44px;padding:0;display:grid;place-items:center;cursor:pointer}button svg{width:22px;height:22px;display:block;pointer-events:none}button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:2px solid currentColor;outline-offset:1px}.tabs{display:flex;gap:5px}.tabs button{inline-size:auto;min-width:58px;block-size:34px;padding:0 10px}.tabs [aria-pressed=true]{font-weight:bold;box-shadow:inset 0 -3px currentColor}.note{margin:0;font-size:.86em}
 `;
 
 function make(tag, cls, text) {
@@ -66,6 +70,7 @@ export class ControlElement extends OverviewElement {
     static statePaths = ['info.connection','printer.info.ready','printer.job.state','printer.job.paused','printer.job.filename',
         'printer.control.safety.enabled','printer.control.safety.jobControlAllowed'];
     _editing = false;
+    _tab = 'print';
     _armed = null;
     _pending = null;
     _notice = '';
@@ -175,9 +180,24 @@ export class ControlElement extends OverviewElement {
             const pause = button('pause', () => this._ask('pause')), resume = button('resume', () => this._ask('resume'));
             const confirm = button('confirm', () => { void this._confirm(); });
             const cancel = button('cancel', () => { const action=this._armed?.action; this._clearArm(); this.render(); (action==='resume' ? resume : pause).focus(); });
-            panel.append(title,job,note,buttons);
+            const tabs = make('div','tabs');
+            const tab = name => {
+                const b = make('button'); b.type = 'button';
+                b.addEventListener('click', event => {
+                    event.stopPropagation();
+                    if (this._pending || this._ui.axes.pending) return;
+                    this._clearArm();
+                    this._ui.axes._clearArm();
+                    this._tab = name;
+                    this.render();
+                });
+                tabs.append(b); return b;
+            };
+            const printTab = tab('print'), axesTab = tab('axes');
+            const axes = document.createElement('snapmaker-u1-vis1-control-axes');
+            panel.append(title,tabs,job,note,buttons,axes);
             this.shadowRoot.replaceChildren(style,panel);
-            this._ui = { title,job,note,pause,resume,confirm,cancel };
+            this._ui = { title,job,note,buttons,pause,resume,confirm,cancel,printTab,axesTab,axes };
         }
         if (this._armed && (state.reason || state.sub !== this._armed.sub ||
             state.job !== this._armed.job || state.action !== this._armed.action)) this._clearArm();
@@ -193,10 +213,23 @@ export class ControlElement extends OverviewElement {
             }
         }
         const ui = this._ui;
+        const showAxes = this._tab === 'axes';
+        ui.printTab.textContent = t.printTab;
+        ui.axesTab.textContent = t.axesTab;
+        ui.printTab.setAttribute('aria-pressed',String(!showAxes));
+        ui.axesTab.setAttribute('aria-pressed',String(showAxes));
+        ui.printTab.disabled = !!ui.axes.pending;
+        ui.axesTab.disabled = !!this._pending;
+        ui.note.hidden = ui.buttons.hidden = showAxes;
+        ui.axes.hidden = !showAxes;
+        ui.axes.editing = this._editing || !showAxes;
+        if (showAxes || ui.axes.socket) ui.axes.socket = this._socket;
+        if (ui.axes.settings.instance !== this.settings.instance) ui.axes.settings = { instance: this.settings.instance };
+        ui.axes.render();
         ui.title.textContent = t.title;
         ui.job.textContent = state.online && typeof state.job === 'string' ? state.job : '';
         ui.job.title = ui.job.textContent;
-        ui.job.hidden = !ui.job.textContent;
+        ui.job.hidden = showAxes || !ui.job.textContent;
         nameButton(ui.pause, t.pause);
         nameButton(ui.resume, t.resume);
         nameButton(ui.confirm, this._armed?.action === 'resume' ? t.confirmResume : t.confirmPause);

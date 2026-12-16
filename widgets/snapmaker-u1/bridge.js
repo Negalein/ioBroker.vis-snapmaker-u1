@@ -341,7 +341,7 @@
             get systemLang() { return vis.language || root.systemLang || 'en'; },
             setState: function (id, value) {
                 return new Promise(function (resolve, reject) {
-                    if (!conn._isConnected || value !== true || !/^snapmaker-u1\.\d+\.printer\.control\.job\.(pause|resume)$/.test(id)) {
+                    if (!conn._isConnected || value !== true || !/^snapmaker-u1\.\d+\.printer\.control\.(job\.(pause|resume)|home\.all|jog\.widget\.[xyz](Positive|Negative)(1|10|100))$/.test(id)) {
                         reject(new Error('Printer control is unavailable'));
                         return;
                     }
