@@ -2,7 +2,7 @@
 
 [Deutsch](doc/de/README.md)
 
-Beta 0.0.16 for VIS 1. Printer overview, cameras and Spoolman are included.
+Beta 0.0.17 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -58,7 +58,9 @@ For releases, add English changes under `WORK IN PROGRESS` and run `npm run rele
 
 ### **WORK IN PROGRESS**
 
-- Add an independently placeable single-camera widget.
+### 0.0.17
+
+- Add live temperature history for four nozzles, the print bed and the enclosure with configurable colors.
 
 ### 0.0.16
 

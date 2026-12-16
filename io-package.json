@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.16",
+    "version": "0.0.17",
     "news": {
+      "0.0.17": {
+        "en": "Add live temperature history for four nozzles, the print bed and the enclosure with configurable colors.",
+        "de": "Live-Temperaturverlauf für vier Düsen, Druckbett und Einhausung mit einstellbaren Farben hinzugefügt.",
+        "ru": "Добавлен график температур четырёх сопел, стола и камеры с настраиваемыми цветами.",
+        "pt": "Adicionado histórico de temperaturas de quatro bicos, da mesa e da câmara, com cores configuráveis.",
+        "nl": "Live temperatuurgrafiek voor vier mondstukken, het printbed en de behuizing met instelbare kleuren toegevoegd.",
+        "fr": "Ajout de courbes de température pour quatre buses, le plateau et l’enceinte, avec des couleurs réglables.",
+        "it": "Aggiunto il grafico delle temperature di quattro ugelli, del piano e della camera con colori configurabili.",
+        "es": "Añadido un gráfico en directo de temperaturas de cuatro boquillas, la cama y la cámara con colores configurables.",
+        "pl": "Dodano wykres temperatur czterech dysz, stołu i komory z konfigurowalnymi kolorami.",
+        "uk": "Додано графік температур чотирьох сопел, столу й камери з налаштовуваними кольорами.",
+        "zh-cn": "新增四个喷嘴、热床和腔体的实时温度曲线，支持自定义颜色。"
+      },
       "0.0.16": {
         "en": "Add a standalone camera widget with MJPEG, WebRTC / HTML and fullscreen.",
         "de": "Einzelkamera-Widget mit MJPEG, WebRTC / HTML und Vollbild hinzugefügt.",
