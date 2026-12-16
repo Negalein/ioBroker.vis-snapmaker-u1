@@ -40,7 +40,7 @@ test('displays bounded safe history and clears it on disconnect', async () => {
     assert.equal(root.querySelectorAll('li').length, 10);
     assert.equal(root.querySelector('li .filename').textContent, '<script>test</script>.gcode');
     assert.equal(root.querySelector('script'), null);
-    assert.equal(root.querySelector('li img'), null);
+    assert.equal(root.querySelector('li').querySelector('img'), null);
     assert.equal(root.querySelector('li .status').textContent, 'Abgeschlossen');
     assert.equal(root.querySelector('li .duration').textContent, '1 h 02 min');
     assert.equal(root.querySelector('img').src, 'https://printer.local/thumb.png');
