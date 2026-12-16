@@ -2,7 +2,7 @@
 
 [English](../../README.md)
 
-Beta 0.0.18 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
+Beta 0.0.19 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 [Snapmaker U1 – Herstellerinformationen](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -10,7 +10,7 @@ Beta 0.0.18 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 ## Druckhistorie
 
-**Snapmaker U1 Druckhistorie** zeigt bis zu zehn letzte Druckaufträge mit Dateiname, Ergebnis, gemeldeter Druckdauer und Vorschaubild, sofern vorhanden. Wähle eine Snapmaker-U1-Instanz mit dem Datenpunkt `printer.history.jobs`; ältere Hauptadapter stellen diesen Datenpunkt nicht bereit. Moonraker muss die Historie liefern und das Anzeigegerät muss das Vorschaubild abrufen können. Die Kachel speichert keine Historie, sendet keine Befehle und zeigt bei getrenntem Drucker keine alten Aufträge an.
+**Snapmaker U1 Druckhistorie** zeigt bis zu zehn letzte Druckaufträge mit Dateiname, Ergebnis, gemeldeter Druckdauer und Vorschaubild, sofern vorhanden. Benötigt den Snapmaker-U1-Hauptadapter ab 0.0.17 und dessen Datenpunkt `printer.history.jobs`. Moonraker muss die Historie liefern und das Anzeigegerät muss das Vorschaubild abrufen können. Die Kachel speichert keine Historie, sendet keine Befehle und zeigt bei getrenntem Drucker keine alten Aufträge an.
 
 ## Druckvorschau
 
