@@ -14,9 +14,7 @@ Beta 0.0.17 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 **Snapmaker U1 Drucksteuerung** sendet nach Bestätigung nur Pause oder Fortsetzen über den Hauptadapter. Erforderlich sind Snapmaker U1 ab 0.0.15, ausdrücklich gewählter PAXX12-Modus und Schreibrechte für die jeweiligen Druckauftrags-Datenpunkte. Nur die zum aktuellen Auftrag passende Aktion ist verfügbar. Die Kachel zeigt Erfolg erst nach Rückmeldung des Druckers. Wenn die Bestätigung ausbleibt, vor einem erneuten Versuch den Drucker prüfen. Im Editor werden keine Befehle gesendet.
 
-Der Reiter **Achsen** benötigt den passenden Teststand des Hauptadapters. Er bietet 1, 10 und 100 mm (Start bei 1 mm) und Home All. Der Hauptadapter prüft Druckstatus, Referenzierung, Position und Achsgrenzen vor jeder Bewegung. Home All und 100-mm-Bewegungen erfordern eine Bestätigung.
-
-Z-Fahrt und Home All sind in diesem Teststand gesperrt.
+Manuelle X/Y/Z-Fahrten und Referenzfahrten (einschließlich Home All) sind über ioBroker nicht verfügbar. Beim Test konnte das Druckbett bei einer manuellen Z-Fahrt am Druckkopf anschlagen. Gemeldete Koordinaten und Verfahrgrenzen garantieren keinen sicheren Abstand. Deshalb wurden diese Befehle entfernt. Pause und Fortsetzen bleiben verfügbar.
 
 ## Temperaturverlauf
 

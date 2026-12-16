@@ -14,9 +14,7 @@ Beta 0.0.17 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 **Snapmaker U1 Print Controls** sends only Pause or Resume, after an explicit confirmation, through the main adapter. Requires Snapmaker U1 adapter 0.0.15 or newer, explicit PAXX12 mode and permission to write the corresponding job states. Only the matching action for the current job is available. The widget shows success only after the printer state changes; if there is no confirmation, verify the printer before retrying. No commands are sent in edit mode.
 
-The **Axes** tab requires the matching main-adapter test build. It offers 1, 10 and 100 mm (starts at 1 mm) and Home All. The adapter checks idle state, homing, position and limits; it rechecks them before moving. Home All and 100 mm movements require a second click.
-
-Z jogging and Home All remain disabled in this test build.
+Manual X/Y/Z movements and homing (including Home All) are not available through ioBroker. Testing revealed that a manual Z move can bring the bed into contact with the toolhead. Reported coordinates and axis limits do not establish safe physical clearance, so we removed these controls rather than relying on them. Pause and Resume remain available.
 
 ## Temperature history
 
@@ -32,7 +30,7 @@ Z jogging and Home All remain disabled in this test build.
 
 ## Requirements
 
-VIS 1.5.6 or newer, js-controller 7.2.5 and Snapmaker U1 adapter 0.0.14; Spoolman must be configured in the main adapter. The widget reads native states and does not write data. A browser with ES modules and Web Components is required; the VIS 1 Cordova app is not supported by its host. Version 0.0.10 was tested with VIS 1.5.6 on an ioBroker test system.
+VIS 1.5.6 or newer, js-controller 7.2.5 and Snapmaker U1 adapter 0.0.14; Spoolman must be configured in the main adapter. Display widgets read native states. The separate Print Controls widget can send Pause or Resume. A browser with ES modules and Web Components is required; the VIS 1 Cordova app is not supported by its host. Version 0.0.10 was tested with VIS 1.5.6 on an ioBroker test system.
 
 ## Test installation
 
