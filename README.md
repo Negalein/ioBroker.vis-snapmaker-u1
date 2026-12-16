@@ -8,7 +8,7 @@ Beta 0.0.16 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 ## Temperature history
 
-**Snapmaker U1 Temperature History** shows live curves for four nozzles, the print bed and the enclosure, if the selected instance reports those temperatures. Set a display range of 5–60 minutes (30 by default). It samples every 10 seconds while mounted, stores readings only in the open widget, and shows gaps instead of connecting across an outage. There is no backfill after opening or reloading, and no History, SQL or InfluxDB adapter is needed. It does not control any heaters.
+**Snapmaker U1 Temperature History** shows live curves for four nozzles, the print bed and the enclosure, if the selected instance reports those temperatures. Set a display range of 5–60 minutes (30 by default). It samples every 10 seconds while mounted, stores readings only in the open widget, and shows gaps instead of connecting across an outage. There is no backfill after opening or reloading, and no History, SQL or InfluxDB adapter is needed. It does not control any heaters. Each curve and its legend marker share a configurable color under Appearance. Leave a color unset to use the theme default.
 
 ## Single camera
 

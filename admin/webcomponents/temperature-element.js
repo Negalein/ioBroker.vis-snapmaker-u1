@@ -4,6 +4,7 @@ export const INTERVAL = 10000;
 export const MAX_AGE = 60 * 60000;
 const colors = ['#ff8752', '#52bcff', '#44d7a4', '#e89af8', '#ffd359', '#c4b8ff'];
 const lightColors = ['#ae3309', '#075a9c', '#007554', '#962e9f', '#855b00', '#5644ae'];
+const colorKeys = ['tool1Color', 'tool2Color', 'tool3Color', 'tool4Color', 'bedColor', 'chamberColor'];
 const paths = [...Array.from({ length: 4 }, (_, i) => `printer.tools.tool${i}.temperature`),
     'printer.bed.temperature', 'printer.chamber.temperature'];
 const languages = {
@@ -126,7 +127,14 @@ export class TemperatureElement extends OverviewElement {
         const de = String(this._socket?.systemLang || 'en').toLowerCase().startsWith('de');
         const t = languages[de ? 'de' : 'en'];
         const format = new Intl.NumberFormat(de ? 'de' : 'en', { maximumFractionDigits: 1 });
-        const palette = this.getAttribute('theme') === 'light' ? lightColors : colors;
+        const defaults = this.getAttribute('theme') === 'light' ? lightColors : colors;
+        const validator = this.ownerDocument.createElement('span').style;
+        const palette = colorKeys.map((key, index) => {
+            const color = this.settings[key];
+            validator.color = '';
+            if (typeof color === 'string') validator.color = color.trim();
+            return validator.color || defaults[index];
+        });
         const labels = [...Array.from({ length: 4 }, (_, i) => `${t.tool} ${i+1}`), t.bed, t.chamber];
         const tile = html('section', 'tile');
         tile.setAttribute('aria-label', t.title);

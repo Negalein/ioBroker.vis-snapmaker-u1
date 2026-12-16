@@ -8,7 +8,7 @@ Beta 0.0.16 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 ## Temperaturverlauf
 
-**Snapmaker U1 Temperaturverlauf** zeigt Live-Kurven für vier Düsen, Druckbett und Einhausung, sofern die gewählte Instanz diese Temperaturen liefert. Der Zeitraum ist von 5 bis 60 Minuten einstellbar (Standard: 30 Minuten). Die Kachel erfasst alle 10 Sekunden einen Messpunkt und speichert nur in der geöffneten Ansicht. Bei Verbindungsunterbrechungen bleibt eine Lücke. Nach dem Öffnen oder Neuladen beginnt die Aufzeichnung neu. History, SQL oder InfluxDB sind nicht erforderlich. Die Kachel steuert keine Heizung.
+**Snapmaker U1 Temperaturverlauf** zeigt Live-Kurven für vier Düsen, Druckbett und Einhausung, sofern die gewählte Instanz diese Temperaturen liefert. Der Zeitraum ist von 5 bis 60 Minuten einstellbar (Standard: 30 Minuten). Die Kachel erfasst alle 10 Sekunden einen Messpunkt und speichert nur in der geöffneten Ansicht. Bei Verbindungsunterbrechungen bleibt eine Lücke. Nach dem Öffnen oder Neuladen beginnt die Aufzeichnung neu. History, SQL oder InfluxDB sind nicht erforderlich. Die Kachel steuert keine Heizung. Unter Darstellung lässt sich die Farbe jeder Kurve samt Legendenstrich separat einstellen. Ohne eigene Farbe gilt die Standardfarbe des Grunddesigns.
 
 ## Einzelkamera
 

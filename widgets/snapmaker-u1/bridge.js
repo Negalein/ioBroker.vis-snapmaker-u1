@@ -5,7 +5,7 @@
     var vis = root.vis;
     var tag = 'snapmaker-u1-vis1-spools';
     var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools', 'tplSnapmakerU1Overview', 'tplSnapmakerU1Media', 'tplSnapmakerU1Compact', 'tplSnapmakerU1Camera', 'tplSnapmakerU1Temperature'];
-    var fields = ['instance','animate','batteryOid','camera1State','camera2State','camera1Mode','camera2Mode','cameraStateId','cameraMode','historyMinutes','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
+    var fields = ['instance','animate','batteryOid','camera1State','camera2State','camera1Mode','camera2Mode','cameraStateId','cameraMode','historyMinutes','tool1Color','tool2Color','tool3Color','tool4Color','bedColor','chamberColor','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
     var bools = ['animate','fontItalic','fontUnderline'];
     var words = {
         instance:{en:'Snapmaker U1 instance',de:'Snapmaker-U1-Instanz'}, animate:{en:'Animate active spool',de:'Aktive Spule drehen'},
@@ -13,6 +13,12 @@
         camera1State:{en:'Camera 1 stream state ID',de:'Kamera 1 Stream-Datenpunkt'}, camera2State:{en:'Camera 2 stream state ID',de:'Kamera 2 Stream-Datenpunkt'},
         camera1Mode:{en:'Camera 1 format',de:'Kamera 1 Format'}, camera2Mode:{en:'Camera 2 format',de:'Kamera 2 Format'},
         historyMinutes:{"en":"Display range (minutes)","de":"Zeitraum (Minuten)","ru":"Интервал (минуты)","pt":"Intervalo (minutos)","nl":"Periode (minuten)","fr":"Période (minutes)","it":"Intervallo (minuti)","es":"Intervalo (minutos)","pl":"Zakres (minuty)","uk":"Період (хвилини)","zh-cn":"显示时长（分钟）"},
+        tool1Color:{"en":"Nozzle 1","de":"Düse 1","ru":"Сопло 1","pt":"Bico 1","nl":"Mondstuk 1","fr":"Buse 1","it":"Ugello 1","es":"Boquilla 1","pl":"Dysza 1","uk":"Сопло 1","zh-cn":"喷嘴 1"},
+        tool2Color:{"en":"Nozzle 2","de":"Düse 2","ru":"Сопло 2","pt":"Bico 2","nl":"Mondstuk 2","fr":"Buse 2","it":"Ugello 2","es":"Boquilla 2","pl":"Dysza 2","uk":"Сопло 2","zh-cn":"喷嘴 2"},
+        tool3Color:{"en":"Nozzle 3","de":"Düse 3","ru":"Сопло 3","pt":"Bico 3","nl":"Mondstuk 3","fr":"Buse 3","it":"Ugello 3","es":"Boquilla 3","pl":"Dysza 3","uk":"Сопло 3","zh-cn":"喷嘴 3"},
+        tool4Color:{"en":"Nozzle 4","de":"Düse 4","ru":"Сопло 4","pt":"Bico 4","nl":"Mondstuk 4","fr":"Buse 4","it":"Ugello 4","es":"Boquilla 4","pl":"Dysza 4","uk":"Сопло 4","zh-cn":"喷嘴 4"},
+        bedColor:{"en":"Print bed","de":"Druckbett","ru":"Стол","pt":"Mesa","nl":"Printbed","fr":"Plateau","it":"Piano di stampa","es":"Cama de impresión","pl":"Stół","uk":"Стіл","zh-cn":"热床"},
+        chamberColor:{"en":"Enclosure","de":"Einhausung","ru":"Камера","pt":"Câmara","nl":"Behuizing","fr":"Enceinte","it":"Camera","es":"Cámara","pl":"Komora","uk":"Камера","zh-cn":"腔体"},
         cameraStateId:{en:'Stream state ID',de:'Stream-Datenpunkt'}, cameraMode:{en:'Stream format',de:'Stream-Format'},
         appearanceTheme:{en:'Base theme',de:'Grunddesign'},
         panelColor:{en:'Panel background',de:'Panel-Hintergrund'}, cardColor:{en:'Card background',de:'Karten-Hintergrund'},
@@ -260,7 +266,7 @@
     };
     var supportedLanguages = ['ru','pt','nl','fr','it','es','pl','uk','zh-cn'];
     Object.keys(words).forEach(function (name) {
-        supportedLanguages.forEach(function (language) { words[name][language] = editorTranslations[language][words[name].en]; });
+        supportedLanguages.forEach(function (language) { if (!words[name][language]) words[name][language] = editorTranslations[language][words[name].en]; });
     });
     if (vis.editMode && root.systemDictionary) {
         root.systemDictionary.group_snapmakerU1Appearance = {en:'Appearance',de:'Darstellung'};
