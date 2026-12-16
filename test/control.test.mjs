@@ -41,7 +41,14 @@ test('two explicit clicks and printer telemetry are needed for pause and resume'
     const c=await fixture(); t.after(()=>c.widget.remove());
     assert.equal(c.pause.disabled,false);
     assert.equal(c.resume.disabled,true);
+    for (const [button, label] of [[c.pause, 'Pause'], [c.resume, 'Fortsetzen']]) {
+        assert.equal(button.textContent, '');
+        assert.equal(button.getAttribute('aria-label'), label);
+        assert.equal(button.title, label);
+        assert.equal(button.querySelector('svg').getAttribute('aria-hidden'), 'true');
+    }
     c.pause.click();
+    assert.match(c.status(), /Diesen Druck pausieren/);
     assert.equal(c.calls.length,0);
     c.cancel.click();
     c.confirm.click();
