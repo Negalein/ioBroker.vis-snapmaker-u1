@@ -12,7 +12,7 @@ const allowed = 'printer.control.safety.widgetMotionAllowed';
 const result = 'printer.control.widgetMotionResult';
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
-test('100 mm and Home All require confirmation; only a per-direction permitted command can be sent',async t=>{
+test('100 mm requires confirmation; never send Z or Home All even with older backend flags',async t=>{
     const value = {'info.connection':true,'printer.info.ready':true,'printer.job.state':'standby','printer.job.paused':false,
         'printer.control.safety.enabled':true,'printer.control.safety.homingAllowed':true,[allowed]:JSON.stringify([id,'printer.control.jog.widget.xPositive1'])};
     const writes=[];
@@ -44,7 +44,11 @@ test('100 mm and Home All require confirmation; only a per-direction permitted c
     btn('X+').click(); btn('Bestätigen').click();
     assert.deepEqual(writes[1],[`${prefix}${id}`,true]);
     update(result,JSON.stringify({id,ok:true}));
+    update(allowed, JSON.stringify(['printer.control.jog.widget.zPositive100', id]));
+    assert.equal(btn('Home All').disabled,true);
+    assert.equal(btn('Z+').disabled,true);
     btn('Home All').click();
+    btn('Z+').click();
     assert.equal(writes.length,2);
     update('printer.job.state','printing');
     btn('Bestätigen').click();

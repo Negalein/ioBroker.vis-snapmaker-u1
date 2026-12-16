@@ -7,7 +7,7 @@ const steps = [1, 10, 100];
 const arrows = { yPositive:'↑', xNegative:'←', xPositive:'→', yNegative:'↓', zPositive:'↑', zNegative:'↓' };
 const labels = {
     de: {
-        step:'Schrittweite', axes:'Achsen', home:'Home All', confirm:'Bestätigen', cancel:'Nicht senden',
+        step:'Schrittweite', axes:'Achsen', home:'Home All', locked:'Z und Home All sind vorerst gesperrt.', confirm:'Bestätigen', cancel:'Nicht senden',
         homeAsk:'Alle Achsen referenzieren?', moveAsk:'Bewegung bestätigen:', idle:'Nur bei stillstehendem Druckauftrag verfügbar.',
         blocked:'Nur freigegebene Fahrtrichtungen; bei Bedarf zuerst Home All ausführen.',
         upgrade:'Für die Achsensteuerung ist der passende Teststand des Hauptadapters nötig.',
@@ -17,7 +17,7 @@ const labels = {
         failed:'Befehl konnte nicht gesendet werden.', timeout:'Keine Rückmeldung. Prüfe den Drucker vor einer Wiederholung.',
     },
     en: {
-        step:'Step size', axes:'Axes', home:'Home All', confirm:'Confirm', cancel:'Do not send',
+        step:'Step size', axes:'Axes', home:'Home All', locked:'Z and Home All are temporarily disabled.', confirm:'Confirm', cancel:'Do not send',
         homeAsk:'Home all axes?', moveAsk:'Confirm movement:', idle:'Available only while the printer is idle.',
         blocked:'Only available directions are enabled. Home all axes first if needed.',
         upgrade:'Axis controls require the matching main-adapter test build.',
@@ -48,7 +48,7 @@ const directionLabel = key => `${key[0].toUpperCase()}${key.endsWith('Positive')
 /** Axis tab: each button targets an atomic, validated command in the main adapter. */
 export class AxesElement extends OverviewElement {
     static statePaths = ['info.connection','printer.info.ready','printer.job.state','printer.job.paused',
-        'printer.control.safety.enabled','printer.control.safety.homingAllowed',allowedPath,resultPath];
+        'printer.control.safety.enabled',allowedPath,resultPath];
     step = 1;
     editing = false;
     armed = null;
@@ -78,12 +78,13 @@ export class AxesElement extends OverviewElement {
             read('printer.control.safety.enabled') === true && read('printer.job.paused') === false &&
             ['standby','complete','cancelled'].includes(read('printer.job.state'));
         const allowed = readJson(read(allowedPath));
-        return { sub, active, available: Array.isArray(allowed), allowed: allowed || [], result: read(resultPath),
-            home: read('printer.control.safety.homingAllowed') === true };
+        return { sub, active, available: Array.isArray(allowed), allowed: allowed || [], result: read(resultPath) };
     }
 
     _permitted(state, id) {
-        return state.active && state.available && (id === homeId ? state.home : state.allowed.includes(id));
+        // An older main adapter may still advertise Z. Never enable those commands here.
+        return state.active && state.available && /^printer\.control\.jog\.widget\.[xy](Positive|Negative)(1|10|100)$/.test(id) &&
+            state.allowed.includes(id);
     }
 
     _choose(direction) {
@@ -161,9 +162,10 @@ export class AxesElement extends OverviewElement {
             const home = button('⌂',() => this._choose('home'));
             const yes = button('✓',() => { void this._send(this.armed); }), no = button('×',() => { this._clearArm(); this.render(); });
             confirm.append(yes,no); layout.append(xy,z,home);
+            const locked = node('p','note');
             const note = node('p','note'); note.setAttribute('role','status');
-            this.shadowRoot.replaceChildren(style,selector,note,layout,confirm);
-            this._axisUi = { title,step,dirs,home,yes,no,note,layout,confirm };
+            this.shadowRoot.replaceChildren(style,selector,locked,note,layout,confirm);
+            this._axisUi = { title,step,dirs,home,yes,no,note,locked,layout,confirm };
         }
         if (this.armed && !this._permitted(state,this.armed.id)) this._clearArm();
         if (this.pending) {
@@ -174,6 +176,7 @@ export class AxesElement extends OverviewElement {
         }
         const ui = this._axisUi;
         ui.title.textContent = t.step;
+        ui.locked.textContent = t.locked;
         ui.step.value = String(this.step);
         ui.step.disabled = !!(this.armed || this.pending);
         for (const [b,label] of [[ui.home,t.home],[ui.yes,t.confirm],[ui.no,t.cancel]]) {
