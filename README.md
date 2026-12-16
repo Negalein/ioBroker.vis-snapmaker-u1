@@ -6,6 +6,10 @@ Beta 0.0.17 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
+## Print preview
+
+**Snapmaker U1 Print Preview** shows the current G-code thumbnail from the selected Snapmaker U1 instance, without a camera or a printer dashboard. Enable print preview in the main adapter; the file needs an embedded thumbnail and the display must be able to reach the image URL. The preview is read-only and can be enlarged to fullscreen.
+
 ## Pause and resume
 
 **Snapmaker U1 Print Controls** sends only Pause or Resume, after an explicit confirmation, through the main adapter. Requires Snapmaker U1 adapter 0.0.15 or newer, explicit PAXX12 mode and permission to write the corresponding job states. Only the matching action for the current job is available. The widget shows success only after the printer state changes; if there is no confirmation, verify the printer before retrying. No commands are sent in edit mode.
