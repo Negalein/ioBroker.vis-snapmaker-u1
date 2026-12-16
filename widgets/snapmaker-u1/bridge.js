@@ -4,7 +4,7 @@
     if (!root.vis || !root.vis.binds) return;
     var vis = root.vis;
     var tag = 'snapmaker-u1-vis1-spools';
-    var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools', 'tplSnapmakerU1Overview', 'tplSnapmakerU1Media', 'tplSnapmakerU1Compact', 'tplSnapmakerU1Camera', 'tplSnapmakerU1Temperature'];
+    var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools', 'tplSnapmakerU1Overview', 'tplSnapmakerU1Media', 'tplSnapmakerU1Compact', 'tplSnapmakerU1Control', 'tplSnapmakerU1Camera', 'tplSnapmakerU1Temperature'];
     var fields = ['instance','animate','batteryOid','camera1State','camera2State','camera1Mode','camera2Mode','cameraStateId','cameraMode','historyMinutes','tool1Color','tool2Color','tool3Color','tool4Color','bedColor','chamberColor','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
     var bools = ['animate','fontItalic','fontUnderline'];
     var words = {
@@ -339,6 +339,17 @@
         }
         return {
             get systemLang() { return vis.language || root.systemLang || 'en'; },
+            setState: function (id, value) {
+                return new Promise(function (resolve, reject) {
+                    if (!conn._isConnected || value !== true || !/^snapmaker-u1\.\d+\.printer\.control\.job\.(pause|resume)$/.test(id)) {
+                        reject(new Error('Printer control is unavailable'));
+                        return;
+                    }
+                    conn.setState(id, {val: true, ack: false}, function (error) {
+                        if (error) reject(error); else resolve();
+                    });
+                });
+            },
             subscribeState: function (ids, handler) {
                 var added = [];
                 ids.forEach(function (id) {
@@ -465,6 +476,7 @@
         },
         renderOverview: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-overview'); },
         renderCompact: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-compact'); },
+        renderControl: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-control'); },
         renderTemperature: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-temperature'); },
         renderCamera: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-camera'); },
         renderMedia: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-media'); },

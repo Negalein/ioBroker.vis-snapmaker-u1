@@ -1,0 +1,118 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { JSDOM } from 'jsdom';
+
+const {window} = new JSDOM('<!doctype html><body></body>', {url:'http://localhost/'});
+const {document, HTMLElement, customElements} = window;
+Object.assign(globalThis,{document,HTMLElement,customElements});
+await import('../admin/webcomponents/entry.js');
+const read = path => readFile(new URL(path,import.meta.url),'utf8');
+const vis2 = JSON.parse(await read('../io-package.json')).common.name.startsWith('vis-2');
+const tag = `snapmaker-u1-vis${vis2 ? 2 : 1}-control`;
+const tick = () => new Promise(resolve => setImmediate(resolve));
+const first = 'snapmaker-u1.0';
+
+async function fixture() {
+    const data = {
+        'info.connection':true,'printer.info.ready':true,'printer.job.state':'printing',
+        'printer.job.paused':false,'printer.job.filename':'part.gcode','printer.control.safety.enabled':true,
+        'printer.control.safety.jobControlAllowed':true,
+    };
+    const calls = [];
+    let callback;
+    const widget = document.createElement(tag);
+    const socket = {
+        systemLang:'de', subscribeState(_ids,cb){ callback=cb; }, unsubscribeState(){ callback=null; },
+        getState(id){ return Promise.resolve({val:data[id.slice(first.length+1)]}); },
+        setState(id,val){ calls.push([id,val]); return Promise.resolve(); },
+    };
+    widget.socket=socket;
+    widget.settings={instance:first};
+    document.body.append(widget);
+    await tick();
+    const [pause,resume,confirm,cancel] = widget.shadowRoot.querySelectorAll('button');
+    const status = () => widget.shadowRoot.querySelector('p').textContent;
+    const update = (key,val) => callback(`${first}.${key}`,{val});
+    return {widget,socket,calls,pause,resume,confirm,cancel,status,update};
+}
+
+test('two explicit clicks and printer telemetry are needed for pause and resume', async t => {
+    const c=await fixture(); t.after(()=>c.widget.remove());
+    assert.equal(c.pause.disabled,false);
+    assert.equal(c.resume.disabled,true);
+    c.pause.click();
+    assert.equal(c.calls.length,0);
+    c.cancel.click();
+    c.confirm.click();
+    assert.equal(c.calls.length,0);
+    c.pause.click();
+    c.confirm.click();
+    c.confirm.click();
+    assert.deepEqual(c.calls,[[`${first}.printer.control.job.pause`,true]]);
+    await tick();
+    assert.match(c.status(),/Warte auf Rückmeldung/);
+    c.update('printer.job.state','paused');
+    assert.match(c.status(),/Warte auf Rückmeldung/);
+    c.update('printer.job.paused',true);
+    assert.match(c.status(),/Drucker meldet: Druck pausiert/);
+    assert.equal(c.pause.disabled,true);
+    assert.equal(c.resume.disabled,false);
+    c.resume.click();
+    c.confirm.click();
+    assert.deepEqual(c.calls[1],[`${first}.printer.control.job.resume`,true]);
+    c.update('printer.job.paused',false);
+    c.update('printer.job.state','printing');
+    assert.match(c.status(),/Drucker meldet: Druck läuft/);
+});
+
+test('editor, changed jobs, offline and disabled firmware block writes', async t => {
+    const c=await fixture(); t.after(()=>c.widget.remove());
+    c.pause.click();
+    c.update('printer.job.filename','new-part.gcode');
+    c.confirm.click();
+    c.pause.click();
+    c.widget.editMode=true;
+    c.confirm.click();
+    c.pause.click();
+    assert.match(c.status(),/Im Editor/);
+    c.widget.editMode=false;
+    c.pause.click();
+    c.update('info.connection',false);
+    c.confirm.click();
+    c.update('info.connection',true);
+    c.update('printer.control.safety.enabled',false);
+    c.pause.click();
+    assert.equal(c.pause.disabled,true);
+    assert.match(c.status(),/PAXX12/);
+    c.update('printer.control.safety.enabled',true);
+    c.update('printer.job.state','standby');
+    assert.equal(c.pause.disabled,true);
+    assert.equal(c.resume.disabled,true);
+    assert.deepEqual(c.calls,[]);
+});
+
+test('a write failure does not report successful printer control', async t => {
+    const c=await fixture(); t.after(()=>c.widget.remove());
+    c.socket.setState=()=>Promise.reject(new Error('permissionError'));
+    c.pause.click();
+    c.confirm.click();
+    await tick();
+    assert.match(c.status(),/konnte nicht.*gesendet/);
+});
+
+test('dedicated native template or Web Component is registered', async () => {
+    if(vis2){
+        const io=JSON.parse(await read('../io-package.json'));
+        const manifest=JSON.parse(await read('../admin/webcomponents/control.json'));
+        assert.ok(io.common.webComponents.includes('webcomponents/control.json'));
+        assert.equal(manifest.tag,tag);
+        assert.equal(manifest.settings.items.instance.adapter,'snapmaker-u1');
+        assert.equal(Object.keys(manifest.name).length,11);
+    }else{
+        assert.match(await read('../widgets/snapmaker-u1.html'),/tplSnapmakerU1Control/);
+        const bridge=await read('../widgets/snapmaker-u1/bridge.js');
+        assert.match(bridge,/renderControl/);
+        assert.match(bridge,/ack: false/);
+    }
+});
