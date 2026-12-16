@@ -4,7 +4,7 @@
     if (!root.vis || !root.vis.binds) return;
     var vis = root.vis;
     var tag = 'snapmaker-u1-vis1-spools';
-    var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools', 'tplSnapmakerU1Overview', 'tplSnapmakerU1Media', 'tplSnapmakerU1Compact', 'tplSnapmakerU1Camera', 'tplSnapmakerU1Temperature'];
+    var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools', 'tplSnapmakerU1Overview', 'tplSnapmakerU1Media', 'tplSnapmakerU1Compact', 'tplSnapmakerU1Preview', 'tplSnapmakerU1Camera', 'tplSnapmakerU1Temperature'];
     var fields = ['instance','animate','batteryOid','camera1State','camera2State','camera1Mode','camera2Mode','cameraStateId','cameraMode','historyMinutes','tool1Color','tool2Color','tool3Color','tool4Color','bedColor','chamberColor','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
     var bools = ['animate','fontItalic','fontUnderline'];
     var words = {
@@ -465,6 +465,7 @@
         },
         renderOverview: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-overview'); },
         renderCompact: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-compact'); },
+        renderPreview: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-preview'); },
         renderTemperature: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-temperature'); },
         renderCamera: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-camera'); },
         renderMedia: function (element, data) { return bridge.render(element, data, 'snapmaker-u1-vis1-media'); },

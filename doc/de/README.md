@@ -6,6 +6,10 @@ Beta 0.0.17 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 [Snapmaker U1 – Herstellerinformationen](https://www.snapmaker.com/en/snapmaker-u1)
 
+## Druckvorschau
+
+**Snapmaker U1 Druckvorschau** zeigt das eingebettete Vorschaubild der aktuellen Druckdatei aus der gewählten Snapmaker-U1-Instanz. Eine Kamera oder die Drucker-GUI wird nicht benötigt. Die Druckvorschau muss im Hauptadapter aktiviert sein. Die Datei braucht ein eingebettetes Vorschaubild, und das Anzeigegerät muss die Bild-URL erreichen können. Die Kachel ist schreibgeschützt und unterstützt Vollbild.
+
 ## Temperaturverlauf
 
 **Snapmaker U1 Temperaturverlauf** zeigt Live-Kurven für vier Düsen, Druckbett und Einhausung, sofern die gewählte Instanz diese Temperaturen liefert. Der Zeitraum ist von 5 bis 60 Minuten einstellbar (Standard: 30 Minuten). Die Kachel erfasst alle 10 Sekunden einen Messpunkt und speichert nur in der geöffneten Ansicht. Bei Verbindungsunterbrechungen bleibt eine Lücke. Nach dem Öffnen oder Neuladen beginnt die Aufzeichnung neu. History, SQL oder InfluxDB sind nicht erforderlich. Die Kachel steuert keine Heizung. Unter Darstellung lässt sich die Farbe jeder Kurve samt Legendenstrich separat einstellen. Ohne eigene Farbe gilt die Standardfarbe des Grunddesigns.
