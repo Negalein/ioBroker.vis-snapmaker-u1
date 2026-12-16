@@ -8,6 +8,10 @@ Beta 0.0.18 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 > **Safety notice:** Manual X/Y/Z movement and homing (including Home All) have been removed. During testing, a manual Z move could bring the print bed into contact with the toolhead. Reported coordinates and travel limits do not guarantee physical clearance. Use main adapter v0.0.16 or newer to also disable old ioBroker axis commands. Print preview, Pause and Resume remain available.
 
+## Print history
+
+**Snapmaker U1 Druckhistorie** shows up to ten recent jobs, with filenames, results, reported print durations, and thumbnails where available. Select a Snapmaker U1 instance that exposes `printer.history.jobs`; older main adapters do not provide this state. Moonraker must have history available, and preview URLs must be reachable by the display. The card does not store history, issue any commands, or show old jobs while the chosen printer is offline.
+
 ## Print preview
 
 **Snapmaker U1 Print Preview** shows the current G-code thumbnail from the selected Snapmaker U1 instance, without a camera or a printer dashboard. Enable print preview in the main adapter; the file needs an embedded thumbnail and the display must be able to reach the image URL. The preview is read-only and can be enlarged to fullscreen.
