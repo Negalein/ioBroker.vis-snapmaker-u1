@@ -4,12 +4,12 @@ const allowedPath = 'printer.control.safety.widgetMotionAllowed';
 const resultPath = 'printer.control.widgetMotionResult';
 const homeId = 'printer.control.home.all';
 const steps = [1, 10, 100];
-const arrows = { yPositive:'↑', xNegative:'←', xPositive:'→', yNegative:'↓', zPositive:'↑', zNegative:'↓' };
+const arrows = { yPositive:'↑', xNegative:'←', xPositive:'→', yNegative:'↓', zNegative:'↑', zPositive:'↓' };
 const labels = {
     de: {
-        step:'Schrittweite', axes:'Achsen', home:'Home All', locked:'Z und Home All sind vorerst gesperrt.', confirm:'Bestätigen', cancel:'Nicht senden',
+        step:'Schrittweite', axes:'Achsen', home:'Home All', locked:'Bettbewegung und Home All sind vorerst gesperrt.', zNegative:'Bett hoch', zPositive:'Bett runter', confirm:'Bestätigen', cancel:'Nicht senden',
         homeAsk:'Alle Achsen referenzieren?', moveAsk:'Bewegung bestätigen:', idle:'Nur bei stillstehendem Druckauftrag verfügbar.',
-        blocked:'Nur freigegebene Fahrtrichtungen; bei Bedarf zuerst Home All ausführen.',
+        blocked:'Nur freigegebene X- und Y-Fahrtrichtungen sind verfügbar.',
         upgrade:'Für die Achsensteuerung ist der passende Teststand des Hauptadapters nötig.',
         pending:'Warte auf Rückmeldung vom Hauptadapter…', done:'Hauptadapter meldet: Bewegung abgeschlossen.',
         denied:'Hauptadapter meldet: Bewegung abgelehnt oder fehlgeschlagen. Prüfe das Adapterprotokoll.',
@@ -17,9 +17,9 @@ const labels = {
         failed:'Befehl konnte nicht gesendet werden.', timeout:'Keine Rückmeldung. Prüfe den Drucker vor einer Wiederholung.',
     },
     en: {
-        step:'Step size', axes:'Axes', home:'Home All', locked:'Z and Home All are temporarily disabled.', confirm:'Confirm', cancel:'Do not send',
+        step:'Step size', axes:'Axes', home:'Home All', locked:'Bed movement and Home All are temporarily disabled.', zNegative:'Raise bed', zPositive:'Lower bed', confirm:'Confirm', cancel:'Do not send',
         homeAsk:'Home all axes?', moveAsk:'Confirm movement:', idle:'Available only while the printer is idle.',
-        blocked:'Only available directions are enabled. Home all axes first if needed.',
+        blocked:'Only permitted X and Y directions are enabled.',
         upgrade:'Axis controls require the matching main-adapter test build.',
         pending:'Waiting for the main adapter…', done:'Main adapter reports: motion complete.',
         denied:'Main adapter rejected the move or reported a failure. Check the adapter log.',
@@ -154,7 +154,7 @@ export class AxesElement extends OverviewElement {
             };
             const dirs = Object.fromEntries(Object.entries(arrows).map(([key,arrow]) => {
                 const label = directionLabel(key);
-                const b = button(key.startsWith('z') ? label : `${arrow} ${label}`,() => this._choose(key));
+                const b = button(`${arrow} ${label}`,() => this._choose(key));
                 b.setAttribute('aria-label',label);
                 (key.startsWith('z') ? z : xy).append(b);
                 return [key,b];
@@ -184,7 +184,13 @@ export class AxesElement extends OverviewElement {
         }
         for (const [key,b] of Object.entries(ui.dirs)) {
             b.disabled = !!this.pending || !this._permitted(state,jogId(key,this.step));
-            b.title = `${directionLabel(key)} · ${this.step} mm`;
+            if (key.startsWith('z')) {
+                b.textContent = `${arrows[key]} ${t[key]}`;
+                b.setAttribute('aria-label',t[key]);
+                b.title = t.locked;
+            } else {
+                b.title = `${directionLabel(key)} · ${this.step} mm`;
+            }
         }
         ui.home.disabled = !!this.pending || !this._permitted(state,homeId);
         ui.layout.hidden = !!this.armed;

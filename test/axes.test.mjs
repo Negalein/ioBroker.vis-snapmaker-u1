@@ -44,11 +44,15 @@ test('100 mm requires confirmation; never send Z or Home All even with older bac
     btn('X+').click(); btn('Bestätigen').click();
     assert.deepEqual(writes[1],[`${prefix}${id}`,true]);
     update(result,JSON.stringify({id,ok:true}));
-    update(allowed, JSON.stringify(['printer.control.jog.widget.zPositive100', id]));
+    update(allowed, JSON.stringify(['printer.control.jog.widget.zPositive100', 'printer.control.jog.widget.zNegative100', 'printer.control.home.all', id]));
     assert.equal(btn('Home All').disabled,true);
-    assert.equal(btn('Z+').disabled,true);
+    assert.equal(btn('Bett hoch').textContent,'↑ Bett hoch');
+    assert.equal(btn('Bett runter').textContent,'↓ Bett runter');
+    assert.equal(btn('Bett hoch').disabled,true);
+    assert.equal(btn('Bett runter').disabled,true);
     btn('Home All').click();
-    btn('Z+').click();
+    btn('Bett hoch').click();
+    btn('Bett runter').click();
     assert.equal(writes.length,2);
     update('printer.job.state','printing');
     btn('Bestätigen').click();
