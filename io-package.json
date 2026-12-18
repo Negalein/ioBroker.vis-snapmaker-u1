@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.19",
+    "version": "0.0.20",
     "news": {
+      "0.0.20": {
+        "en": "Improve repository metadata and maintenance.",
+        "de": "Verbessert Repository-Metadaten und Wartung.",
+        "ru": "Улучшены метаданные репозитория и сопровождение.",
+        "pt": "Melhora os metadados do repositório e a manutenção.",
+        "nl": "Verbetert repositorymetadata en onderhoud.",
+        "fr": "Améliore les métadonnées du dépôt et la maintenance.",
+        "it": "Migliora i metadati del repository e la manutenzione.",
+        "es": "Mejora los metadatos del repositorio y el mantenimiento.",
+        "pl": "Ulepsza metadane repozytorium i utrzymanie.",
+        "uk": "Покращено метадані репозиторію та супровід.",
+        "zh-cn": "改进仓库元数据和维护工作。"
+      },
       "0.0.19": {
         "en": "Add read-only history for up to ten recent Moonraker print jobs, with results, duration and optional previews.",
         "de": "Schreibgeschützte Historie für bis zu zehn Moonraker-Drucke mit Ergebnis, Dauer und optionalem Vorschaubild.",
@@ -80,19 +93,6 @@
         "pl": "Dodano kontrolę kodu, narzędzia wydania i aktualizację zależności.",
         "uk": "Додано перевірки коду, інструменти випуску та оновлення залежностей.",
         "zh-cn": "添加代码检查、发布工具和依赖维护。"
-      },
-      "0.0.13": {
-        "en": "Translate widget configuration labels into all ioBroker languages.",
-        "de": "Widget-Einstellungen in alle ioBroker-Sprachen übersetzen.",
-        "ru": "Переведены настройки виджетов на все языки ioBroker.",
-        "pt": "Traduzir as configurações dos widgets para todos os idiomas do ioBroker.",
-        "nl": "Widgetinstellingen vertalen naar alle ioBroker-talen.",
-        "fr": "Traduire les paramètres des widgets dans toutes les langues ioBroker.",
-        "it": "Tradurre le impostazioni dei widget in tutte le lingue di ioBroker.",
-        "es": "Traducir los ajustes de los widgets a todos los idiomas de ioBroker.",
-        "pl": "Przetłumaczono ustawienia widżetów na wszystkie języki ioBroker.",
-        "uk": "Перекладено налаштування віджетів усіма мовами ioBroker.",
-        "zh-cn": "将组件设置翻译为所有 ioBroker 语言。"
       }
     },
     "titleLang": {
