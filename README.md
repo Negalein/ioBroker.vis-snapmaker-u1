@@ -2,7 +2,7 @@
 
 [Deutsch](doc/de/README.md)
 
-Beta 0.0.19 for VIS 1. Printer overview, cameras and Spoolman are included.
+Beta 0.0.20 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -71,6 +71,10 @@ For releases, add English changes under `WORK IN PROGRESS` and run `npm run rele
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+### 0.0.20 (2026-12-18)
+
+- Update repository metadata and the jsdom development dependency.
 
 ### 0.0.19 (2026-12-16)
 
