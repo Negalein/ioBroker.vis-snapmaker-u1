@@ -18,7 +18,11 @@ Beta 0.0.20 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 ## Pause and resume
 
-**Snapmaker U1 Print Controls** sends only Pause or Resume, after an explicit confirmation, through the main adapter. Requires Snapmaker U1 adapter 0.0.15 or newer, explicit PAXX12 mode and permission to write the corresponding job states. Only the matching action for the current job is available. The widget shows success only after the printer state changes; if there is no confirmation, verify the printer before retrying. No commands are sent in edit mode.
+**Snapmaker U1 Print Controls** sends Pause or Resume after an explicit confirmation through the main adapter. Requires Snapmaker U1 adapter 0.0.15 or newer, explicit PAXX12 mode and permission to write the corresponding job states. Only the matching action for the current job is available. The widget shows success only after the printer state changes; if there is no confirmation, verify the printer before retrying. No commands are sent in edit mode.
+
+## Chamber light
+
+The Print Controls widget offers a light button when the main adapter supports chamber lighting and the selected PAXX12 printer reports `led cavity_led`. The button is disabled if the printer or status is unavailable and in edit mode. It displays the printer-reported state; a request is confirmed only when that state changes. The physical light function still requires a live test.
 
 ## Temperature history
 
@@ -34,7 +38,7 @@ Beta 0.0.20 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 ## Requirements
 
-VIS 1.5.6 or newer, js-controller 7.2.5 and Snapmaker U1 adapter 0.0.14; Spoolman must be configured in the main adapter. Display widgets read native states. The separate Print Controls widget can send Pause or Resume. A browser with ES modules and Web Components is required; the VIS 1 Cordova app is not supported by its host. Version 0.0.10 was tested with VIS 1.5.6 on an ioBroker test system.
+VIS 1.5.6 or newer, js-controller 7.2.5 and Snapmaker U1 adapter 0.0.14; Spoolman must be configured in the main adapter. Display widgets read native states. The separate Print Controls widget can send Pause or Resume and can control a detected chamber light. A browser with ES modules and Web Components is required; the VIS 1 Cordova app is not supported by its host. Version 0.0.10 was tested with VIS 1.5.6 on an ioBroker test system.
 
 ## Test installation
 
@@ -58,6 +62,8 @@ The media widget shows the native print preview and up to two camera streams. Se
 
 Camera stream states may come from any adapter; the selected state must contain an HTTP(S) URL.
 
+The spool image size is adjustable from 40 to 240 pixels (default 120). In Print Controls, hide the title and job details for a compact layout; confirmations and important status messages remain visible.
+
 ## Appearance
 
 Each widget has its own appearance settings: automatic, light or dark base theme; panel, card, text, secondary text, warning and alarm colors; font selection or a custom font family, size, weight, italic and underline. Empty color fields use the base theme. A custom font family overrides the selection; the font must be installed or otherwise available on the display device. Filament colors continue to come from Spoolman. Check contrast when choosing custom colors.
@@ -71,6 +77,10 @@ For releases, add English changes under `WORK IN PROGRESS` and run `npm run rele
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+- Add optional chamber light control using the main adapter’s detected, confirmed light state.
+
+- Add adjustable spool size, improve the low-fill spool shape and allow hiding control titles.
 
 ### 0.0.20 (2026-12-18)
 

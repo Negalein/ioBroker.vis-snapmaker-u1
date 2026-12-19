@@ -62,6 +62,19 @@ test('rotation phase is tied to the clock across redraws', () => {
     assert.equal(rotationDelay(1250),'-1250ms');
 });
 
+test('spool size is bounded and a nearly empty winding has a rounded side', () => {
+    const widget = document.createElement('test-spool-element');
+    widget.settings = {spoolSize:60};
+    document.body.append(widget);
+    widget.data = {slots:[{active:true, remaining_weight:74, initial_weight:1000, color:'ffffff'}]};
+    assert.equal(widget.style.getPropertyValue('--u1-spool-size'), '60px');
+    const side = widget.shadowRoot.querySelector('svg path[fill="#ffffff"]');
+    assert.match(side.getAttribute('d'), / A[\d.]+ [\d.]+ 0 0 1 /);
+    widget.settings = {spoolSize:999};
+    assert.equal(widget.style.getPropertyValue('--u1-spool-size'), '120px');
+    widget.remove();
+});
+
 test('appearance is isolated, follows themes and updates without resubscribing', () => {
     const socket = mockSocket();
     const a = document.createElement('test-spool-element');
