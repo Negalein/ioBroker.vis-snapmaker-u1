@@ -18,7 +18,7 @@ Beta 0.0.20 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 ## Pause und Fortsetzen
 
-**Snapmaker U1 Drucksteuerung** sendet nach Bestätigung nur Pause oder Fortsetzen über den Hauptadapter. Erforderlich sind Snapmaker U1 ab 0.0.15, ausdrücklich gewählter PAXX12-Modus und Schreibrechte für die jeweiligen Druckauftrags-Datenpunkte. Nur die zum aktuellen Auftrag passende Aktion ist verfügbar. Die Kachel zeigt Erfolg erst nach Rückmeldung des Druckers. Wenn die Bestätigung ausbleibt, vor einem erneuten Versuch den Drucker prüfen. Im Editor werden keine Befehle gesendet.
+**Snapmaker U1 Drucksteuerung** sendet nach Bestätigung Pause oder Fortsetzen über den Hauptadapter. Erforderlich sind Snapmaker U1 ab 0.0.15, ausdrücklich gewählter PAXX12-Modus und Schreibrechte für die jeweiligen Druckauftrags-Datenpunkte. Nur die zum aktuellen Auftrag passende Aktion ist verfügbar. Die Kachel zeigt Erfolg erst nach Rückmeldung des Druckers. Wenn die Bestätigung ausbleibt, vor einem erneuten Versuch den Drucker prüfen. Im Editor werden keine Befehle gesendet.
 
 ## Temperaturverlauf
 
@@ -34,7 +34,7 @@ Beta 0.0.20 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 ## Voraussetzungen
 
-VIS 1.5.6 oder neuer, js-controller 7.2.5 und Snapmaker-U1-Adapter 0.0.14; Spoolman muss im Hauptadapter eingerichtet sein. Das Widget liest nur native Zustände und schreibt keine Daten. Ein Browser mit ES-Modulen und Web Components ist erforderlich; die VIS-1-Cordova-App wird vom Host nicht unterstützt. Version 0.0.10 wurde mit VIS 1.5.6 auf einem ioBroker-Testsystem geprüft.
+VIS 1.5.6 oder neuer, js-controller 7.2.5 und Snapmaker-U1-Adapter 0.0.14; Spoolman muss im Hauptadapter eingerichtet sein. Die Anzeigewidgets lesen native Zustände; die Drucksteuerung kann Druck und Beleuchtung steuern. Ein Browser mit ES-Modulen und Web Components ist erforderlich; die VIS-1-Cordova-App wird vom Host nicht unterstützt. Version 0.0.10 wurde mit VIS 1.5.6 auf einem ioBroker-Testsystem geprüft.
 
 ## Testinstallation
 
@@ -63,3 +63,7 @@ Kamera-Stream-Datenpunkte können aus beliebigen Adaptern stammen; der gewählte
 Jedes Widget besitzt eigene Einstellungen: automatisches, helles oder dunkles Grunddesign; Farben für Panel, Karten, Text, Nebentext, Warnung und Alarm; Schriftauswahl oder eigene Schriftart, Schriftgröße, Schriftstärke, Kursiv und Unterstreichung. Leere Farbfelder verwenden das Grunddesign. Eine eigene Schriftart hat Vorrang vor der Auswahl; die Schrift muss auf dem Anzeigegerät installiert oder anderweitig verfügbar sein. Die Filamentfarben stammen weiterhin aus Spoolman. Bei eigenen Farben auf ausreichenden Kontrast achten.
 
 Die Spulengröße kann zwischen 40 und 240 Pixeln eingestellt werden. In der Drucksteuerung lassen sich Titel und Auftragsdetails ausblenden; Bestätigungen und wichtige Statusmeldungen bleiben sichtbar.
+
+## Druckraumbeleuchtung
+
+Die Drucksteuerung bietet eine Lichttaste, wenn der Hauptadapter die Beleuchtung unterstützt und der gewählte PAXX12-Drucker `led cavity_led` meldet. Bei fehlendem Status, fehlender Verbindung und im Editor ist die Taste deaktiviert. Der Zustand wird erst nach Rückmeldung des Druckers angezeigt. Ein praktischer Test am Drucker steht noch aus.

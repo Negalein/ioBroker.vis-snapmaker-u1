@@ -343,11 +343,13 @@
             get systemLang() { return vis.language || root.systemLang || 'en'; },
             setState: function (id, value) {
                 return new Promise(function (resolve, reject) {
-                    if (!conn._isConnected || value !== true || !/^snapmaker-u1\.\d+\.printer\.control\.job\.(pause|resume)$/.test(id)) {
+                    var jobCommand = value === true && /^snapmaker-u1\.\d+\.printer\.control\.job\.(pause|resume)$/.test(id);
+                    var lightCommand = typeof value === 'boolean' && /^snapmaker-u1\.\d+\.printer\.light\.set$/.test(id);
+                    if (!conn._isConnected || (!jobCommand && !lightCommand)) {
                         reject(new Error('Printer control is unavailable'));
                         return;
                     }
-                    conn.setState(id, {val: true, ack: false}, function (error) {
+                    conn.setState(id, {val: value, ack: false}, function (error) {
                         if (error) reject(error); else resolve();
                     });
                 });

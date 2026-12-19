@@ -10,6 +10,9 @@ const labels = {
         timeout:'Keine Bestätigung vom Drucker. Prüfe den Drucker, bevor du es erneut versuchst.',
         interrupted:'Auftrag oder Verbindung geändert. Prüfe den aktuellen Druckstatus.',
         writeError:'Befehl konnte nicht über ioBroker gesendet werden.',
+        light:'Druckraumbeleuchtung', lightOn:'Licht einschalten', lightOff:'Licht ausschalten',
+        lightPending:'Lichtbefehl gesendet. Warte auf Rückmeldung…', lightFailed:'Lichtbefehl fehlgeschlagen oder nicht bestätigt.',
+        lightDoneOn:'Drucker meldet: Licht eingeschaltet.', lightDoneOff:'Drucker meldet: Licht ausgeschaltet.',
         askPause:'Diesen Druck pausieren?', askResume:'Diesen Druck fortsetzen?', donePause:'Drucker meldet: Druck pausiert.', doneResume:'Drucker meldet: Druck läuft.',
     },
     en: {
@@ -21,13 +24,16 @@ const labels = {
         timeout:'No printer confirmation. Check the printer before trying again.',
         interrupted:'The job or connection changed. Check the current printer status.',
         writeError:'Could not send the command through ioBroker.',
+        light:'Chamber light', lightOn:'Turn light on', lightOff:'Turn light off',
+        lightPending:'Light command sent. Waiting for confirmation…', lightFailed:'Light command failed or was not confirmed.',
+        lightDoneOn:'Printer reports: light on.', lightDoneOff:'Printer reports: light off.',
         askPause:'Pause this print?', askResume:'Resume this print?', donePause:'Printer reports: paused.', doneResume:'Printer reports: printing.',
     },
 };
 const css = `
 :host{display:block;width:100%;height:100%;font:var(--u1-font-size,14px) var(--u1-font-family,Arial,sans-serif);color:var(--u1-text-color,#eaf0f5);--panel:var(--u1-panel-color,#17202a);--card:var(--u1-card-color,#263544)}
 :host([theme=light]){color:var(--u1-text-color,#182432);--panel:var(--u1-panel-color,#eef3f8);--card:var(--u1-card-color,#dce6f0)}
-*{box-sizing:border-box}[hidden]{display:none!important}.panel{height:100%;overflow:auto;background:var(--panel);padding:10px;border-radius:10px;display:grid;align-content:start;gap:7px}.job{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.buttons{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;color:inherit;background:var(--card);border:1px solid currentColor;border-radius:6px;inline-size:44px;block-size:44px;padding:0;display:grid;place-items:center;cursor:pointer}button svg{width:22px;height:22px;display:block;pointer-events:none}button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:2px solid currentColor;outline-offset:1px}.note{margin:0;font-size:.86em}
+*{box-sizing:border-box}[hidden]{display:none!important}.panel{height:100%;overflow:auto;background:var(--panel);padding:10px;border-radius:10px;display:grid;align-content:start;gap:7px}.job{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.buttons{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;color:inherit;background:var(--card);border:1px solid currentColor;border-radius:6px;inline-size:44px;block-size:44px;padding:0;display:grid;place-items:center;cursor:pointer}button[aria-pressed=true]{box-shadow:inset 0 0 0 3px currentColor}button svg{width:22px;height:22px;display:block;pointer-events:none}button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:2px solid currentColor;outline-offset:1px}.note{margin:0;font-size:.86em}
 `;
 
 function make(tag, cls, text) {
@@ -42,6 +48,7 @@ const iconPaths = {
     resume: 'M8 4l12 8-12 8z',
     confirm: 'M4 13l5 5L20 6l-2-2-9 10-3-3z',
     cancel: 'M6 4l6 6 6-6 2 2-6 6 6 6-2 2-6-6-6 6-2-2 6-6-6-6z',
+    light: 'M12 2a7 7 0 0 0-4 12.75V17h8v-2.25A7 7 0 0 0 12 2z M9 19h6v2H9z',
 };
 
 function icon(name) {
@@ -64,12 +71,16 @@ function nameButton(button, label) {
 
 export class ControlElement extends OverviewElement {
     static statePaths = ['info.connection','printer.info.ready','printer.job.state','printer.job.paused','printer.job.filename',
-        'printer.control.safety.enabled','printer.control.safety.jobControlAllowed'];
+        'printer.control.safety.enabled','printer.control.safety.jobControlAllowed',
+        'printer.light.available','printer.light.on','printer.light.lastError'];
     _editing = false;
     _armed = null;
     _pending = null;
     _notice = '';
     _timer = null;
+    _lightPending = null;
+    _lightTimer = null;
+    _lightNotice = '';
 
     set settings(value) {
         const input = { ...value };
@@ -91,6 +102,9 @@ export class ControlElement extends OverviewElement {
         super._stop();
         this._clearArm();
         clearTimeout(this._timer);
+        clearTimeout(this._lightTimer);
+        this._lightPending = null;
+        this._lightNotice = '';
         this._pending = null;
         this._notice = '';
     }
@@ -108,18 +122,47 @@ export class ControlElement extends OverviewElement {
         const job = read('printer.job.filename');
         const online = read('info.connection') === true && read('printer.info.ready') === true;
         const eligible = read('printer.control.safety.enabled') === true;
+        const lightAvailable = read('printer.light.available');
+        const lightOn = read('printer.light.on');
+        const lightError = read('printer.light.lastError');
         let action = '';
         if (phase === 'printing' && paused === false) action = 'pause';
         if (phase === 'paused' && paused === true) action = 'resume';
         const reason = this._editing ? 'editor' : !online ? 'offline' : !eligible ? 'firmware' :
             typeof sub?.socket?.setState !== 'function' ? 'readonly' :
                 read('printer.control.safety.jobControlAllowed') !== true || !action || !job ? 'idle' : '';
-        return { sub, phase, paused, job, online, eligible, action, reason };
+        return { sub, phase, paused, job, online, eligible, action, reason, lightAvailable, lightOn, lightError };
+    }
+
+    async _toggleLight() {
+        const state = this._read();
+        if (this._editing || !state.online || state.lightAvailable !== true || typeof state.lightOn !== 'boolean' ||
+            typeof state.sub?.socket?.setState !== 'function' || this._lightPending || this._pending || this._armed) return;
+        const pending = { sub:state.sub, target:!state.lightOn, sawClear:state.lightError === '' };
+        this._lightPending = pending;
+        this._lightNotice = '';
+        this._lightTimer = setTimeout(() => {
+            if (this._lightPending !== pending) return;
+            this._lightPending = null;
+            this._lightNotice = 'lightFailed';
+            this.render();
+        }, 20000);
+        this.render();
+        try {
+            await state.sub.socket.setState(`${state.sub.instance}.printer.light.set`, pending.target);
+        } catch {
+            if (this._lightPending === pending) {
+                clearTimeout(this._lightTimer);
+                this._lightPending = null;
+                this._lightNotice = 'lightFailed';
+                this.render();
+            }
+        }
     }
 
     _ask(action) {
         const state = this._read();
-        if (state.reason || state.action !== action || this._pending || this._armed) return;
+        if (state.reason || state.action !== action || this._pending || this._armed || this._lightPending) return;
         this._notice = '';
         this._armed = { action, job: state.job, sub: state.sub, timer: setTimeout(() => {
             this._clearArm();
@@ -175,9 +218,10 @@ export class ControlElement extends OverviewElement {
             const pause = button('pause', () => this._ask('pause')), resume = button('resume', () => this._ask('resume'));
             const confirm = button('confirm', () => { void this._confirm(); });
             const cancel = button('cancel', () => { const action=this._armed?.action; this._clearArm(); this.render(); (action==='resume' ? resume : pause).focus(); });
+            const light = button('light', () => { void this._toggleLight(); });
             panel.append(title,job,note,buttons);
             this.shadowRoot.replaceChildren(style,panel);
-            this._ui = { title,job,note,pause,resume,confirm,cancel };
+            this._ui = { title,job,note,pause,resume,confirm,cancel,light };
         }
         if (this._armed && (state.reason || state.sub !== this._armed.sub ||
             state.job !== this._armed.job || state.action !== this._armed.action)) this._clearArm();
@@ -192,6 +236,17 @@ export class ControlElement extends OverviewElement {
                 this._notice = result;
             }
         }
+        if (this._lightPending) {
+            const pending = this._lightPending;
+            if (state.lightError === '') pending.sawClear = true;
+            const failed = !state.online || state.sub !== pending.sub || (pending.sawClear && !!state.lightError);
+            const confirmed = state.lightAvailable === true && state.lightOn === pending.target;
+            if (failed || confirmed) {
+                clearTimeout(this._lightTimer);
+                this._lightPending = null;
+                this._lightNotice = failed ? 'lightFailed' : pending.target ? 'lightDoneOn' : 'lightDoneOff';
+            }
+        }
         const ui = this._ui;
         ui.title.textContent = t.title;
         ui.title.hidden = this._settings.hideInfo === true;
@@ -204,9 +259,16 @@ export class ControlElement extends OverviewElement {
         nameButton(ui.cancel, t.cancel);
         ui.pause.hidden = ui.resume.hidden = !!this._armed;
         ui.confirm.hidden = ui.cancel.hidden = !this._armed;
-        ui.pause.disabled = !!(state.reason || this._pending || state.action !== 'pause');
-        ui.resume.disabled = !!(state.reason || this._pending || state.action !== 'resume');
-        const key = this._armed ? (this._armed.action === 'resume' ? 'askResume' : 'askPause') : this._pending ? 'pending' : state.reason || this._notice || (state.action === 'pause' ? 'printing' : 'paused');
+        ui.pause.disabled = !!(state.reason || this._pending || this._lightPending || state.action !== 'pause');
+        ui.resume.disabled = !!(state.reason || this._pending || this._lightPending || state.action !== 'resume');
+        ui.light.hidden = state.lightAvailable === undefined || state.lightAvailable === null;
+        ui.light.disabled = !!(this._editing || !state.online || state.lightAvailable !== true || typeof state.lightOn !== 'boolean' ||
+            typeof state.sub?.socket?.setState !== 'function' || this._lightPending || this._pending || this._armed);
+        nameButton(ui.light, typeof state.lightOn === 'boolean' ? (state.lightOn ? t.lightOff : t.lightOn) : t.light);
+        if (typeof state.lightOn === 'boolean' && state.lightAvailable === true) ui.light.setAttribute('aria-pressed', String(state.lightOn));
+        else ui.light.removeAttribute('aria-pressed');
+        const key = this._armed ? (this._armed.action === 'resume' ? 'askResume' : 'askPause') : this._pending ? 'pending' :
+            this._lightPending ? 'lightPending' : this._editing ? 'editor' : !state.online ? 'offline' : this._lightNotice || state.reason || this._notice || (state.action === 'pause' ? 'printing' : 'paused');
         ui.note.textContent = t[key];
         ui.note.hidden = this._settings.hideInfo === true && (key === 'printing' || key === 'paused');
     }

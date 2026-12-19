@@ -215,3 +215,22 @@ test('VIS 1.5 refreshes active states after reconnect and uses scoped theme labe
     socket.unsubscribeState(['x'],handler);
     dom.window.close();
 });
+
+test('VIS 1.5 bridge permits only the explicitly supported printer commands', async () => {
+    const {dom,w,bridge} = setup();
+    delete w.vis.webComponents;
+    const raw = new EventEmitter(), writes=[];
+    w.vis.conn={_socket:raw,_isConnected:true,subscribe(){},unsubscribe(){},getStates(_ids,cb){cb(null,{});},
+        setState(id,state,cb){writes.push([id,state.val,state.ack]);cb(null);}};
+    bridge.loadComponent=()=>Promise.resolve();
+    const target=w.document.createElement('div');w.document.body.append(target);bridge.render(target,{});
+    await new Promise(resolve=>setImmediate(resolve));
+    const socket=target.firstElementChild.socket;
+    await socket.setState('snapmaker-u1.0.printer.light.set',true);
+    await socket.setState('snapmaker-u1.0.printer.light.set',false);
+    await assert.rejects(socket.setState('snapmaker-u1.0.printer.light.other',true));
+    await assert.rejects(socket.setState('snapmaker-u1.0.printer.control.job.pause',false));
+    await assert.rejects(socket.setState('snapmaker-u1.0.printer.light.set','true'));
+    assert.deepEqual(writes,[['snapmaker-u1.0.printer.light.set',true,false],['snapmaker-u1.0.printer.light.set',false,false]]);
+    dom.window.close();
+});
