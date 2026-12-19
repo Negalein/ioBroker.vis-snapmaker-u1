@@ -5,10 +5,12 @@
     var vis = root.vis;
     var tag = 'snapmaker-u1-vis1-spools';
     var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools', 'tplSnapmakerU1Overview', 'tplSnapmakerU1Media', 'tplSnapmakerU1Compact', 'tplSnapmakerU1Control', 'tplSnapmakerU1Preview', 'tplSnapmakerU1History', 'tplSnapmakerU1Camera', 'tplSnapmakerU1Temperature'];
-    var fields = ['instance','animate','batteryOid','camera1State','camera2State','camera1Mode','camera2Mode','cameraStateId','cameraMode','historyMinutes','tool1Color','tool2Color','tool3Color','tool4Color','bedColor','chamberColor','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
-    var bools = ['animate','fontItalic','fontUnderline'];
+    var fields = ['instance','animate','spoolSize','hideInfo','batteryOid','camera1State','camera2State','camera1Mode','camera2Mode','cameraStateId','cameraMode','historyMinutes','tool1Color','tool2Color','tool3Color','tool4Color','bedColor','chamberColor','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
+    var bools = ['animate','hideInfo','fontItalic','fontUnderline'];
     var words = {
         instance:{en:'Snapmaker U1 instance',de:'Snapmaker-U1-Instanz'}, animate:{en:'Animate active spool',de:'Aktive Spule drehen'},
+        spoolSize:{en:'Spool size (px)',de:'Spulengröße (px)',ru:'Размер катушки (пкс)',pt:'Tamanho da bobina (px)',nl:'Spoelgrootte (px)',fr:'Taille de la bobine (px)',it:'Dimensione bobina (px)',es:'Tamaño de bobina (px)',pl:'Rozmiar szpuli (px)',uk:'Розмір котушки (пкс)','zh-cn':'线轴大小（像素）'},
+        hideInfo:{en:'Hide title and job details',de:'Titel und Auftragsdetails ausblenden',ru:'Скрыть заголовок и сведения о задании',pt:'Ocultar título e detalhes do trabalho',nl:'Titel en taakdetails verbergen',fr:'Masquer le titre et les détails',it:'Nascondi titolo e dettagli',es:'Ocultar título y detalles',pl:'Ukryj tytuł i szczegóły zadania',uk:'Приховати назву та відомості','zh-cn':'隐藏标题和任务详情'},
         batteryOid:{en:'Optional battery state ID',de:'Optionaler Batterie-Datenpunkt'},
         camera1State:{en:'Camera 1 stream state ID',de:'Kamera 1 Stream-Datenpunkt'}, camera2State:{en:'Camera 2 stream state ID',de:'Kamera 2 Stream-Datenpunkt'},
         camera1Mode:{en:'Camera 1 format',de:'Kamera 1 Format'}, camera2Mode:{en:'Camera 2 format',de:'Kamera 2 Format'},
@@ -427,7 +429,7 @@
             var value = source[name];
             if (value === undefined || value === null || value === '') return;
             if (bools.indexOf(name) !== -1) value = value === true || value === 'true';
-            if (name === 'fontSize') value = Number(value);
+            if (name === 'fontSize' || name === 'spoolSize') value = Number(value);
             settings[name] = value;
         });
         return {settings: settings, theme: source.iobTheme};

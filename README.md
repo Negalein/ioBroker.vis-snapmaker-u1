@@ -58,6 +58,8 @@ The media widget shows the native print preview and up to two camera streams. Se
 
 Camera stream states may come from any adapter; the selected state must contain an HTTP(S) URL.
 
+The spool image size is adjustable from 40 to 240 pixels (default 120). In Print Controls, hide the title and job details for a compact layout; confirmations and important status messages remain visible.
+
 ## Appearance
 
 Each widget has its own appearance settings: automatic, light or dark base theme; panel, card, text, secondary text, warning and alarm colors; font selection or a custom font family, size, weight, italic and underline. Empty color fields use the base theme. A custom font family overrides the selection; the font must be installed or otherwise available on the display device. Filament colors continue to come from Spoolman. Check contrast when choosing custom colors.
@@ -71,6 +73,8 @@ For releases, add English changes under `WORK IN PROGRESS` and run `npm run rele
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+- Add adjustable spool size, improve the low-fill spool shape and allow hiding control titles.
 
 ### 0.0.20 (2026-12-18)
 

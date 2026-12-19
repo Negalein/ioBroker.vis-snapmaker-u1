@@ -69,6 +69,26 @@
           "zh-cn": "打印时旋转所选线轴"
         }
       },
+      "spoolSize": {
+        "type": "number",
+        "min": 40,
+        "max": 240,
+        "step": 1,
+        "default": 120,
+        "label": {
+          "en": "Spool size (px)",
+          "de": "Spulengröße (px)",
+          "ru": "Размер катушки (пкс)",
+          "pt": "Tamanho da bobina (px)",
+          "nl": "Spoelgrootte (px)",
+          "fr": "Taille de la bobine (px)",
+          "it": "Dimensione bobina (px)",
+          "es": "Tamaño de bobina (px)",
+          "pl": "Rozmiar szpuli (px)",
+          "uk": "Розмір котушки (пкс)",
+          "zh-cn": "线轴大小（像素）"
+        }
+      },
       "appearance": {
         "type": "header",
         "text": {

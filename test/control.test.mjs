@@ -108,6 +108,22 @@ test('a write failure does not report successful printer control', async t => {
     assert.match(c.status(),/konnte nicht.*gesendet/);
 });
 
+test('hiding details keeps confirmation and error messages visible', async t => {
+    const c=await fixture(); t.after(()=>c.widget.remove());
+    c.widget.settings={instance:first,hideInfo:true};
+    assert.equal(c.widget.shadowRoot.querySelector('strong').hidden,true);
+    assert.equal(c.widget.shadowRoot.querySelector('.job').hidden,true);
+    assert.equal(c.widget.shadowRoot.querySelector('.note').hidden,true);
+    c.pause.click();
+    assert.equal(c.widget.shadowRoot.querySelector('.note').hidden,false);
+    assert.match(c.status(),/Diesen Druck pausieren/);
+    c.cancel.click();
+    c.update('info.connection',false);
+    assert.equal(c.widget.shadowRoot.querySelector('.note').hidden,false);
+    assert.match(c.status(),/verbundenen/);
+    assert.deepEqual(c.calls,[]);
+});
+
 test('dedicated native template or Web Component is registered', async () => {
     if(vis2){
         const io=JSON.parse(await read('../io-package.json'));
