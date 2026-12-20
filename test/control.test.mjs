@@ -133,6 +133,45 @@ test('hiding status retains interrupted-command warnings when connection is lost
     assert.equal(c.widget.shadowRoot.querySelector('.note').hidden,false);
     assert.match(c.status(),/Auftrag oder Verbindung geändert/);
 });
+test('hiding status keeps light feedback hidden and failures visible', async t => {
+    const c=await fixture(); t.after(()=>c.widget.remove());
+    c.widget.settings={instance:first,hideInfo:true};
+    c.update('printer.light.available',true);
+    c.update('printer.light.on',false);
+    c.update('printer.light.lastError','');
+    const light=c.widget.shadowRoot.querySelectorAll('button')[4], note=c.widget.shadowRoot.querySelector('.note');
+    light.click();
+    assert.match(c.status(),/Warte auf Rückmeldung/);
+    assert.equal(note.hidden,true);
+    c.update('printer.light.on',true);
+    assert.match(c.status(),/Licht eingeschaltet/);
+    assert.equal(note.hidden,true);
+    assert.equal(light.getAttribute('aria-pressed'),'true');
+    light.click();
+    c.update('printer.light.on',false);
+    assert.match(c.status(),/Licht ausgeschaltet/);
+    assert.equal(note.hidden,true);
+    light.click();
+    c.update('printer.light.lastError','Failed');
+    assert.match(c.status(),/fehlgeschlagen/);
+    assert.equal(note.hidden,false);
+});
+
+test('hiding status retains confirmation but hides normal job command feedback', async t => {
+    const c=await fixture(); t.after(()=>c.widget.remove());
+    c.widget.settings={instance:first,hideInfo:true};
+    const note=c.widget.shadowRoot.querySelector('.note');
+    c.pause.click();
+    assert.equal(note.hidden,false);
+    c.confirm.click();
+    assert.match(c.status(),/Warte auf Rückmeldung/);
+    assert.equal(note.hidden,true);
+    c.update('printer.job.paused',true);
+    c.update('printer.job.state','paused');
+    assert.match(c.status(),/Druck pausiert/);
+    assert.equal(note.hidden,true);
+});
+
 test('light uses a dedicated command and only reflects confirmed telemetry', async t => {
     const c=await fixture(); t.after(()=>c.widget.remove());
     const light = c.widget.shadowRoot.querySelectorAll('button')[4];

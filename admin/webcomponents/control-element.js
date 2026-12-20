@@ -272,6 +272,7 @@ export class ControlElement extends OverviewElement {
                 this._lightNotice === 'lightFailed' ? 'lightFailed' : this._notice === 'interrupted' ? 'interrupted' :
                     !state.online ? 'offline' : this._lightNotice || state.reason || this._notice || (state.action === 'pause' ? 'printing' : 'paused');
         ui.note.textContent = t[key];
-        ui.note.hidden = this._settings.hideInfo === true && ['offline', 'idle', 'printing', 'paused'].includes(key);
+        ui.note.hidden = this._settings.hideInfo === true &&
+            ['offline', 'idle', 'printing', 'paused', 'pending', 'donePause', 'doneResume', 'lightPending', 'lightDoneOn', 'lightDoneOff'].includes(key);
     }
 }
