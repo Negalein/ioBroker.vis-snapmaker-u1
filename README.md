@@ -2,7 +2,7 @@
 
 [Deutsch](doc/de/README.md)
 
-Beta 0.0.20 for VIS 1. Printer overview, cameras and Spoolman are included.
+Beta 0.0.21 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -22,7 +22,7 @@ Beta 0.0.20 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 ## Chamber light
 
-The Print Controls widget offers a light button when the main adapter supports chamber lighting and the selected PAXX12 printer reports `led cavity_led`. The button is disabled if the printer or status is unavailable and in edit mode. It displays the printer-reported state; a request is confirmed only when that state changes. The physical light function still requires a live test.
+The Print Controls widget offers a light button when the main adapter supports chamber lighting and the selected PAXX12 printer reports `led cavity_led`. The button is disabled if the printer or status is unavailable and in edit mode. It displays the printer-reported state; a request is confirmed only when that state changes. The published main adapter v0.0.18 does not provide the required `printer.light.*` states; light control requires a main-adapter version that provides them.
 
 ## Temperature history
 
@@ -81,6 +81,10 @@ For releases, add English changes under `WORK IN PROGRESS` and run `npm run rele
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+### 0.0.21 (2026-12-20)
+
+- Show a camera placeholder when the selected printer is offline and reload the stream after reconnection.
 
 - Add optional chamber light control using the main adapter’s detected, confirmed light state.
 

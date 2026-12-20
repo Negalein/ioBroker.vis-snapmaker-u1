@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.20",
+    "version": "0.0.21",
     "news": {
+      "0.0.21": {
+        "en": "Add printer-offline camera placeholders, adjustable spool size, hidden status text and optional light controls.",
+        "de": "Kamera-Hinweis bei Druckerausfall, einstellbare Spulengröße, ausblendbarer Statustext und optionale Lichtsteuerung.",
+        "ru": "Добавлены заглушка камеры при отключении принтера, размер катушки, скрытие состояния и управление светом.",
+        "pt": "Adiciona aviso de câmara offline, tamanho da bobina ajustável, estado ocultável e controlo opcional da luz.",
+        "nl": "Voegt camera-offlinemelding, instelbare spoelgrootte, verbergbare status en optionele lichtbediening toe.",
+        "fr": "Ajoute un avis caméra hors ligne, la taille de bobine réglable, le masquage du statut et la commande de lumière.",
+        "it": "Aggiunti avviso videocamera offline, dimensione bobina regolabile, stato nascondibile e controllo luce.",
+        "es": "Añade aviso de cámara sin conexión, tamaño de bobina ajustable, estado ocultable y control de luz.",
+        "pl": "Dodano komunikat o kamerze offline, rozmiar szpuli, ukrywanie statusu i sterowanie światłem.",
+        "uk": "Додано повідомлення камери офлайн, розмір котушки, приховування стану та керування світлом.",
+        "zh-cn": "新增打印机离线时的摄像头提示、可调线轴大小、隐藏状态文字及灯光控制。"
+      },
       "0.0.20": {
         "en": "Improve repository metadata and maintenance.",
         "de": "Verbessert Repository-Metadaten und Wartung.",

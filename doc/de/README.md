@@ -68,4 +68,4 @@ Die Spulengröße kann zwischen 40 und 240 Pixeln eingestellt werden. In der Dru
 
 ## Druckraumbeleuchtung
 
-Die Drucksteuerung bietet eine Lichttaste, wenn der Hauptadapter die Beleuchtung unterstützt und der gewählte PAXX12-Drucker `led cavity_led` meldet. Bei fehlendem Status, fehlender Verbindung und im Editor ist die Taste deaktiviert. Der Zustand wird erst nach Rückmeldung des Druckers angezeigt. Ein praktischer Test am Drucker steht noch aus.
+Die Drucksteuerung bietet eine Lichttaste, wenn der Hauptadapter die Beleuchtung unterstützt und der gewählte PAXX12-Drucker `led cavity_led` meldet. Bei fehlendem Status, fehlender Verbindung und im Editor ist die Taste deaktiviert. Der Zustand wird erst nach Rückmeldung des Druckers angezeigt. Der veröffentlichte Hauptadapter v0.0.18 stellt die benötigten `printer.light.*`-Datenpunkte noch nicht bereit; für die Lichtsteuerung ist eine Hauptadapter-Version mit diesen Datenpunkten erforderlich.
