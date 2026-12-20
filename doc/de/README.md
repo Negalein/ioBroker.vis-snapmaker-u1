@@ -18,7 +18,7 @@ Beta 0.0.20 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 ## Pause und Fortsetzen
 
-**Snapmaker U1 Drucksteuerung** sendet nach Bestätigung nur Pause oder Fortsetzen über den Hauptadapter. Erforderlich sind Snapmaker U1 ab 0.0.15, ausdrücklich gewählter PAXX12-Modus und Schreibrechte für die jeweiligen Druckauftrags-Datenpunkte. Nur die zum aktuellen Auftrag passende Aktion ist verfügbar. Die Kachel zeigt Erfolg erst nach Rückmeldung des Druckers. Wenn die Bestätigung ausbleibt, vor einem erneuten Versuch den Drucker prüfen. Im Editor werden keine Befehle gesendet.
+**Snapmaker U1 Drucksteuerung** sendet nach Bestätigung Pause oder Fortsetzen über den Hauptadapter. Erforderlich sind Snapmaker U1 ab 0.0.15, ausdrücklich gewählter PAXX12-Modus und Schreibrechte für die jeweiligen Druckauftrags-Datenpunkte. Nur die zum aktuellen Auftrag passende Aktion ist verfügbar. Die Kachel zeigt Erfolg erst nach Rückmeldung des Druckers. Wenn die Bestätigung ausbleibt, vor einem erneuten Versuch den Drucker prüfen. Im Editor werden keine Befehle gesendet.
 
 ## Temperaturverlauf
 
@@ -28,13 +28,15 @@ Beta 0.0.20 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 **Snapmaker U1 Einzelkamera** zeigt genau einen Stream ohne Druckvorschau. Füge das Widget zweimal hinzu, um zwei Kameras unabhängig zu platzieren und zu skalieren. Wähle je Widget einen Datenpunkt mit einer HTTP(S)-Stream-URL und das passende Format (**WebRTC / HTML** für eine eingebettete Kameraseite oder **MJPEG** für einen direkten Bildstream). Das Vollbild-Symbol vergrößert die gewählte Kamera, wenn der Browser Vollbild erlaubt. Das bisherige Kombi-Widget bleibt verfügbar.
 
+Wähle in der Einzelkamera die zugehörige Snapmaker-U1-Instanz. Bestehende Widgets ohne Auswahl verwenden `snapmaker-u1.0`. Meldet der Adapter den Drucker als nicht erreichbar, erscheint anstelle der Kamerastreams ein Hinweis; nach Wiederverbindung werden sie neu geladen. Ein unbekannter Verbindungszustand blockiert den Stream nicht. Die Prüfung betrifft die Druckerverbindung; ein unabhängig ausgefallener Kameraserver lässt sich insbesondere bei fremden iframe-Seiten nicht zuverlässig erkennen.
+
 ## Kompakte Statuskachel
 
 **Snapmaker U1 Kompaktstatus** zeigt Druckstatus, Dateiname, Fortschritt und Restzeit auf kleiner Fläche. Die Kachel aktualisiert sich automatisch und bleibt schreibgeschützt. Bei fehlender Verbindung werden keine alten Druckwerte angezeigt. Die Kachel kann unabhängig von Druckvorschau und Kameras platziert werden.
 
 ## Voraussetzungen
 
-VIS 1.5.6 oder neuer, js-controller 7.2.5 und Snapmaker-U1-Adapter 0.0.14; Spoolman muss im Hauptadapter eingerichtet sein. Das Widget liest nur native Zustände und schreibt keine Daten. Ein Browser mit ES-Modulen und Web Components ist erforderlich; die VIS-1-Cordova-App wird vom Host nicht unterstützt. Version 0.0.10 wurde mit VIS 1.5.6 auf einem ioBroker-Testsystem geprüft.
+VIS 1.5.6 oder neuer, js-controller 7.2.5 und Snapmaker-U1-Adapter 0.0.14; Spoolman muss im Hauptadapter eingerichtet sein. Die Anzeigewidgets lesen native Zustände; die Drucksteuerung kann Druck und Beleuchtung steuern. Ein Browser mit ES-Modulen und Web Components ist erforderlich; die VIS-1-Cordova-App wird vom Host nicht unterstützt. Version 0.0.10 wurde mit VIS 1.5.6 auf einem ioBroker-Testsystem geprüft.
 
 ## Testinstallation
 
@@ -61,3 +63,9 @@ Kamera-Stream-Datenpunkte können aus beliebigen Adaptern stammen; der gewählte
 ## Darstellung
 
 Jedes Widget besitzt eigene Einstellungen: automatisches, helles oder dunkles Grunddesign; Farben für Panel, Karten, Text, Nebentext, Warnung und Alarm; Schriftauswahl oder eigene Schriftart, Schriftgröße, Schriftstärke, Kursiv und Unterstreichung. Leere Farbfelder verwenden das Grunddesign. Eine eigene Schriftart hat Vorrang vor der Auswahl; die Schrift muss auf dem Anzeigegerät installiert oder anderweitig verfügbar sein. Die Filamentfarben stammen weiterhin aus Spoolman. Bei eigenen Farben auf ausreichenden Kontrast achten.
+
+Die Spulengröße kann zwischen 40 und 240 Pixeln eingestellt werden. In der Drucksteuerung lässt sich der normale Statustext ausblenden; Titel, Bestätigungen, Fehlermeldungen und der Sicherheitshinweis im Editor bleiben sichtbar.
+
+## Druckraumbeleuchtung
+
+Die Drucksteuerung bietet eine Lichttaste, wenn der Hauptadapter die Beleuchtung unterstützt und der gewählte PAXX12-Drucker `led cavity_led` meldet. Bei fehlendem Status, fehlender Verbindung und im Editor ist die Taste deaktiviert. Der Zustand wird erst nach Rückmeldung des Druckers angezeigt. Der veröffentlichte Hauptadapter v0.0.18 stellt die benötigten `printer.light.*`-Datenpunkte noch nicht bereit; für die Lichtsteuerung ist eine Hauptadapter-Version mit diesen Datenpunkten erforderlich.

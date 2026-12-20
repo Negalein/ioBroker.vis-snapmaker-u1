@@ -41,6 +41,8 @@ export class SpoolElement extends SpoolView {
         else this.style.removeProperty('--u1-font-family');
         const size = Number(settings.fontSize);
         this.style.setProperty('--u1-font-size', `${Number.isFinite(size) && size >= 8 && size <= 60 ? size : 14}px`);
+        const spoolSize = Number(settings.spoolSize);
+        this.style.setProperty('--u1-spool-size', `${Number.isFinite(spoolSize) && spoolSize >= 40 && spoolSize <= 240 ? spoolSize : 120}px`);
         const weight = String(settings.fontWeight || '400');
         this.style.setProperty('--u1-font-weight', ['400','500','600','700','800'].includes(weight) ? weight : '400');
         this.style.setProperty('--u1-font-style', settings.fontItalic === true ? 'italic' : 'normal');

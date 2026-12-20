@@ -34,7 +34,7 @@ test('independent camera instances preserve media identity and reject invalid UR
     const a = make(first, 'iframe');
     const b = make(second, 'mjpeg');
     const one = a.shadowRoot, two = b.shadowRoot;
-    assert.deepEqual(ids.map(([states]) => states), [[first], [second]]);
+    assert.deepEqual(ids.map(([states]) => states), [[first, 'snapmaker-u1.0.info.connection'], [second, 'snapmaker-u1.0.info.connection']]);
     assert.equal(one.querySelector('button').hidden, true);
 
     ids[0][1](first, { val: 'http://camera.local/webrtc' });
@@ -46,13 +46,22 @@ test('independent camera instances preserve media identity and reject invalid UR
     assert.equal(image.src, 'https://camera.local/mjpeg');
     assert.equal(one.querySelector('button').hidden, false);
     assert.equal(two.querySelector('button').title, 'Vollbild');
+    ids[0][1]('snapmaker-u1.0.info.connection', { val: false });
+    assert.equal(one.querySelector('iframe'), null);
+    assert.match(one.querySelector('.placeholder').textContent, /nicht erreichbar/);
+    assert.equal(one.querySelector('.placeholder').hidden, false);
+    assert.equal(two.querySelector('img'), image);
+    ids[0][1]('snapmaker-u1.0.info.connection', { val: true });
+    const restored = one.querySelector('iframe');
+    assert.ok(restored);
+    assert.notEqual(restored, frame);
     reads[0].resolve({ val: 'https://camera.local/stale' });
     await tick();
-    assert.equal(one.querySelector('iframe'), frame);
+    assert.equal(one.querySelector('iframe'), restored);
 
     ids[0][1](first, { val: 'http://camera.local/webrtc' });
     a.settings = { cameraStateId: first, cameraMode: 'iframe', panelColor: '#222' };
-    assert.equal(one.querySelector('iframe'), frame);
+    assert.equal(one.querySelector('iframe'), restored);
     assert.equal(two.querySelector('img'), image);
     assert.equal(ids.length, 2);
 
@@ -83,6 +92,7 @@ test('native VIS or Web Component camera registration includes setup and preview
         assert.equal(camera.tag, tag);
         assert.equal(camera.module, './entry.js');
         assert.equal(camera.settings.items.cameraStateId.type, 'objectId');
+        assert.equal(camera.settings.items.instance.adapter, 'snapmaker-u1');
         assert.deepEqual(camera.settings.items.cameraMode.options.map(o => o.value), ['iframe', 'mjpeg']);
         assert.equal(Object.keys(camera.name).length, 11);
         assert.match(await read(`../admin/webcomponents/${camera.icon}`), /<svg/);
@@ -95,4 +105,34 @@ test('native VIS or Web Component camera registration includes setup and preview
         assert.ok(bridge.includes(tag));
         assert.match(await read('../widgets/snapmaker-u1/camera-preview.svg'), /<svg/);
     }
+});
+
+test('the selected printer controls offline display without stale subscription updates', async () => {
+    const subscriptions = [], removed = [];
+    const socket = {
+        systemLang: 'de',
+        subscribeState(ids, handler) { subscriptions.push({ ids, handler }); },
+        unsubscribeState(ids, handler) { removed.push({ ids, handler }); },
+        getState() { return Promise.resolve(null); },
+    };
+    const widget = document.createElement(tag);
+    widget.settings = { instance: 'snapmaker-u1.1', cameraStateId: 'other.0.stream' };
+    widget.socket = socket;
+    document.body.append(widget);
+    await tick();
+    const first = subscriptions[0];
+    assert.deepEqual(first.ids, ['other.0.stream', 'snapmaker-u1.1.info.connection']);
+    first.handler('other.0.stream', { val: 'http://camera.local/live' });
+    assert.ok(widget.shadowRoot.querySelector('iframe')); // unknown connection is not offline
+    first.handler('snapmaker-u1.1.info.connection', { val: false });
+    assert.equal(widget.shadowRoot.querySelector('iframe'), null);
+    widget.settings = { instance: 'snapmaker-u1.2', cameraStateId: 'other.0.stream' };
+    const second = subscriptions[1];
+    assert.deepEqual(second.ids, ['other.0.stream', 'snapmaker-u1.2.info.connection']);
+    assert.equal(removed[0].handler, first.handler);
+    first.handler('other.0.stream', { val: 'http://camera.local/stale' });
+    assert.equal(widget.shadowRoot.querySelector('iframe'), null);
+    second.handler('other.0.stream', { val: 'http://camera.local/live' });
+    assert.ok(widget.shadowRoot.querySelector('iframe'));
+    widget.remove();
 });

@@ -111,12 +111,14 @@ test('bridge preserves old settings and detaches the widget on destruction', asy
     bridge.loadComponent = () => Promise.resolve();
     const outer = w.document.createElement('div'); outer.className='vis-widget';
     const inner = w.document.createElement('div'); outer.append(inner); w.document.body.append(outer);
-    bridge.render(inner,{attr:()=>({instance:'snapmaker-u1.3',animate:'true',fontSize:'20',fontItalic:'false',panelColor:'#123456',iobTheme:'light'})});
+    bridge.render(inner,{attr:()=>({instance:'snapmaker-u1.3',animate:'true',spoolSize:'60',hideInfo:'true',fontSize:'20',fontItalic:'false',panelColor:'#123456',iobTheme:'light'})});
     await new Promise(resolve=>setImmediate(resolve));
     const child = inner.firstElementChild;
     assert.equal(child.localName,'snapmaker-u1-vis1-spools');
     assert.equal(child.settings.instance,'snapmaker-u1.3');
     assert.equal(child.settings.animate,true);
+    assert.equal(child.settings.spoolSize,60);
+    assert.equal(child.settings.hideInfo,true);
     assert.equal(child.settings.fontItalic,false);
     assert.equal(child.settings.fontSize,20);
     assert.equal(child.settings.panelColor,'#123456');
@@ -211,5 +213,24 @@ test('VIS 1.5 refreshes active states after reconnect and uses scoped theme labe
     assert.deepEqual(subscriptions,[['x*'],['x*']]);
     assert.deepEqual(events,[3]);
     socket.unsubscribeState(['x'],handler);
+    dom.window.close();
+});
+
+test('VIS 1.5 bridge permits only the explicitly supported printer commands', async () => {
+    const {dom,w,bridge} = setup();
+    delete w.vis.webComponents;
+    const raw = new EventEmitter(), writes=[];
+    w.vis.conn={_socket:raw,_isConnected:true,subscribe(){},unsubscribe(){},getStates(_ids,cb){cb(null,{});},
+        setState(id,state,cb){writes.push([id,state.val,state.ack]);cb(null);}};
+    bridge.loadComponent=()=>Promise.resolve();
+    const target=w.document.createElement('div');w.document.body.append(target);bridge.render(target,{});
+    await new Promise(resolve=>setImmediate(resolve));
+    const socket=target.firstElementChild.socket;
+    await socket.setState('snapmaker-u1.0.printer.light.set',true);
+    await socket.setState('snapmaker-u1.0.printer.light.set',false);
+    await assert.rejects(socket.setState('snapmaker-u1.0.printer.light.other',true));
+    await assert.rejects(socket.setState('snapmaker-u1.0.printer.control.job.pause',false));
+    await assert.rejects(socket.setState('snapmaker-u1.0.printer.light.set','true'));
+    assert.deepEqual(writes,[['snapmaker-u1.0.printer.light.set',true,false],['snapmaker-u1.0.printer.light.set',false,false]]);
     dom.window.close();
 });

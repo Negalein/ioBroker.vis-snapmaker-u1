@@ -40,7 +40,7 @@ export class SpoolView extends HTMLElement {
             article {background:var(--card);border:1px solid transparent;border-radius:10px;padding:9px;min-width:0}
             article.warning {border-color:var(--u1-warning-color,#e4b329)} article.alarm {border-color:var(--u1-alarm-color,#df5148)} article.active {box-shadow:inset 0 0 0 2px var(--filament)}
             .top,.weight {display:flex;justify-content:space-between;gap:4px} .name {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
-            svg {display:block;width:100%;height:120px} .spin {transform-box:view-box;transform-origin:0 0;animation:rotate 8s linear infinite}
+            svg {display:block;width:100%;height:var(--u1-spool-size,120px)} .spin {transform-box:view-box;transform-origin:0 0;animation:rotate 8s linear infinite}
             @keyframes rotate {to {transform:rotate(360deg)}} @media (prefers-reduced-motion:reduce) {.spin {animation:none}}
             .weight {font-weight:inherit} .meta {font-size:.86em;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         `;
@@ -70,7 +70,8 @@ export class SpoolView extends HTMLElement {
             picture.append(svg('path', { d:'M105 18 H128 V158 H105 Z', fill:'#333d47' }));
             if (radius !== null && radius > 28) {
                 const ry = radius; const rx = radius * .76;
-                picture.append(svg('path', { d:`M105 ${90-ry} H128 V${90+ry} H105 Z`, fill:color }));
+                // The side wall follows the rear ellipse instead of protruding as a rectangle at low fill levels.
+                picture.append(svg('path', { d:`M105 ${90-ry} H128 A${rx} ${ry} 0 0 1 128 ${90+ry} H105 Z`, fill:color }));
                 for (let x = 108; x <= 128; x += 4) picture.append(svg('line', { x1:x, x2:x, y1:90-ry, y2:90+ry, stroke:'#000', 'stroke-opacity':'.18', 'stroke-width':'1' }));
                 ellipse(picture, 105, 90, rx, ry, color);
                 for (let r = 30; r < radius; r += 4) ellipse(picture, 105, 90, r*.76, r, 'none', { stroke:'#fff', 'stroke-opacity':'.20', 'stroke-width':'1' });

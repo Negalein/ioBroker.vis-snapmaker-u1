@@ -17,13 +17,20 @@ test('media accepts arbitrary concrete state IDs and safe stream URLs only',()=>
 test('thumbnail updates do not restart either camera and subscriptions are cleaned up',async()=>{
     const s=socket(),w=document.createElement('test-media'),a='snapmaker-u1.0.cameras.cam1.streamUrl',b='snapmaker-u1.0.cameras.cam2.streamUrl';
     w.settings={instance:'snapmaker-u1.0',camera1State:a,camera2State:b,camera1Mode:'iframe',camera2Mode:'mjpeg',appearanceTheme:'light'};w.socket=s;document.body.append(w);await wait();
-    const sub=s.subscriptions[0];assert.deepEqual(sub.ids,['snapmaker-u1.0.printer.job.previewUrl',a,b]);
+    const sub=s.subscriptions[0];assert.deepEqual(sub.ids,['snapmaker-u1.0.printer.job.previewUrl','snapmaker-u1.0.info.connection',a,b]);
     sub.handler(a,{val:'http://camera.local/webrtc'});sub.handler(b,{val:'http://camera.local/mjpeg'});
     const first=w.shadowRoot.querySelector('iframe'),second=w.shadowRoot.querySelector('img');assert.ok(first);assert.ok(second);
     sub.handler('snapmaker-u1.0.printer.job.previewUrl',{val:'http://printer.local/preview.png'});
     assert.equal(w.shadowRoot.querySelector('iframe'),first);assert.equal(w.shadowRoot.querySelectorAll('img')[1],second);
+    sub.handler('snapmaker-u1.0.info.connection',{val:false});
+    assert.equal(w.shadowRoot.querySelector('iframe'),null);
+    assert.equal(w.shadowRoot.querySelectorAll('img').length,1);
+    assert.equal([...w.shadowRoot.querySelectorAll('.placeholder')].filter(e => !e.hidden && /nicht erreichbar/.test(e.textContent)).length,2);
+    sub.handler('snapmaker-u1.0.info.connection',{val:true});
+    assert.ok(w.shadowRoot.querySelector('iframe'));
+    assert.equal(w.shadowRoot.querySelectorAll('img').length,2);
     assert.equal(w.getAttribute('theme'),'light');assert.match(w.shadowRoot.textContent,/Druckvorschau/);
-    w.settings={instance:'snapmaker-u1.1',camera1State:a};assert.equal(s.removed[0].handler,sub.handler);assert.deepEqual(s.subscriptions[1].ids,['snapmaker-u1.1.printer.job.previewUrl',a]);
+    w.settings={instance:'snapmaker-u1.1',camera1State:a};assert.equal(s.removed[0].handler,sub.handler);assert.deepEqual(s.subscriptions[1].ids,['snapmaker-u1.1.printer.job.previewUrl','snapmaker-u1.1.info.connection',a]);
     w.remove();assert.equal(s.removed.length,2);
 });
 test('a stream selected from another adapter is subscribed and displayed',async()=>{

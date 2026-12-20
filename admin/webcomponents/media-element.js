@@ -1,6 +1,6 @@
 import { SpoolElement } from './spool-element.js';
 
-const messages={de:{title:'Druckvorschau & Kameras',thumbnail:'Druckvorschau',camera:'Kamera',missing:'Keine Quelle ausgewählt',noPreview:'Keine Druckvorschau',fullscreen:'Vollbild',failed:'Vollbild nicht verfügbar'},en:{title:'Print preview & cameras',thumbnail:'Print preview',camera:'Camera',missing:'No source selected',noPreview:'No print preview',fullscreen:'Fullscreen',failed:'Fullscreen unavailable'}};
+const messages={de:{title:'Druckvorschau & Kameras',thumbnail:'Druckvorschau',camera:'Kamera',missing:'Keine Quelle ausgewählt',offline:'Drucker nicht erreichbar',noPreview:'Keine Druckvorschau',fullscreen:'Vollbild',failed:'Vollbild nicht verfügbar'},en:{title:'Print preview & cameras',thumbnail:'Print preview',camera:'Camera',missing:'No source selected',offline:'Printer unavailable',noPreview:'No print preview',fullscreen:'Fullscreen',failed:'Fullscreen unavailable'}};
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 export function cameraState(_instance,id){
     if(typeof id!=='string')return '';
@@ -20,7 +20,7 @@ export class MediaElement extends SpoolElement {
         const instance=this._settings.instance;
         if(!this.isConnected || !this._socket || !/^snapmaker-u1\.\d+$/.test(instance||'')){this.render();return;}
         const a=cameraState(instance,this._settings.camera1State),b=cameraState(instance,this._settings.camera2State);
-        const ids=[`${instance}.printer.job.previewUrl`,...new Set([a,b].filter(Boolean))];
+        const ids=[...new Set([`${instance}.printer.job.previewUrl`,`${instance}.info.connection`,a,b].filter(Boolean))];
         const key=JSON.stringify(ids);
         if(this._subscription && this._subscription.key===key){this.render();return;}
         if(this._subscription)this._stop();
@@ -54,12 +54,13 @@ export class MediaElement extends SpoolElement {
         const modes=['image',this._settings.camera1Mode==='mjpeg'?'image':'iframe',this._settings.camera2Mode==='iframe'?'iframe':'image'];
         this._mediaNodes.cards.forEach((card,i)=>{
             card.label.textContent=i===0?t.thumbnail:`${t.camera} ${i}`;card.button.textContent='⛶';card.button.title=t.fullscreen;card.button.setAttribute('aria-label',`${t.fullscreen}: ${card.label.textContent}`);
-            const url=mediaUrl(keys[i]?this._values.get(keys[i]):'');const mode=modes[i];
+            const offline=i>0 && prefix && this._values.get(`${prefix}.info.connection`)===false;
+            const url=offline?'':mediaUrl(keys[i]?this._values.get(keys[i]):'');const mode=modes[i];
             if(mode!==card.mode || url!==card.url){
                 if(card.media)card.media.remove();card.media=null;card.mode=mode;card.url=url;
                 if(url){const media=make(mode==='iframe'?'iframe':'img');media.setAttribute('title',card.label.textContent);if(mode==='iframe'){media.setAttribute('allow','autoplay; fullscreen');media.setAttribute('allowfullscreen','');}else media.alt=card.label.textContent;media.addEventListener('error',()=>{card.placeholder.hidden=false;});media.src=url;card.frame.prepend(media);card.media=media;}
             }
-            card.placeholder.textContent=i===0?t.noPreview:t.missing;card.placeholder.hidden=!!url;card.button.disabled=!url;
+            card.placeholder.textContent=offline?t.offline:i===0?t.noPreview:t.missing;card.placeholder.hidden=!!url;card.button.disabled=!url;
         });
     }
     disconnectedCallback(){super.disconnectedCallback();if(this._mediaNodes){for(const card of this._mediaNodes.cards){card.media?.remove();card.media=null;card.url='';}}}
