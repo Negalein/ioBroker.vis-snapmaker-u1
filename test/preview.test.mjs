@@ -27,7 +27,7 @@ test('only reads the selected printer thumbnail and clears removed or invalid pr
     el.settings = { instance: 'snapmaker-u1.0', cameraStateId: 'camera.0.stream', cameraMode: 'iframe' };
     document.body.append(el);
     const root = el.shadowRoot;
-    assert.deepEqual(calls.map(c => c[0]), [[first]]);
+    assert.deepEqual(calls.map(c => c[0]), [[first, 'snapmaker-u1.0.info.connection']]);
     assert.equal(root.querySelector('.placeholder').textContent, 'Kein Vorschaubild für diesen Druckauftrag');
     const update = (index, id, val) => calls[index][1](id, { val });
     update(0, first, 'http://printer.local/thumb.png');

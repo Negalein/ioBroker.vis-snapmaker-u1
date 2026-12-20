@@ -4,12 +4,12 @@ import { cameraState, mediaUrl } from './media-element.js';
 const labels = {
     de: {
         camera: 'Snapmaker U1 Kamera', missing: 'Kein Stream-Datenpunkt ausgewählt',
-        waiting: 'Keine gültige HTTP(S)-Stream-URL', streamError: 'Kamerabild konnte nicht geladen werden',
+        waiting: 'Keine gültige HTTP(S)-Stream-URL', streamError: 'Kamerabild konnte nicht geladen werden', offline: 'Drucker nicht erreichbar',
         fullscreen: 'Vollbild', exit: 'Vollbild verlassen', fullscreenError: 'Vollbild in dieser Ansicht nicht verfügbar',
     },
     en: {
         camera: 'Snapmaker U1 Camera', missing: 'No stream state selected',
-        waiting: 'No valid HTTP(S) stream URL', streamError: 'Camera image could not be loaded',
+        waiting: 'No valid HTTP(S) stream URL', streamError: 'Camera image could not be loaded', offline: 'Printer unavailable',
         fullscreen: 'Fullscreen', exit: 'Exit fullscreen', fullscreenError: 'Fullscreen is unavailable in this view',
     },
 };
@@ -41,24 +41,28 @@ export class CameraElement extends SpoolElement {
             this.render();
             return;
         }
-        if (this._subscription?.id === id) {
+        const instance = this._settings.instance || 'snapmaker-u1.0';
+        const connectionId = /^snapmaker-u1\.\d+$/.test(instance) ? `${instance}.info.connection` : '';
+        const ids = [...new Set([id, connectionId].filter(Boolean))];
+        const key = JSON.stringify(ids);
+        if (this._subscription?.key === key) {
             this.render();
             return;
         }
         if (this._subscription) this._stop();
-        const sub = { id, ids: [id], socket: this._socket, seen: false };
+        const sub = { id, ids, key, connectionId, socket: this._socket, seen: new Set() };
         sub.handler = (key, state) => {
-            if (this._subscription !== sub || key !== id) return;
-            sub.seen = true;
-            this._values.set(id, state?.val ?? null);
+            if (this._subscription !== sub || !ids.includes(key)) return;
+            sub.seen.add(key);
+            this._values.set(key, state?.val ?? null);
             this.render();
         };
         this._subscription = sub;
         try {
             Promise.resolve(sub.socket.subscribeState(sub.ids, sub.handler)).catch(() => {});
-            Promise.resolve(sub.socket.getState(id)).then(state => {
-                if (this._subscription === sub && !sub.seen) {
-                    this._values.set(id, state?.val ?? null);
+            for (const stateId of ids) Promise.resolve(sub.socket.getState(stateId)).then(state => {
+                if (this._subscription === sub && !sub.seen.has(stateId)) {
+                    this._values.set(stateId, state?.val ?? null);
                     this.render();
                 }
             }).catch(() => {});
@@ -121,7 +125,8 @@ export class CameraElement extends SpoolElement {
         const t = this._labels();
         const id = this._subscription?.id;
         const raw = this._values.get(id);
-        const url = typeof raw === 'string' && /^https?:\/\//i.test(raw.trim()) ? mediaUrl(raw) : '';
+        const offline = this._subscription?.connectionId && this._values.get(this._subscription.connectionId) === false;
+        const url = !offline && typeof raw === 'string' && /^https?:\/\//i.test(raw.trim()) ? mediaUrl(raw) : '';
         const mode = this._settings.cameraMode === 'mjpeg' ? 'mjpeg' : 'iframe';
         c.frame.setAttribute('aria-label', t.camera);
         if (c.url !== url || c.mode !== mode) {
@@ -153,7 +158,7 @@ export class CameraElement extends SpoolElement {
             if (mode === 'iframe') c.media.title = t.camera;
             else c.media.alt = t.camera;
         }
-        c.placeholder.textContent = c.failed ? t.streamError : cameraState('', this._settings.cameraStateId) ? t.waiting : t.missing;
+        c.placeholder.textContent = offline ? (t.offline || labels.en.offline) : c.failed ? t.streamError : cameraState('', this._settings.cameraStateId) ? t.waiting : t.missing;
         c.placeholder.hidden = !!url && !c.failed;
         c.button.hidden = !url || c.failed;
         c.button.disabled = c.button.hidden;

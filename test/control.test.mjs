@@ -111,19 +111,28 @@ test('a write failure does not report successful printer control', async t => {
 test('hiding details keeps confirmation and error messages visible', async t => {
     const c=await fixture(); t.after(()=>c.widget.remove());
     c.widget.settings={instance:first,hideInfo:true};
-    assert.equal(c.widget.shadowRoot.querySelector('strong').hidden,true);
-    assert.equal(c.widget.shadowRoot.querySelector('.job').hidden,true);
+    assert.equal(c.widget.shadowRoot.querySelector('strong').hidden,false);
+    assert.equal(c.widget.shadowRoot.querySelector('.job').hidden,false);
     assert.equal(c.widget.shadowRoot.querySelector('.note').hidden,true);
     c.pause.click();
     assert.equal(c.widget.shadowRoot.querySelector('.note').hidden,false);
     assert.match(c.status(),/Diesen Druck pausieren/);
     c.cancel.click();
     c.update('info.connection',false);
-    assert.equal(c.widget.shadowRoot.querySelector('.note').hidden,false);
+    assert.equal(c.widget.shadowRoot.querySelector('.note').hidden,true);
     assert.match(c.status(),/verbundenen/);
     assert.deepEqual(c.calls,[]);
 });
 
+test('hiding status retains interrupted-command warnings when connection is lost', async t => {
+    const c=await fixture(); t.after(()=>c.widget.remove());
+    c.widget.settings={instance:first,hideInfo:true};
+    c.pause.click();
+    c.confirm.click();
+    c.update('info.connection',false);
+    assert.equal(c.widget.shadowRoot.querySelector('.note').hidden,false);
+    assert.match(c.status(),/Auftrag oder Verbindung geändert/);
+});
 test('light uses a dedicated command and only reflects confirmed telemetry', async t => {
     const c=await fixture(); t.after(()=>c.widget.remove());
     const light = c.widget.shadowRoot.querySelectorAll('button')[4];

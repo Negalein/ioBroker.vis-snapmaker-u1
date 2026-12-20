@@ -28,6 +28,8 @@ Beta 0.0.20 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 **Snapmaker U1 Einzelkamera** zeigt genau einen Stream ohne Druckvorschau. Füge das Widget zweimal hinzu, um zwei Kameras unabhängig zu platzieren und zu skalieren. Wähle je Widget einen Datenpunkt mit einer HTTP(S)-Stream-URL und das passende Format (**WebRTC / HTML** für eine eingebettete Kameraseite oder **MJPEG** für einen direkten Bildstream). Das Vollbild-Symbol vergrößert die gewählte Kamera, wenn der Browser Vollbild erlaubt. Das bisherige Kombi-Widget bleibt verfügbar.
 
+Wähle in der Einzelkamera die zugehörige Snapmaker-U1-Instanz. Bestehende Widgets ohne Auswahl verwenden `snapmaker-u1.0`. Meldet der Adapter den Drucker als nicht erreichbar, erscheint anstelle der Kamerastreams ein Hinweis; nach Wiederverbindung werden sie neu geladen. Ein unbekannter Verbindungszustand blockiert den Stream nicht. Die Prüfung betrifft die Druckerverbindung; ein unabhängig ausgefallener Kameraserver lässt sich insbesondere bei fremden iframe-Seiten nicht zuverlässig erkennen.
+
 ## Kompakte Statuskachel
 
 **Snapmaker U1 Kompaktstatus** zeigt Druckstatus, Dateiname, Fortschritt und Restzeit auf kleiner Fläche. Die Kachel aktualisiert sich automatisch und bleibt schreibgeschützt. Bei fehlender Verbindung werden keine alten Druckwerte angezeigt. Die Kachel kann unabhängig von Druckvorschau und Kameras platziert werden.
@@ -62,7 +64,7 @@ Kamera-Stream-Datenpunkte können aus beliebigen Adaptern stammen; der gewählte
 
 Jedes Widget besitzt eigene Einstellungen: automatisches, helles oder dunkles Grunddesign; Farben für Panel, Karten, Text, Nebentext, Warnung und Alarm; Schriftauswahl oder eigene Schriftart, Schriftgröße, Schriftstärke, Kursiv und Unterstreichung. Leere Farbfelder verwenden das Grunddesign. Eine eigene Schriftart hat Vorrang vor der Auswahl; die Schrift muss auf dem Anzeigegerät installiert oder anderweitig verfügbar sein. Die Filamentfarben stammen weiterhin aus Spoolman. Bei eigenen Farben auf ausreichenden Kontrast achten.
 
-Die Spulengröße kann zwischen 40 und 240 Pixeln eingestellt werden. In der Drucksteuerung lassen sich Titel und Auftragsdetails ausblenden; Bestätigungen und wichtige Statusmeldungen bleiben sichtbar.
+Die Spulengröße kann zwischen 40 und 240 Pixeln eingestellt werden. In der Drucksteuerung lässt sich der normale Statustext ausblenden; Titel, Bestätigungen, Fehlermeldungen und der Sicherheitshinweis im Editor bleiben sichtbar.
 
 ## Druckraumbeleuchtung
 

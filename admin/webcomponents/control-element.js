@@ -249,10 +249,10 @@ export class ControlElement extends OverviewElement {
         }
         const ui = this._ui;
         ui.title.textContent = t.title;
-        ui.title.hidden = this._settings.hideInfo === true;
+        ui.title.hidden = false;
         ui.job.textContent = state.online && typeof state.job === 'string' ? state.job : '';
         ui.job.title = ui.job.textContent;
-        ui.job.hidden = this._settings.hideInfo === true || !ui.job.textContent;
+        ui.job.hidden = !ui.job.textContent;
         nameButton(ui.pause, t.pause);
         nameButton(ui.resume, t.resume);
         nameButton(ui.confirm, this._armed?.action === 'resume' ? t.confirmResume : t.confirmPause);
@@ -268,8 +268,10 @@ export class ControlElement extends OverviewElement {
         if (typeof state.lightOn === 'boolean' && state.lightAvailable === true) ui.light.setAttribute('aria-pressed', String(state.lightOn));
         else ui.light.removeAttribute('aria-pressed');
         const key = this._armed ? (this._armed.action === 'resume' ? 'askResume' : 'askPause') : this._pending ? 'pending' :
-            this._lightPending ? 'lightPending' : this._editing ? 'editor' : !state.online ? 'offline' : this._lightNotice || state.reason || this._notice || (state.action === 'pause' ? 'printing' : 'paused');
+            this._lightPending ? 'lightPending' : this._editing ? 'editor' :
+                this._lightNotice === 'lightFailed' ? 'lightFailed' : this._notice === 'interrupted' ? 'interrupted' :
+                    !state.online ? 'offline' : this._lightNotice || state.reason || this._notice || (state.action === 'pause' ? 'printing' : 'paused');
         ui.note.textContent = t[key];
-        ui.note.hidden = this._settings.hideInfo === true && (key === 'printing' || key === 'paused');
+        ui.note.hidden = this._settings.hideInfo === true && ['offline', 'idle', 'printing', 'paused'].includes(key);
     }
 }

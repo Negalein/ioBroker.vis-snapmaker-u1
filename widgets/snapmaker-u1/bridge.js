@@ -10,7 +10,7 @@
     var words = {
         instance:{en:'Snapmaker U1 instance',de:'Snapmaker-U1-Instanz'}, animate:{en:'Animate active spool',de:'Aktive Spule drehen'},
         spoolSize:{en:'Spool size (px)',de:'Spulengröße (px)',ru:'Размер катушки (пкс)',pt:'Tamanho da bobina (px)',nl:'Spoelgrootte (px)',fr:'Taille de la bobine (px)',it:'Dimensione bobina (px)',es:'Tamaño de bobina (px)',pl:'Rozmiar szpuli (px)',uk:'Розмір котушки (пкс)','zh-cn':'线轴大小（像素）'},
-        hideInfo:{en:'Hide title and job details',de:'Titel und Auftragsdetails ausblenden',ru:'Скрыть заголовок и сведения о задании',pt:'Ocultar título e detalhes do trabalho',nl:'Titel en taakdetails verbergen',fr:'Masquer le titre et les détails',it:'Nascondi titolo e dettagli',es:'Ocultar título y detalles',pl:'Ukryj tytuł i szczegóły zadania',uk:'Приховати назву та відомості','zh-cn':'隐藏标题和任务详情'},
+        hideInfo:{en:"Hide status text",de:"Statustext ausblenden",ru:"Скрыть текст состояния",pt:"Ocultar texto de estado",nl:"Statustekst verbergen",fr:"Masquer le texte d’état",it:"Nascondi il testo di stato",es:"Ocultar el texto de estado",pl:"Ukryj tekst stanu",uk:"Приховати текст стану",'zh-cn':"隐藏状态文本"},
         batteryOid:{en:'Optional battery state ID',de:'Optionaler Batterie-Datenpunkt'},
         camera1State:{en:'Camera 1 stream state ID',de:'Kamera 1 Stream-Datenpunkt'}, camera2State:{en:'Camera 2 stream state ID',de:'Kamera 2 Stream-Datenpunkt'},
         camera1Mode:{en:'Camera 1 format',de:'Kamera 1 Format'}, camera2Mode:{en:'Camera 2 format',de:'Kamera 2 Format'},

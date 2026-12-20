@@ -2,12 +2,12 @@ import { CameraElement } from './camera-element.js';
 
 const labels = {
     de: {
-        camera: 'Snapmaker U1 Druckvorschau', missing: 'Keine Snapmaker-U1-Instanz ausgewählt',
+        offline: 'Drucker nicht erreichbar', camera: 'Snapmaker U1 Druckvorschau', missing: 'Keine Snapmaker-U1-Instanz ausgewählt',
         waiting: 'Kein Vorschaubild für diesen Druckauftrag', streamError: 'Vorschaubild konnte nicht geladen werden',
         fullscreen: 'Vollbild', exit: 'Vollbild verlassen', fullscreenError: 'Vollbild in dieser Ansicht nicht verfügbar',
     },
     en: {
-        camera: 'Snapmaker U1 Print Preview', missing: 'No Snapmaker U1 instance selected',
+        offline: 'Printer unavailable', camera: 'Snapmaker U1 Print Preview', missing: 'No Snapmaker U1 instance selected',
         waiting: 'No thumbnail for this print job', streamError: 'Thumbnail could not be loaded',
         fullscreen: 'Fullscreen', exit: 'Exit fullscreen', fullscreenError: 'Fullscreen is unavailable in this view',
     },

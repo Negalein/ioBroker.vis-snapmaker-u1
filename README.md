@@ -28,9 +28,13 @@ The Print Controls widget offers a light button when the main adapter supports c
 
 **Snapmaker U1 Temperature History** shows live curves for four nozzles, the print bed and the enclosure, if the selected instance reports those temperatures. Set a display range of 5–60 minutes (30 by default). It samples every 10 seconds while mounted, stores readings only in the open widget, and shows gaps instead of connecting across an outage. There is no backfill after opening or reloading, and no History, SQL or InfluxDB adapter is needed. It does not control any heaters. Each curve and its legend marker share a configurable color under Appearance. Leave a color unset to use the theme default.
 
+The control widget’s **Hide status text** option hides ordinary connection and job-status text while retaining the title, confirmations, errors and editor safety notice.
+
 ## Single camera
 
 **Snapmaker U1 Single Camera** displays one stream without a print preview. Add it twice to position and resize two cameras independently. In each widget, choose a state containing an HTTP(S) stream URL and the matching mode (**WebRTC / HTML** for an embedded camera page, or **MJPEG** for a direct image stream). The fullscreen button expands the selected camera when the browser permits fullscreen. The existing combined widget is still available.
+
+Select the Snapmaker U1 instance in the single-camera widget. Existing widgets without an instance selection use `snapmaker-u1.0`. When the selected adapter reports that the printer is offline, camera streams are replaced with a message and reloaded when it reconnects. An unknown connection state does not block the stream. This check monitors the printer connection, not the availability of an unrelated camera server; browsers do not reliably report cross-origin iframe failures.
 
 ## Compact status tile
 
@@ -80,7 +84,7 @@ For releases, add English changes under `WORK IN PROGRESS` and run `npm run rele
 
 - Add optional chamber light control using the main adapter’s detected, confirmed light state.
 
-- Add adjustable spool size, improve the low-fill spool shape and allow hiding control titles.
+- Add adjustable spool size, improve the low-fill spool shape and allow hiding ordinary control status text.
 
 ### 0.0.20 (2026-12-18)
 
