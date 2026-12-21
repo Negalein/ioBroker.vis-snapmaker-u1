@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.21",
+    "version": "0.0.22",
     "news": {
+      "0.0.22": {
+        "en": "Hide unavailable printer readings and allow hiding the print control title.",
+        "de": "Nicht verfügbare Druckerwerte und die Überschrift der Drucksteuerung ausblendbar.",
+        "ru": "Скрыты недоступные показания принтера; заголовок управления печатью можно скрыть.",
+        "pt": "Oculta leituras indisponíveis e permite ocultar o título do controlo de impressão.",
+        "nl": "Verbergt niet-beschikbare printerwaarden en maakt de titel van de afdrukbediening verbergbaar.",
+        "fr": "Masque les mesures indisponibles et permet de masquer le titre de commande.",
+        "it": "Nasconde i valori non disponibili e permette di nascondere il titolo dei comandi.",
+        "es": "Oculta las lecturas no disponibles y permite ocultar el título del control de impresión.",
+        "pl": "Ukrywa niedostępne odczyty i umożliwia ukrycie tytułu sterowania drukiem.",
+        "uk": "Приховано недоступні показники та додано можливість приховати заголовок керування.",
+        "zh-cn": "隐藏不可用的打印机数据，并可隐藏打印控制标题。"
+      },
       "0.0.21": {
         "en": "Add printer-offline camera placeholders, adjustable spool size, hidden status text and optional light controls.",
         "de": "Kamera-Hinweis bei Druckerausfall, einstellbare Spulengröße, ausblendbarer Statustext und optionale Lichtsteuerung.",

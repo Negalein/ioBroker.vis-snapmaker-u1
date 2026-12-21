@@ -111,13 +111,14 @@ test('bridge preserves old settings and detaches the widget on destruction', asy
     bridge.loadComponent = () => Promise.resolve();
     const outer = w.document.createElement('div'); outer.className='vis-widget';
     const inner = w.document.createElement('div'); outer.append(inner); w.document.body.append(outer);
-    bridge.render(inner,{attr:()=>({instance:'snapmaker-u1.3',animate:'true',spoolSize:'60',hideInfo:'true',fontSize:'20',fontItalic:'false',panelColor:'#123456',iobTheme:'light'})});
+    bridge.render(inner,{attr:()=>({instance:'snapmaker-u1.3',animate:'true',spoolSize:'60',hideTitle:'true',hideInfo:'true',fontSize:'20',fontItalic:'false',panelColor:'#123456',iobTheme:'light'})});
     await new Promise(resolve=>setImmediate(resolve));
     const child = inner.firstElementChild;
     assert.equal(child.localName,'snapmaker-u1-vis1-spools');
     assert.equal(child.settings.instance,'snapmaker-u1.3');
     assert.equal(child.settings.animate,true);
     assert.equal(child.settings.spoolSize,60);
+    assert.equal(child.settings.hideTitle,true);
     assert.equal(child.settings.hideInfo,true);
     assert.equal(child.settings.fontItalic,false);
     assert.equal(child.settings.fontSize,20);

@@ -5,11 +5,12 @@
     var vis = root.vis;
     var tag = 'snapmaker-u1-vis1-spools';
     var templateIds = ['tplSnapmakerU1Spools', 'tplWebComponent_snapmaker-u1-vis1-spools', 'tplSnapmakerU1Overview', 'tplSnapmakerU1Media', 'tplSnapmakerU1Compact', 'tplSnapmakerU1Control', 'tplSnapmakerU1Preview', 'tplSnapmakerU1History', 'tplSnapmakerU1Camera', 'tplSnapmakerU1Temperature'];
-    var fields = ['instance','animate','spoolSize','hideInfo','batteryOid','camera1State','camera2State','camera1Mode','camera2Mode','cameraStateId','cameraMode','historyMinutes','tool1Color','tool2Color','tool3Color','tool4Color','bedColor','chamberColor','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
-    var bools = ['animate','hideInfo','fontItalic','fontUnderline'];
+    var fields = ['instance','animate','spoolSize','hideTitle','hideInfo','batteryOid','camera1State','camera2State','camera1Mode','camera2Mode','cameraStateId','cameraMode','historyMinutes','tool1Color','tool2Color','tool3Color','tool4Color','bedColor','chamberColor','appearanceTheme','panelColor','cardColor','textColor','mutedColor','warningColor','alarmColor','fontPreset','fontFamily','fontSize','fontWeight','fontItalic','fontUnderline'];
+    var bools = ['animate','hideTitle','hideInfo','fontItalic','fontUnderline'];
     var words = {
         instance:{en:'Snapmaker U1 instance',de:'Snapmaker-U1-Instanz'}, animate:{en:'Animate active spool',de:'Aktive Spule drehen'},
         spoolSize:{en:'Spool size (px)',de:'Spulengröße (px)',ru:'Размер катушки (пкс)',pt:'Tamanho da bobina (px)',nl:'Spoelgrootte (px)',fr:'Taille de la bobine (px)',it:'Dimensione bobina (px)',es:'Tamaño de bobina (px)',pl:'Rozmiar szpuli (px)',uk:'Розмір котушки (пкс)','zh-cn':'线轴大小（像素）'},
+        hideTitle:{en:"Hide title",de:"Überschrift ausblenden",ru:"Скрыть заголовок",pt:"Ocultar título",nl:"Titel verbergen",fr:"Masquer le titre",it:"Nascondi titolo",es:"Ocultar título",pl:"Ukryj tytuł",uk:"Приховати заголовок",'zh-cn':"隐藏标题"},
         hideInfo:{en:"Hide status text",de:"Statustext ausblenden",ru:"Скрыть текст состояния",pt:"Ocultar texto de estado",nl:"Statustekst verbergen",fr:"Masquer le texte d’état",it:"Nascondi il testo di stato",es:"Ocultar el texto de estado",pl:"Ukryj tekst stanu",uk:"Приховати текст стану",'zh-cn':"隐藏状态文本"},
         batteryOid:{en:'Optional battery state ID',de:'Optionaler Batterie-Datenpunkt'},
         camera1State:{en:'Camera 1 stream state ID',de:'Kamera 1 Stream-Datenpunkt'}, camera2State:{en:'Camera 2 stream state ID',de:'Kamera 2 Stream-Datenpunkt'},
