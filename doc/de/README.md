@@ -1,5 +1,7 @@
 # Snapmaker-U1-Widgets für VIS 1
 
+Version 0.0.22: Veraltete Druckerwerte im Offline-Zustand ausblenden und die Überschrift der Drucksteuerung optional verbergen.
+
 [English](../../README.md)
 
 Beta 0.0.20 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
