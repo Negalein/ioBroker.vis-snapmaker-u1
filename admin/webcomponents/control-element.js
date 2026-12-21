@@ -249,7 +249,7 @@ export class ControlElement extends OverviewElement {
         }
         const ui = this._ui;
         ui.title.textContent = t.title;
-        ui.title.hidden = false;
+        ui.title.hidden = this._settings.hideTitle === true;
         ui.job.textContent = state.online && typeof state.job === 'string' ? state.job : '';
         ui.job.title = ui.job.textContent;
         ui.job.hidden = !ui.job.textContent;

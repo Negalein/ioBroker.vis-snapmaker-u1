@@ -124,6 +124,16 @@ test('hiding details keeps confirmation and error messages visible', async t => 
     assert.deepEqual(c.calls,[]);
 });
 
+test('title can be hidden independently of status and safety prompts', async t => {
+    const c=await fixture(); t.after(()=>c.widget.remove());
+    c.widget.settings={instance:first,hideTitle:true,hideInfo:false};
+    const title=c.widget.shadowRoot.querySelector('strong'),note=c.widget.shadowRoot.querySelector('.note');
+    assert.equal(title.hidden,true);assert.equal(note.hidden,false);
+    c.pause.click();assert.equal(note.hidden,false);assert.match(c.status(),/Diesen Druck pausieren/);
+    c.cancel.click();c.widget.settings={instance:first,hideTitle:false,hideInfo:true};
+    assert.equal(title.hidden,false);assert.equal(note.hidden,true);
+});
+
 test('hiding status retains interrupted-command warnings when connection is lost', async t => {
     const c=await fixture(); t.after(()=>c.widget.remove());
     c.widget.settings={instance:first,hideInfo:true};
