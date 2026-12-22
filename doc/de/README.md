@@ -1,5 +1,7 @@
 # Snapmaker-U1-Widgets für VIS 1
 
+Version 0.0.23: Die Editorvorschau der Drucksteuerung entspricht der Runtime-Darstellung; die Schaltflächen sind zentriert.
+
 Version 0.0.22: Veraltete Druckerwerte im Offline-Zustand ausblenden und die Überschrift der Drucksteuerung optional verbergen.
 
 [English](../../README.md)
