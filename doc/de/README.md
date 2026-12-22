@@ -1,5 +1,7 @@
 # Snapmaker-U1-Widgets für VIS 1
 
+Version 0.0.23: Die Editorvorschau der Drucksteuerung entspricht der Runtime-Darstellung; die Schaltflächen sind zentriert.
+
 Version 0.0.22: Veraltete Druckerwerte im Offline-Zustand ausblenden und die Überschrift der Drucksteuerung optional verbergen.
 
 [English](../../README.md)
@@ -66,7 +68,7 @@ Kamera-Stream-Datenpunkte können aus beliebigen Adaptern stammen; der gewählte
 
 Jedes Widget besitzt eigene Einstellungen: automatisches, helles oder dunkles Grunddesign; Farben für Panel, Karten, Text, Nebentext, Warnung und Alarm; Schriftauswahl oder eigene Schriftart, Schriftgröße, Schriftstärke, Kursiv und Unterstreichung. Leere Farbfelder verwenden das Grunddesign. Eine eigene Schriftart hat Vorrang vor der Auswahl; die Schrift muss auf dem Anzeigegerät installiert oder anderweitig verfügbar sein. Die Filamentfarben stammen weiterhin aus Spoolman. Bei eigenen Farben auf ausreichenden Kontrast achten.
 
-Die Spulengröße kann zwischen 40 und 240 Pixeln eingestellt werden. In der Drucksteuerung lassen sich Überschrift und normaler Statustext unabhängig voneinander ausblenden. Bestätigungen, Fehlermeldungen und der Sicherheitshinweis im Editor bleiben sichtbar. Die Druckerübersicht zeigt bei fehlender oder unbekannter Verbindung keine alten Live-Werte.
+Die Spulengröße kann zwischen 40 und 240 Pixeln eingestellt werden. In der Drucksteuerung lassen sich Überschrift und normaler Statustext unabhängig voneinander ausblenden. Bestätigungen und Fehlermeldungen bleiben sichtbar. Der Editor zeigt die Runtime-Darstellung mit deaktivierten Bedienelementen. Die Druckerübersicht zeigt bei fehlender oder unbekannter Verbindung keine alten Live-Werte.
 
 ## Druckraumbeleuchtung
 

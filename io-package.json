@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-snapmaker-u1",
-    "version": "0.0.22",
+    "version": "0.0.23",
     "news": {
+      "0.0.23": {
+        "en": "Match the control editor preview to runtime and center the buttons.",
+        "de": "Editorvorschau der Drucksteuerung an Runtime anpassen und Schaltflächen zentrieren.",
+        "ru": "Предпросмотр управления соответствует рабочему виду; кнопки выровнены по центру.",
+        "pt": "A pré-visualização dos controlos corresponde à execução e centra os botões.",
+        "nl": "De editor toont de werkelijke bedieningsweergave en centreert de knoppen.",
+        "fr": "La prévisualisation des commandes correspond au rendu et les boutons sont centrés.",
+        "it": "L’anteprima dei comandi corrisponde alla visualizzazione e i pulsanti sono centrati.",
+        "es": "La vista previa de controles coincide con la ejecución y centra los botones.",
+        "pl": "Podgląd sterowania odpowiada widokowi działania, a przyciski są wyśrodkowane.",
+        "uk": "Попередній перегляд керування відповідає робочому вигляду, а кнопки розміщені по центру.",
+        "zh-cn": "控制组件的编辑器预览与运行时一致，并将按钮居中。"
+      },
       "0.0.22": {
         "en": "Hide unavailable printer readings and allow hiding the print control title.",
         "de": "Nicht verfügbare Druckerwerte und die Überschrift der Drucksteuerung ausblendbar.",

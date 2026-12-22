@@ -82,7 +82,7 @@ test('editor, changed jobs, offline and disabled firmware block writes', async t
     c.widget.editMode=true;
     c.confirm.click();
     c.pause.click();
-    assert.match(c.status(),/Im Editor/);
+    assert.match(c.status(),/Druck läuft/);
     c.widget.editMode=false;
     c.pause.click();
     c.update('info.connection',false);
@@ -97,6 +97,33 @@ test('editor, changed jobs, offline and disabled firmware block writes', async t
     assert.equal(c.pause.disabled,true);
     assert.equal(c.resume.disabled,true);
     assert.deepEqual(c.calls,[]);
+});
+
+test('editor preview matches runtime status visibility while all controls remain blocked', async t => {
+    const c=await fixture(); t.after(()=>c.widget.remove());
+    const note=c.widget.shadowRoot.querySelector('.note');
+    const light=c.widget.shadowRoot.querySelectorAll('button')[4];
+    c.update('printer.light.available',true);
+    c.update('printer.light.on',false);
+    c.widget.settings={instance:first,hideTitle:true,hideInfo:true};
+    assert.equal(note.hidden,true);
+    c.widget.editMode=true;
+    assert.equal(note.hidden,true);
+    assert.equal(c.pause.disabled,true);
+    assert.equal(light.disabled,true);
+    c.pause.click(); light.click();
+    await c.widget._toggleLight();
+    assert.deepEqual(c.calls,[]);
+    c.widget.settings={instance:first,hideTitle:true,hideInfo:false};
+    assert.equal(note.hidden,false);
+    assert.match(c.status(),/Druck läuft/);
+    c.widget.editMode=false;
+    assert.match(c.status(),/Druck läuft/);
+    c.update('info.connection',false);
+    const offline=c.status();
+    c.widget.editMode=true;
+    assert.equal(c.status(),offline);
+    assert.equal(note.hidden,false);
 });
 
 test('a write failure does not report successful printer control', async t => {

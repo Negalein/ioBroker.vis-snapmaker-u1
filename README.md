@@ -2,7 +2,7 @@
 
 [Deutsch](doc/de/README.md)
 
-Beta 0.0.22 for VIS 1. Printer overview, cameras and Spoolman are included.
+Beta 0.0.23 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -28,7 +28,7 @@ The Print Controls widget offers a light button when the main adapter supports c
 
 **Snapmaker U1 Temperature History** shows live curves for four nozzles, the print bed and the enclosure, if the selected instance reports those temperatures. Set a display range of 5–60 minutes (30 by default). It samples every 10 seconds while mounted, stores readings only in the open widget, and shows gaps instead of connecting across an outage. There is no backfill after opening or reloading, and no History, SQL or InfluxDB adapter is needed. It does not control any heaters. Each curve and its legend marker share a configurable color under Appearance. Leave a color unset to use the theme default.
 
-The control widget’s **Hide title** and **Hide status text** options work independently. Confirmation prompts, errors and the editor safety notice remain visible. The printer overview shows unavailable values while the printer connection is offline or unknown.
+The control widget’s **Hide title** and **Hide status text** options work independently. Confirmation prompts and errors remain visible. The editor previews the runtime layout with controls disabled. The printer overview shows unavailable values while the printer connection is offline or unknown.
 
 ## Single camera
 
@@ -81,6 +81,10 @@ For releases, add English changes under `WORK IN PROGRESS` and run `npm run rele
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+### 0.0.23 (2026-12-22)
+
+- Match the control widget's editor preview to the runtime layout and center the buttons.
 
 ### 0.0.22 (2026-12-21)
 
