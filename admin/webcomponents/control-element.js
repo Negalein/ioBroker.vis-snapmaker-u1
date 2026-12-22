@@ -33,7 +33,7 @@ const labels = {
 const css = `
 :host{display:block;width:100%;height:100%;font:var(--u1-font-size,14px) var(--u1-font-family,Arial,sans-serif);color:var(--u1-text-color,#eaf0f5);--panel:var(--u1-panel-color,#17202a);--card:var(--u1-card-color,#263544)}
 :host([theme=light]){color:var(--u1-text-color,#182432);--panel:var(--u1-panel-color,#eef3f8);--card:var(--u1-card-color,#dce6f0)}
-*{box-sizing:border-box}[hidden]{display:none!important}.panel{height:100%;overflow:auto;background:var(--panel);padding:10px;border-radius:10px;display:grid;align-content:start;gap:7px}.job{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.buttons{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;color:inherit;background:var(--card);border:1px solid currentColor;border-radius:6px;inline-size:44px;block-size:44px;padding:0;display:grid;place-items:center;cursor:pointer}button[aria-pressed=true]{box-shadow:inset 0 0 0 3px currentColor}button svg{width:22px;height:22px;display:block;pointer-events:none}button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:2px solid currentColor;outline-offset:1px}.note{margin:0;font-size:.86em}
+*{box-sizing:border-box}[hidden]{display:none!important}.panel{height:100%;overflow:auto;background:var(--panel);padding:10px;border-radius:10px;display:flex;flex-direction:column;gap:7px}.job{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.buttons{display:flex;flex:1 0 auto;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:6px}button{font:inherit;color:inherit;background:var(--card);border:1px solid currentColor;border-radius:6px;inline-size:44px;block-size:44px;padding:0;display:grid;place-items:center;cursor:pointer}button[aria-pressed=true]{box-shadow:inset 0 0 0 3px currentColor}button svg{width:22px;height:22px;display:block;pointer-events:none}button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:2px solid currentColor;outline-offset:1px}.note{margin:0;font-size:.86em}
 `;
 
 function make(tag, cls, text) {
@@ -128,10 +128,11 @@ export class ControlElement extends OverviewElement {
         let action = '';
         if (phase === 'printing' && paused === false) action = 'pause';
         if (phase === 'paused' && paused === true) action = 'resume';
-        const reason = this._editing ? 'editor' : !online ? 'offline' : !eligible ? 'firmware' :
+        const displayReason = !online ? 'offline' : !eligible ? 'firmware' :
             typeof sub?.socket?.setState !== 'function' ? 'readonly' :
                 read('printer.control.safety.jobControlAllowed') !== true || !action || !job ? 'idle' : '';
-        return { sub, phase, paused, job, online, eligible, action, reason, lightAvailable, lightOn, lightError };
+        const reason = this._editing ? 'editor' : displayReason;
+        return { sub, phase, paused, job, online, eligible, action, reason, displayReason, lightAvailable, lightOn, lightError };
     }
 
     async _toggleLight() {
@@ -268,9 +269,9 @@ export class ControlElement extends OverviewElement {
         if (typeof state.lightOn === 'boolean' && state.lightAvailable === true) ui.light.setAttribute('aria-pressed', String(state.lightOn));
         else ui.light.removeAttribute('aria-pressed');
         const key = this._armed ? (this._armed.action === 'resume' ? 'askResume' : 'askPause') : this._pending ? 'pending' :
-            this._lightPending ? 'lightPending' : this._editing ? 'editor' :
+            this._lightPending ? 'lightPending' :
                 this._lightNotice === 'lightFailed' ? 'lightFailed' : this._notice === 'interrupted' ? 'interrupted' :
-                    !state.online ? 'offline' : this._lightNotice || state.reason || this._notice || (state.action === 'pause' ? 'printing' : 'paused');
+                    !state.online ? 'offline' : this._lightNotice || state.displayReason || this._notice || (state.action === 'pause' ? 'printing' : 'paused');
         ui.note.textContent = t[key];
         ui.note.hidden = this._settings.hideInfo === true &&
             ['offline', 'idle', 'printing', 'paused', 'pending', 'donePause', 'doneResume', 'lightPending', 'lightDoneOn', 'lightDoneOff'].includes(key);

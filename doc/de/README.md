@@ -66,7 +66,7 @@ Kamera-Stream-Datenpunkte können aus beliebigen Adaptern stammen; der gewählte
 
 Jedes Widget besitzt eigene Einstellungen: automatisches, helles oder dunkles Grunddesign; Farben für Panel, Karten, Text, Nebentext, Warnung und Alarm; Schriftauswahl oder eigene Schriftart, Schriftgröße, Schriftstärke, Kursiv und Unterstreichung. Leere Farbfelder verwenden das Grunddesign. Eine eigene Schriftart hat Vorrang vor der Auswahl; die Schrift muss auf dem Anzeigegerät installiert oder anderweitig verfügbar sein. Die Filamentfarben stammen weiterhin aus Spoolman. Bei eigenen Farben auf ausreichenden Kontrast achten.
 
-Die Spulengröße kann zwischen 40 und 240 Pixeln eingestellt werden. In der Drucksteuerung lassen sich Überschrift und normaler Statustext unabhängig voneinander ausblenden. Bestätigungen, Fehlermeldungen und der Sicherheitshinweis im Editor bleiben sichtbar. Die Druckerübersicht zeigt bei fehlender oder unbekannter Verbindung keine alten Live-Werte.
+Die Spulengröße kann zwischen 40 und 240 Pixeln eingestellt werden. In der Drucksteuerung lassen sich Überschrift und normaler Statustext unabhängig voneinander ausblenden. Bestätigungen und Fehlermeldungen bleiben sichtbar. Der Editor zeigt die Runtime-Darstellung mit deaktivierten Bedienelementen. Die Druckerübersicht zeigt bei fehlender oder unbekannter Verbindung keine alten Live-Werte.
 
 ## Druckraumbeleuchtung
 
