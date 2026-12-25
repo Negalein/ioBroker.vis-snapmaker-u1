@@ -93,45 +93,6 @@
         "pl": "Dodano wykres temperatur czterech dysz, stołu i komory z konfigurowalnymi kolorami.",
         "uk": "Додано графік температур чотирьох сопел, столу й камери з налаштовуваними кольорами.",
         "zh-cn": "新增四个喷嘴、热床和腔体的实时温度曲线，支持自定义颜色。"
-      },
-      "0.0.16": {
-        "en": "Add a standalone camera widget with MJPEG, WebRTC / HTML and fullscreen.",
-        "de": "Einzelkamera-Widget mit MJPEG, WebRTC / HTML und Vollbild hinzugefügt.",
-        "ru": "Добавлен отдельный виджет камеры с MJPEG, WebRTC / HTML и полноэкранным режимом.",
-        "pt": "Adicionado um widget de câmara independente com MJPEG, WebRTC / HTML e ecrã inteiro.",
-        "nl": "Losse camerawidget toegevoegd met MJPEG, WebRTC / HTML en volledig scherm.",
-        "fr": "Ajout d’un widget caméra indépendant avec MJPEG, WebRTC / HTML et plein écran.",
-        "it": "Aggiunto un widget fotocamera indipendente con MJPEG, WebRTC / HTML e schermo intero.",
-        "es": "Añadido un widget de cámara independiente con MJPEG, WebRTC / HTML y pantalla completa.",
-        "pl": "Dodano osobny widżet kamery z MJPEG, WebRTC / HTML i trybem pełnoekranowym.",
-        "uk": "Додано окремий віджет камери з MJPEG, WebRTC / HTML і повноекранним режимом.",
-        "zh-cn": "新增独立摄像头小组件，支持 MJPEG、WebRTC / HTML 和全屏。"
-      },
-      "0.0.15": {
-        "en": "Add a compact read-only status widget with print state, filename, progress and remaining time.",
-        "de": "Kompakte Statuskachel mit Druckstatus, Dateiname, Fortschritt und Restzeit hinzugefügt.",
-        "ru": "Добавлен компактный виджет со статусом печати, именем файла, прогрессом и оставшимся временем.",
-        "pt": "Adicionado um widget compacto com estado da impressão, nome do ficheiro, progresso e tempo restante.",
-        "nl": "Compacte widget toegevoegd met afdrukstatus, bestandsnaam, voortgang en resterende tijd.",
-        "fr": "Ajout d’un widget compact avec état d’impression, nom du fichier, progression et temps restant.",
-        "it": "Aggiunto un widget compatto con stato di stampa, nome del file, avanzamento e tempo residuo.",
-        "es": "Añadido un widget compacto con estado de impresión, nombre de archivo, progreso y tiempo restante.",
-        "pl": "Dodano kompaktowy widżet ze stanem druku, nazwą pliku, postępem i pozostałym czasem.",
-        "uk": "Додано компактний віджет зі станом друку, іменем файлу, прогресом і часом до завершення.",
-        "zh-cn": "新增紧凑状态小组件，显示打印状态、文件名、进度和剩余时间。"
-      },
-      "0.0.14": {
-        "en": "Add lint checks, release tooling and dependency maintenance.",
-        "de": "Lint-Prüfung, Release-Werkzeuge und Abhängigkeitspflege ergänzen.",
-        "ru": "Добавлены проверки кода, инструменты выпуска и обновление зависимостей.",
-        "pt": "Adicionar verificações de código, ferramentas de lançamento e manutenção de dependências.",
-        "nl": "Codecontroles, releasehulpmiddelen en afhankelijkheidsonderhoud toevoegen.",
-        "fr": "Ajouter des contrôles de code, des outils de publication et la maintenance des dépendances.",
-        "it": "Aggiungere controlli del codice, strumenti di rilascio e manutenzione delle dipendenze.",
-        "es": "Añadir comprobaciones de código, herramientas de publicación y mantenimiento de dependencias.",
-        "pl": "Dodano kontrolę kodu, narzędzia wydania i aktualizację zależności.",
-        "uk": "Додано перевірки коду, інструменти випуску та оновлення залежностей.",
-        "zh-cn": "添加代码检查、发布工具和依赖维护。"
       }
     },
     "titleLang": {
