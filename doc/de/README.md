@@ -1,5 +1,7 @@
 # Snapmaker-U1-Widgets für VIS 1
 
+Version 0.0.25: Temperaturverlauf nach dem Öffnen aus dem vorhandenen Druckerspeicher anzeigen.
+
 Version 0.0.24: Die Adapter-Metadaten enthalten die sieben neuesten Änderungseinträge.
 
 Version 0.0.23: Die Editorvorschau der Drucksteuerung entspricht der Runtime-Darstellung; die Schaltflächen sind zentriert.
@@ -28,7 +30,7 @@ Beta 0.0.20 für VIS 1 mit Druckerübersicht, Kameras und Spoolman.
 
 ## Temperaturverlauf
 
-**Snapmaker U1 Temperaturverlauf** zeigt Live-Kurven für vier Düsen, Druckbett und Einhausung, sofern verfügbar. Der Zeitraum ist von 5 bis 60 Minuten einstellbar. Stellt der Hauptadapter den vorhandenen Moonraker-Temperaturspeicher bereit, lädt das Widget ihn beim Öffnen und zeigt danach Live-Werte. Moonraker hält normalerweise etwa 20 Minuten im Arbeitsspeicher; die tatsächliche Dauer hängt vom Drucker ab, und beim Druckerneustart wird der Speicher gelöscht. History, SQL oder InfluxDB sind nicht erforderlich. Falls der Speicher nicht verfügbar ist, beginnt der Verlauf beim Öffnen. Fehlende Messwerte bleiben Lücken. Die Farben lassen sich unter Darstellung einstellen.
+**Snapmaker U1 Temperaturverlauf** zeigt Live-Kurven für vier Düsen, Druckbett und Einhausung, sofern verfügbar. Der Zeitraum ist von 5 bis 60 Minuten einstellbar. Stellt der Hauptadapter ab Version 0.0.22 den vorhandenen Moonraker-Temperaturspeicher bereit, lädt das Widget ihn beim Öffnen und zeigt danach Live-Werte. Moonraker hält normalerweise etwa 20 Minuten im Arbeitsspeicher; die tatsächliche Dauer hängt vom Drucker ab, und beim Druckerneustart wird der Speicher gelöscht. History, SQL oder InfluxDB sind nicht erforderlich. Falls der Speicher nicht verfügbar ist, beginnt der Verlauf beim Öffnen. Fehlende Messwerte bleiben Lücken. Die Farben lassen sich unter Darstellung einstellen.
 
 ## Einzelkamera
 
