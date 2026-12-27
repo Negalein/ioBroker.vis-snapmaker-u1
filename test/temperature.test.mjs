@@ -4,7 +4,7 @@ import { JSDOM } from 'jsdom';
 
 const dom = new JSDOM('<!doctype html><body></body>');
 for (const key of ['HTMLElement', 'document', 'customElements']) globalThis[key] = dom.window[key];
-const { temperature, windowMinutes, record, chartData, TemperatureElement } = await import('../admin/webcomponents/temperature-element.js');
+const { temperature, windowMinutes, record, chartData, cachedSamples, TemperatureElement } = await import('../admin/webcomponents/temperature-element.js');
 customElements.define('u1-temperature-test', TemperatureElement);
 const path = 'printer.tools.tool0.temperature';
 const no = [null, null, null, null, null, null];
@@ -37,6 +37,38 @@ test('leaves old points outside the selected range and bounds its buffer', () =>
     assert.equal(samples.length, 1);
 });
 
+test('decodes only recent, bounded cached measurements and preserves sensor gaps', () => {
+    const now = 1000000;
+    const raw = JSON.stringify({at:now, samples:[[20,null], [21,33], [null,34]]});
+    const samples = cachedSamples(raw, now);
+    assert.deepEqual(samples.map(s => s.at), [now-20000, now-10000, now]);
+    assert.equal(samples[0].values[1], null);
+    assert.equal(samples[2].values[0], null);
+    assert.equal(cachedSamples(raw, now+120001).length, 0);
+    assert.equal(cachedSamples('{invalid', now).length, 0);
+    assert.equal(cachedSamples(JSON.stringify({at:now,samples:Array(361).fill([])}), now).length, 0);
+});
+
+test('loads existing history after opening and keeps new live values', async () => {
+    const base = 'snapmaker-u1.0', at = Date.now() - 1000;
+    const values = new Map([
+        [`${base}.info.connection`, true],
+        [`${base}.${path}`, 225],
+        [`${base}.printer.history.temperatures`, JSON.stringify({at, samples:[[200], [210], [220]]})],
+    ]);
+    const socket = { systemLang:'de', subscribeState() {}, unsubscribeState() {}, async getState(id) { return {val:values.get(id)}; } };
+    const el = document.createElement('u1-temperature-test');
+    el.socket = socket;
+    el.settings = {instance:base};
+    document.body.append(el);
+    await Promise.resolve();
+    assert.match(el.shadowRoot.querySelector('header').textContent, /Druckerverlauf/);
+    assert.equal(el._samples.filter(s => s.values[0] === 200).length, 1);
+    assert.equal(el._samples.at(-1).values[0], 225);
+    assert.match(el.shadowRoot.querySelector('[data-series="0"]').getAttribute('d'), /L/);
+    el.remove();
+});
+
 test('connects read-only, hides stale readings while offline and unsubscribes on removal', async () => {
     const a = 'snapmaker-u1.0', b = 'snapmaker-u1.1';
     const calls = [];
@@ -57,7 +89,7 @@ test('connects read-only, hides stale readings while offline and unsubscribes on
     await Promise.resolve();
     assert.match(legend(),/Düse 1: 205,5 °C/);
     assert.doesNotMatch(legend(),/Einhausung/);
-    assert.equal(handlers.size,7);
+    assert.equal(handlers.size,8);
     handlers.get(`${a}.info.connection`)(`${a}.info.connection`,{val:false});
     assert.match(el.shadowRoot.querySelector('header').textContent,/offline/);
     assert.doesNotMatch(legend(),/205,5/);

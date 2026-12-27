@@ -10,10 +10,10 @@ const paths = [...Array.from({ length: 4 }, (_, i) => `printer.tools.tool${i}.te
 const languages = {
     de: { title: 'Temperaturverlauf', tool: 'Düse', bed: 'Druckbett', chamber: 'Einhausung',
         none: 'Keine Temperaturdaten', offline: 'Drucker offline', connecting: 'Warte auf Verbindung',
-        now: 'Jetzt', live: 'Live seit Öffnen', min: 'Min.' },
+        now: 'Jetzt', live: 'Live seit Öffnen', cached: 'Live · Druckerverlauf', min: 'Min.' },
     en: { title: 'Temperature history', tool: 'Nozzle', bed: 'Bed', chamber: 'Enclosure',
         none: 'No temperature data', offline: 'Printer offline', connecting: 'Waiting for connection',
-        now: 'Now', live: 'Live since opening', min: 'min' },
+        now: 'Now', live: 'Live since opening', cached: 'Live · printer cache', min: 'min' },
 };
 const css = `
 :host{display:block;width:100%;height:100%;font-family:var(--u1-font-family,Arial,sans-serif);font-size:var(--u1-font-size,14px);color:var(--u1-text-color,#eaf0f5);--panel:var(--u1-panel-color,#17202a);--card:var(--u1-card-color,#263544);--muted:var(--u1-muted-color,#b6c4d2)}
@@ -36,6 +36,19 @@ export function record(samples, now, values, allowFast) {
     else if (last && !allowFast && now - last.at < INTERVAL) return;
     samples.push({ at: now, values });
     while (samples.length && (samples[0].at < now - MAX_AGE || samples.length > 420)) samples.shift();
+}
+
+/** Decode the printer's bounded, already sampled cache; never invent missing measurements. */
+export function cachedSamples(raw, now) {
+    try {
+        const cache = JSON.parse(raw);
+        if (!cache || !finite(cache.at) || cache.at > now + 5000 || cache.at < now - 120000 ||
+            !Array.isArray(cache.samples) || cache.samples.length > 360) return [];
+        return cache.samples.map((values, i) => ({
+            at: cache.at - (cache.samples.length - 1 - i) * INTERVAL,
+            values: paths.map((_, n) => Array.isArray(values) ? temperature(values[n]) : null),
+        })).filter(sample => sample.at <= now && sample.at >= now - MAX_AGE);
+    } catch { return []; }
 }
 
 export function chartData(samples, start, end) {
@@ -76,10 +89,13 @@ function svg(name, attrs) {
 }
 
 export class TemperatureElement extends OverviewElement {
-    static statePaths = ['info.connection', ...paths];
+    static statePaths = ['info.connection', 'printer.history.temperatures', ...paths];
     _samples = [];
     _lastConnected = undefined;
     _timer = null;
+    _lastCache = undefined;
+    _hasCache = false;
+    _needsLiveSample = false;
 
     connectedCallback() {
         super.connectedCallback();
@@ -94,6 +110,9 @@ export class TemperatureElement extends OverviewElement {
         super._stop();
         this._samples.length = 0;
         this._lastConnected = undefined;
+        this._lastCache = undefined;
+        this._hasCache = false;
+        this._needsLiveSample = false;
     }
     // Temperature never uses the overview's optional extra battery subscription.
     set settings(value) {
@@ -112,12 +131,24 @@ export class TemperatureElement extends OverviewElement {
         const read = path => base ? this._values.get(`${base}.${path}`) : undefined;
         const link = read('info.connection');
         const live = link === true;
+        const cache = read('printer.history.temperatures');
+        if (live && cache !== this._lastCache) {
+            const previous = cachedSamples(cache, now);
+            this._lastCache = cache;
+            this._hasCache = previous.some(sample => sample.values.some(finite));
+            if (this._hasCache) {
+                const last = previous.at(-1).at;
+                this._samples = previous.concat(this._samples.filter(sample => sample.at > last));
+                this._needsLiveSample = true;
+            }
+        }
         const values = paths.map(p => live ? temperature(read(p)) : null);
         const hasValue = values.some(finite);
         const transition = live !== this._lastConnected;
         if (!live && this._lastConnected === true) record(this._samples, now, values, true);
-        else if (live && (tick || (hasValue && (transition || !this._samples.at(-1)?.values.some(finite))))) {
+        else if (live && (tick || (hasValue && (transition || this._needsLiveSample || !this._samples.at(-1)?.values.some(finite))))) {
             record(this._samples, now, values, !tick);
+            if (hasValue) this._needsLiveSample = false;
         }
         this._lastConnected = live;
         while (this._samples.length && this._samples[0].at < now - MAX_AGE) this._samples.shift();
@@ -139,7 +170,7 @@ export class TemperatureElement extends OverviewElement {
         const tile = html('section', 'tile');
         tile.setAttribute('aria-label', t.title);
         const head = html('header');
-        head.append(html('strong', '', t.title), html('span', 'muted', !live ? (link === false ? t.offline : t.connecting) : t.live));
+        head.append(html('strong', '', t.title), html('span', 'muted', !live ? (link === false ? t.offline : t.connecting) : this._hasCache ? t.cached : t.live));
         const plot = html('div', 'plot');
         const axis = html('div', 'axis');
         const chart = html('div', 'chart');
